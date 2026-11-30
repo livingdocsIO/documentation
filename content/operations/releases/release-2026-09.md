@@ -628,6 +628,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Editor Patches
 
+- [v128.1.48](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.48): fix(draft-storage): Remove control characters before saving and merging
 - [v128.1.47](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.47): test(planning-system): Cover moves to Done in the task board paging test
 - [v128.1.46](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.46): fix(media-library): Link media library card titles and keep card links from being dragged
 - [v128.1.45](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.45): fix(deps): update dependency @livingdocs/framework from 34.2.11 to v34.2.12
