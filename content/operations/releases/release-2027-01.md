@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [fix(deps): update dependency @google-cloud/storage from 8.4.0 to v9 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10555)
 - [fix(deps): update dependency posthog-node from 5.74.0 to v6 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10562)
 - [Patch vulnerabilities [main]](https://github.com/livingdocsIO/livingdocs-server/pull/10592)
 - [Fix causes of false editing conflicts, part 3](https://github.com/livingdocsIO/livingdocs-editor/pull/12016)
