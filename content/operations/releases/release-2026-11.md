@@ -721,6 +721,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v317.0.15](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.15): fix(deps): automatically patch Node.js vulnerabilities
 - [v317.0.14](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.14): fix(deps): update dependency @livingdocs/framework from 34.3.18 to v34.3.20
 - [v317.0.13](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.13): fix(deps): automatically patch Node.js vulnerabilities
 - [v317.0.12](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.12): fix(media-library): use the external id index when looking up entries without a systemName
