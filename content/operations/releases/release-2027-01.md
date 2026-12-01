@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Show license profile colors by default and tidy up the media library tags row](https://github.com/livingdocsIO/livingdocs-editor/pull/12023)
 - [chore(deps): update dependency @fastify/static from 10.1.12 to v11 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12026)
 - [fix(deps): update dependency @google-cloud/storage from 8.4.0 to v9 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10555)
 - [fix(deps): update dependency posthog-node from 5.74.0 to v6 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10562)
