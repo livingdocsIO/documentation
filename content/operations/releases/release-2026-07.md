@@ -630,6 +630,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Editor Patches
 
+- [v126.1.72](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.72): test(media-library): Drop the Vue error assertion, the helper is missing on this release
 - [v126.1.71](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.71): fix(draft-storage): Remove control characters before saving and merging
 - [v126.1.69](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.69): fix(media-library): Link media library card titles and keep card links from being dragged
 - [v126.1.68](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.68): fix(deps): update dependency @livingdocs/framework from 34.1.16 to v34.1.17
