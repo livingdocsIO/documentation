@@ -71,7 +71,7 @@ parameters:
   - name: ?limit
     type: integer
     required: false
-    notes: 'A limit for how much published documents to retrieve. Defaults to 10. Max. 100'
+    notes: 'A limit for how much published documents to retrieve. Defaults to 10. Max. 100, or max. 1000 if `fields=id`'
   - name: ?offset
     type: integer
     required: false
@@ -416,7 +416,7 @@ openapi:
           value: systemdata,metadata,content
     - name: limit
       description: A limit for how much published documents to retrieve. Defaults
-        to 10. Max. 100.
+        to 10. Max. 100, or max. 1000 if `fields=id`.
       in: query
       schema:
         type: integer
