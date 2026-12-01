@@ -738,6 +738,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Editor Patches
 
+- [v131.0.18](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.18): fix(media-library): Let clicks pass through the media library tags row on images in the canvas
 - [v131.0.17](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.17): fix(draft-storage): Remove control characters before saving and merging
 - [v131.0.16](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.16): fix(media-library): Close the title tooltip when the drag of a media library card ends
 - [v131.0.15](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.15): test(planning-system): Cover moves to Done in the task board paging test
