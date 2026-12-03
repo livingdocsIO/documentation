@@ -140,7 +140,7 @@ Any of:
 
 Remove the `registration` server config. Remove `registrationEnabled` from every connection in `auth.connections`. Removing `registrationEnabled: false` changes nothing, because `false` is the default. Removing `registrationEnabled: true` hides the **Sign up** link, which leads to a signup that fails without `registration.projectConfig`. Keep `autoRegistrationEnabled`.
 
-Replace calls to `createUser` and `createUserWithProject` by inviting users to an existing project with `registrationApi.createUserWithMembership()`. Replace calls to `createSSOUserWithProject` with the auto-registration of the OpenID Connect connection: unless the connection sets `autoRegistrationEnabled: false`, it creates the user on their first login and adds them to the project from `defaultProjectHandle`, `defaultProjectId` or `extractProjects`.
+Replace calls to `createUser` and `createUserWithProject` by inviting users to an existing project with `registrationApi.createUserWithMembership()`. Replace calls to `createSSOUserWithProject` with the auto-registration of the OpenID Connect connection: unless the connection sets `autoRegistrationEnabled: false`, it creates the user on their first login and adds them to the project from `defaultProjectHandle`, `defaultProjectId` or `extractProjects` (see [Single Sign-On]({{< ref "/customising/server-configuration/single-sign-on" >}})).
 
 ## Features :gift:
 

@@ -68,5 +68,8 @@ In the following example we set two providers: Azure and Google.
 
 - `strategy` is `li-authentication-openid-connect`, which builds upon the OpenID Connect (OIDC) standard. OIDC extends OAuth 2.0
 - `connectionId` is the provider handle
-- `config` contains the `clientId` and `clientSecret` of the application registered at the provider, and the project that new users are added to (`defaultProjectHandle` or `defaultProjectId`)
+- `config` contains:
+  - `clientId` and `clientSecret` of the application registered at the provider
+  - `defaultProjectHandle` or `defaultProjectId`, the project that new users are added to, together with `extractGroupNames`, which returns the groups they get in that project
+  - alternatively `extractProjects`, which chooses the projects and groups from the claims (see the [Microsoft Entra ID example]({{< ref "/guides/authentication/azure-ad-login" >}}))
 - `ui` is only used by the editor to "draw" the actual login buttons.
