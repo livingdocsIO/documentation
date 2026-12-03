@@ -169,6 +169,28 @@ No rollback steps are required for this release.
 
 ## Breaking Changes :fire:
 
+### Removal of the Top-Level `cors` Server Config
+
+**Code:** `LIBREAKING088`
+
+The top-level `cors` server config property, deprecated in `release-2023-03` in favour of `httpServer.cors`, has been removed. A top-level `cors` now stops the server from starting. Its values have had no effect since `release-2025-07`, when `cors.enabled: true` already prevented the start.
+
+```js
+// Before
+cors: {enabled: false, allowlist: ['https://editor.example.com']}
+
+// After
+httpServer: {cors: {enabled: false, allowlist: ['https://editor.example.com']}}
+```
+
+#### Detect
+
+In the server config, a `cors` key at the top level, not nested under `httpServer`. Search for `cors` and check where each hit sits. Also search the environment variables for `cors__`.
+
+#### Fix
+
+Remove the top-level `cors` and any `cors__` environment variables. This is safe because the values aren't applied. If the removed config has an `allowlist` and `httpServer.cors.enabled` is `true`, move the allowlist to `httpServer.cors.allowlist`. It hasn't been applied until now, so check that it lists every origin the editor is served from. See the [HTTP Server config]({{< ref "/customising/server-configuration/#http-server" >}}).
+
 ## Deprecations :warning:
 
 ## Features :gift:
