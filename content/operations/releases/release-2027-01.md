@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Deprecate self-service registration](https://github.com/livingdocsIO/livingdocs-server/pull/10511)
 - [chore(deps): update dependency exifreader from 4.55.1 to v4.57.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10597)
 - [Show license profile colors by default and tidy up the media library tags row](https://github.com/livingdocsIO/livingdocs-editor/pull/12023)
 - [chore(deps): update dependency @fastify/static from 10.1.12 to v11 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12026)
