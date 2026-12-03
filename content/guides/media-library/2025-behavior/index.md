@@ -203,7 +203,7 @@ You might also need to manually migrate media library entry data depending on ho
 In addition to this, if you have custom components or metadata which link to media library entries but do not create references then you should not use deletion routines for these media types until the data has been migrated.
 {{< /warning >}}
 
-To configure a deletion routine you need to add the `deletionRoutine` config to each media type config that you would like the deletion routine to run for:
+To configure a deletion routine you need to add the `deletionRoutine` config to each media type config that you would like the deletion routine to run for. Deletion routines work the same way for images, videos and files, even though the example below uses an image media type:
 
 ```js
 {
