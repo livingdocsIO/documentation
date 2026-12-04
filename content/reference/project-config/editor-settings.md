@@ -439,7 +439,7 @@ Identifier for a custom dashboard. It's also used as a reference for the [main n
 
 #### type
 
-Type of the dashboard, one of these: `dashboard`, `kanbanBoard`, `taskBoard`, `tableDashboard`, `mediaLibraryDashboard`
+Type of the dashboard, one of these: `dashboard`, `kanbanBoard`, `taskBoard`, `tableDashboard`, `mediaLibraryDashboard`, `planningBoard`, `planningCalendar`
 
 #### displayFilters
 
