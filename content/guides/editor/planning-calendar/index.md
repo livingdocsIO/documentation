@@ -120,10 +120,67 @@ These properties are available:
 - `displayFilters`: Filters editors can choose. See [Display Filter]({{< ref "/customising/advanced/editor-configuration/display-filter" >}}).
 - `documentCreationFlows`: Adds buttons to create new documents. See [Document Creation Flows]({{< ref "/reference/project-config/editor-settings#document-creation-flows" >}}).
 - `search.strategy`: How the search field works. `'legacy'` (default) or `'simple'`. The simple strategy supports search operators like `+word`, `|`, `"exact phrase"`, `-word` and `word*`.
+- `additionalMetadataProperties`: Metadata properties shown on each card after the title cell. See [Configure the Cards](#3-configure-the-cards).
+- `columns`: The cells shown on each card. See [Configure the Cards](#3-configure-the-cards).
 
 Other properties are not allowed. A config with `sort` or `pageSize` fails validation. The calendar sorts its cards by date and time on its own, and it always loads up to 200 documents.
 
-### 3. Add the Planning Calendar to the Main Navigation
+### 3. Configure the Cards
+
+A card shows a list of cells. By default, it only shows the title cell. There are two ways to add more:
+
+- `additionalMetadataProperties`: Keep the default title cell and add metadata properties after it.
+- `columns`: Define every cell yourself, including the title cell.
+
+If both are set, `columns` wins and `additionalMetadataProperties` is ignored.
+
+Cells that don't fit next to each other move below. Unlike on a table dashboard, they show without expanding the card. Users can hide cells they don't need.
+
+#### Additional Metadata Properties
+
+List the handles of the metadata properties. Each one becomes a cell after the title cell. Users can edit them right on the card.
+
+```js
+// editorSettings.dashboards[]
+additionalMetadataProperties: ['team', 'abstract']
+```
+
+#### Columns
+
+Each column is a cell on the card. The columns work like the columns of a [Table Dashboard]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}}). A column either uses a cell component or shows a metadata property. Set `editable: true` to let users edit the metadata property right on the card.
+
+```js
+// project config
+editorSettings: {
+  dashboards: [
+    {
+      type: 'planningCalendar',
+      handle: 'planningCalendar',
+      // ...
+      columns: [
+        {
+          label: 'Article',
+          componentName: 'liTableDashboardCellMain',
+          componentOptions: {showContentType: true, allowTitleEdit: true},
+          minWidth: 350,
+          growFactor: 1,
+          priority: 1
+        },
+        {
+          label: 'User Needs',
+          metadataPropertyName: 'userNeeds',
+          editable: true,
+          minWidth: 200,
+          growFactor: 0,
+          priority: 2
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 4. Add the Planning Calendar to the Main Navigation
 
 Link to the calendar from the [main navigation]({{< ref "/reference/project-config/editor-settings#custom-dashboard" >}}):
 
