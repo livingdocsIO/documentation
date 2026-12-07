@@ -563,6 +563,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
 
+- [v308.1.68](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.68): fix(deps): update dependency cross-spawn from 7.0.6 to 7.1.2 [security]
 - [v308.1.67](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.67): refactor(documents): share the document id check with cross-project content sharing
 - [v308.1.66](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.66): fix(image-processing): keep IPTC data when dropping a broken ICC profile
 - [v308.1.65](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.65): fix(deps): update dependency @livingdocs/framework from 34.1.15 to v34.1.17
