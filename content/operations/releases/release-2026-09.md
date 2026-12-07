@@ -581,6 +581,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v312.0.47](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.47): refactor(documents): share the document id check with cross-project content sharing
 - [v312.0.46](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.46): fix(image-processing): keep IPTC data when dropping a broken ICC profile
 - [v312.0.45](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.45): fix(deps): automatically patch Node.js vulnerabilities
 - [v312.0.44](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.44): fix(deps): update dependency @livingdocs/framework from 34.2.10 to v34.2.12
