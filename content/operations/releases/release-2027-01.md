@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [fix(documents): answer invalid ids with 404 in by-ids batches](https://github.com/livingdocsIO/livingdocs-server/pull/10569)
 - [Place the cursor where an editable title is clicked](https://github.com/livingdocsIO/livingdocs-editor/pull/12003)
 - [Deprecate self-service registration](https://github.com/livingdocsIO/livingdocs-server/pull/10511)
 - [chore(deps): update dependency exifreader from 4.55.1 to v4.57.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10597)
