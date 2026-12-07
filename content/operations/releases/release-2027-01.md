@@ -197,6 +197,18 @@ In the server config, a `cors` key at the top level, not nested under `httpServe
 
 Remove the top-level `cors` and any `cors__` environment variables. This is safe because the values aren't applied. If the removed config has an `allowlist` and `httpServer.cors.enabled` is `true`, move the allowlist to `httpServer.cors.allowlist`. It hasn't been applied until now, so check that it lists every origin the editor is served from. See the [HTTP Server config]({{< ref "/customising/server-configuration/#http-server" >}}).
 
+### Validation of `additionalMetadataProperties` on Planning Boards
+
+The project config now validates the handles in `additionalMetadataProperties` of planning boards, like it already does for the `columns` of planning boards and table dashboards. A handle that doesn't exist on any content type fails the validation with `Metadata property with the handle '<handle>' does not exist`.
+
+#### Detect
+
+In the project config, dashboards with `type: 'planningBoard'` and `additionalMetadataProperties`. Check that every handle in `additionalMetadataProperties` is the handle of a metadata property on a content type.
+
+#### Fix
+
+Remove the unknown handles from `additionalMetadataProperties`.
+
 ## Deprecations :warning:
 
 ### Deprecation of Self-Service Registration
@@ -251,7 +263,9 @@ To enable it, add `li-distribution-dates` to the `paramsSchema` of a flow and st
 paramsSchema: [{handle: 'distributionDates', type: 'li-distribution-dates'}]
 
 // your create function
-metadata: {distributionDates: params.distributionDates}
+metadata: {
+  distributionDates: params.distributionDates
+}
 ```
 
 {{< img src="release-2027-01-distribution-dates-creation-dialog.png" alt="Planning creation dialog with two distribution dates set below the working title, abstract and team" width="450" caption="Editors set distribution dates directly in the creation dialog." >}}
