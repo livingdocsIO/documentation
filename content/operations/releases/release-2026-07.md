@@ -563,6 +563,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
 
+- [v308.1.69](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.69): fix(documents): check scheduled unpublishing as document.unpublish
 - [v308.1.68](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.68): fix(deps): update dependency cross-spawn from 7.0.6 to 7.1.2 [security]
 - [v308.1.67](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.67): refactor(documents): share the document id check with cross-project content sharing
 - [v308.1.66](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.66): fix(image-processing): keep IPTC data when dropping a broken ICC profile
