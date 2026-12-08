@@ -856,7 +856,7 @@ Usage log purposes can be flagged as internal. When the `internal` property is s
 
 {{< added-in "release-2026-09" block >}}
 
-Every usage log entry is indexed individually, so media library searches and dashboard filters can match images by what is in their usage log, and combine several criteria that must all hold on the *same* entry. Typical questions this answers are "used in print within the last two years" or "a confirmed social-media usage in 2026".
+Every usage log entry is indexed individually, so media library searches and dashboard filters can match images by what is in their usage log, and combine several criteria that must all hold on the _same_ entry. Typical questions this answers are "used in print within the last two years" or "a confirmed social-media usage in 2026".
 
 The following fields of each entry are indexed: `state`, `purpose`, `reportingDate`, `userId`, `documentId`, `publicationDate`, `publicationId`, `url`, and `billing`. Both pending and confirmed entries are indexed.
 
@@ -892,10 +892,13 @@ A `nested` block is the only way to reach these fields. Usage log conditions wri
 
 ```js
 baseFilters: [
-  {key: 'usageLog', nested: [
-    {key: 'purpose', term: 'print'},
-    {key: 'publicationDate', range: {gte: 'now-2y'}}
-  ]}
+  {
+    key: 'usageLog',
+    nested: [
+      {key: 'purpose', term: 'print'},
+      {key: 'publicationDate', range: {gte: 'now-2y'}}
+    ]
+  }
 ]
 ```
 
@@ -903,12 +906,15 @@ A list inside `nested` is an implicit AND, so the conditions above must hold on 
 
 ```js
 baseFilters: [
-  {key: 'usageLog', nested: [
-    {key: 'state', term: 'confirmed'},
-    {key: 'params.medium', term: 'print'},
-    {key: 'params.department', term: 'politik'},
-    {key: 'publicationDate', range: {gte: 'now-1y'}}
-  ]}
+  {
+    key: 'usageLog',
+    nested: [
+      {key: 'state', term: 'confirmed'},
+      {key: 'params.medium', term: 'print'},
+      {key: 'params.department', term: 'politik'},
+      {key: 'publicationDate', range: {gte: 'now-1y'}}
+    ]
+  }
 ]
 ```
 
@@ -916,10 +922,15 @@ Wrapping a nested block in `not` matches entries that have no such usage at all,
 
 ```js
 baseFilters: [
-  {not: {key: 'usageLog', nested: [
-    {key: 'purpose', term: 'online'},
-    {key: 'publicationDate', range: {gte: 'now-2y'}}
-  ]}}
+  {
+    not: {
+      key: 'usageLog',
+      nested: [
+        {key: 'purpose', term: 'online'},
+        {key: 'publicationDate', range: {gte: 'now-2y'}}
+      ]
+    }
+  }
 ]
 ```
 

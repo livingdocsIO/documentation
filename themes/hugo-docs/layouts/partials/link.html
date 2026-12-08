@@ -1,5 +1,6 @@
 {{- /* Resolve an internal ref to its canonical URL. Markdown output links to
-       the same URLs the HTML does; nginx serves the markdown rendition there
-       to clients sending `Accept: text/markdown`. RelRef preserves an inline
-       #anchor. */ -}}
+  the same URLs the HTML does; nginx serves the markdown rendition there
+  to clients sending `Accept: text/markdown`. RelRef preserves an inline
+  #anchor. */
+-}}
 {{- page.RelRef (dict "path" . "outputFormat" "html") -}}

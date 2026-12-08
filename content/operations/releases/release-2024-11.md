@@ -691,6 +691,7 @@ We are aware of the following vulnerabilities in the Livingdocs Editor:
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v261.3.40](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v261.3.40): fix(queue): Execute redis streams cleanup only on worker
 - [v261.3.39](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v261.3.39): fix(deps): update dependency @livingdocs/framework from 31.0.5 to v31.0.6
 - [v261.3.38](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v261.3.38): fix(delivery-status): Restrict distinct query of delivery status to project & document scope
@@ -733,6 +734,7 @@ Here is a list of all patches after the release has been announced.
 - [v261.3.2](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v261.3.2): fix(release-2024-11): Update framework to v31.0.1 (release-2024-11 tag)
 
 ### Livingdocs Editor Patches
+
 - [v111.1.90](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v111.1.90): fix(login): Show login errors correctly. Do not prune the hash part if it doesn't include a token parameter
 - [v111.1.89](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v111.1.89): fix(drag-drop): Clear up markers after dragend event
 - [v111.1.88](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v111.1.88): fix(metadata): Use correct document locale when selecting li-image

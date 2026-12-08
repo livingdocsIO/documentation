@@ -17,38 +17,39 @@ header:
 
 ## Webinar
 
-* [Feature Webinar Recording](https://us02web.zoom.us/rec/share/njfTVMspn7_cU2VBLw8Io1QcDukoFvlbHm5TwYJJ_iJNabGMMOHkAWdtatCiYwpl.rAkqpWECUhxoUtg5) | Passcode: y1Dw?P0X
-* [Feature Webinar Slides](https://docs.google.com/presentation/d/1_XFPtkkRGRmYY5-815pLSCkT0k7E5Vso2djNUawE3oA)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/GyxbikJWTDFZPbEp35NILsLwBhBknXPQgEogS2yGCjpSIMeLpj9xcHfT_cw3CHde.wKqlN0R9lrt9dFUP) | Passcode: jq%sBK7B
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1QFep2oTseMQmMsJGh2aESHOLXkfapvDqZVtonmHBfC8)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://us02web.zoom.us/rec/share/njfTVMspn7_cU2VBLw8Io1QcDukoFvlbHm5TwYJJ_iJNabGMMOHkAWdtatCiYwpl.rAkqpWECUhxoUtg5) | Passcode: y1Dw?P0X
+- [Feature Webinar Slides](https://docs.google.com/presentation/d/1_XFPtkkRGRmYY5-815pLSCkT0k7E5Vso2djNUawE3oA)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/GyxbikJWTDFZPbEp35NILsLwBhBknXPQgEogS2yGCjpSIMeLpj9xcHfT_cw3CHde.wKqlN0R9lrt9dFUP) | Passcode: jq%sBK7B
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1QFep2oTseMQmMsJGh2aESHOLXkfapvDqZVtonmHBfC8)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
 ### Suggested
-|Name|Version|
-|-|-|
-|Node|18|
-|NPM|8|
-|Postgres|15|
-|Elasticsearch<br/>OpenSearch|8.x<br/>v2.3.0|
-|Redis|7|
-|Livingdocs Server Docker Image|livingdocs/server-base:18.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:18.5|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
+
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 18                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 15                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 8.x<br/>v2.3.0                                                                           |
+| Redis                          | 7                                                                                        |
+| Livingdocs Server Docker Image | livingdocs/server-base:18.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:18.5                                                              |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ### Minimal
-|Name|Version|
-|-|-|
-|Node|16|
-|NPM|8|
-|Postgres|12|
-|Elasticsearch<br/>OpenSearch|7.x<br/>1|
-|Redis|6.2|
-|Livingdocs Server Docker Image|livingdocs/server-base:16.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:16.3|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
 
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 16                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 12                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 7.x<br/>1                                                                                |
+| Redis                          | 6.2                                                                                      |
+| Livingdocs Server Docker Image | livingdocs/server-base:16.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:16.3                                                              |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ## Highlights
 
@@ -56,8 +57,8 @@ header:
 
 Project home screen with multiple Table Dashboards and Document Creation Flow buttons on it.
 
-* [Documentation]({{< ref "/reference/project-config/editor-settings#home-screen" >}})
-* [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6082)
+- [Documentation]({{< ref "/reference/project-config/editor-settings#home-screen" >}})
+- [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6082)
 
 ## Breaking Changes :fire:
 
@@ -96,7 +97,6 @@ livingdocs-server migrate up
 
 Please see the examples of elasticsearch how to use it: https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/get_examples.html
 
-
 🔥 The elasticsearch client configuration changed slightly. Please consult the elasticsearch client configuration documentation: https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/basic-config.html
 
 ```diff
@@ -115,7 +115,8 @@ Please see the examples of elasticsearch how to use it: https://www.elastic.co/g
 - 🔥 Filters on unavailable properties throw an error.
 - 🔥 Elasticsearch `exists` queries on objects not supported anymore. Please use a specific sub-property instead.
 
-   e.g. To filter for documents that have no category assigned, you need to use `category.reference.id` instead of `category` in the editor search filter:
+  e.g. To filter for documents that have no category assigned, you need to use `category.reference.id` instead of `category` in the editor search filter:
+
   ```diff
   {
     id: 'without-category',
@@ -141,7 +142,6 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4899)
 
-
 ### Remove deprecated document.path
 
 Since a long time we deprecated the DB property `documents.path`, because there is no real feature behind that property.
@@ -150,7 +150,6 @@ Since a long time we deprecated the DB property `documents.path`, because there 
 :fire: editor model `draft.path` is not accessible anymore
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5001)
-
 
 ### Support removal of metadata properties by assigning null
 
@@ -197,6 +196,7 @@ release-2022-05 and release-2022-11: Keep `firstPublicationDate`
 Essentially the old behaviour and the new "fixed" behaviour is to set `firstPublicationDate` once and never modify it. This property will still exist even when the document is unpublished. For release-2022-07 and release-2022-09 the difference in behaviour was that the `firstPublicationDate` would be cleared on unpublish and set again at the next publish.
 
 If you would like to correct the `firstPublicationDate` property for all of your articles you can run:
+
 ```bash
 node ./node_modules/@livingdocs/server/db/manual-migrations/009-fix-first-publication-date.js
 ```
@@ -218,11 +218,13 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4
 ### Deprecate Dashboard Display Filters
 
 These Dashboard Display Filters get deprecated:
+
 - `coreApi.searchFilters.register`
 - `coreApi.searchFilters.registerList`
 - `coreApi.searchFilters.registerAngularComponent`
 
 Update the deprecated filter to the supported [Display Filters]({{< ref "/customising/advanced/editor-configuration/display-filter/" >}}) from the core.
+
 - Named Filters
 - Metadata Filters
 - ListV2 Filters
@@ -233,29 +235,31 @@ Breaking Change: `release-2023-03`
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6150)
 
-
 ## Other Changes
 
 ### Features
-* [Load drafts in includes](https://github.com/livingdocsIO/livingdocs-server/pull/4936)
-* [Add server config 'httpServer.showStackTraces'](https://github.com/livingdocsIO/livingdocs-server/pull/4926)
-* [Support Dailymotion for oEmbed include](https://github.com/livingdocsIO/livingdocs-server/pull/4910)
+
+- [Load drafts in includes](https://github.com/livingdocsIO/livingdocs-server/pull/4936)
+- [Add server config 'httpServer.showStackTraces'](https://github.com/livingdocsIO/livingdocs-server/pull/4926)
+- [Support Dailymotion for oEmbed include](https://github.com/livingdocsIO/livingdocs-server/pull/4910)
 
 ### Improvements
-* [TLS Support in Redis](https://github.com/livingdocsIO/livingdocs-server/pull/4982)
-* [Add `acceptedCharacterDifference` property to `li-target-length` metadata plugin](https://github.com/livingdocsIO/livingdocs-editor/pull/6029)
+
+- [TLS Support in Redis](https://github.com/livingdocsIO/livingdocs-server/pull/4982)
+- [Add `acceptedCharacterDifference` property to `li-target-length` metadata plugin](https://github.com/livingdocsIO/livingdocs-editor/pull/6029)
 
 ### Bugfixes
-* [Publish screen back button returns to custom data record dashboard after create](https://github.com/livingdocsIO/livingdocs-editor/pull/5959)
-* [Handle focal point in metadata forms](https://github.com/livingdocsIO/livingdocs-editor/pull/5953)
-* [Fix date sort order on users admin screen](https://github.com/livingdocsIO/livingdocs-editor/pull/6054)
 
+- [Publish screen back button returns to custom data record dashboard after create](https://github.com/livingdocsIO/livingdocs-editor/pull/5959)
+- [Handle focal point in metadata forms](https://github.com/livingdocsIO/livingdocs-editor/pull/5953)
+- [Fix date sort order on users admin screen](https://github.com/livingdocsIO/livingdocs-editor/pull/6054)
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v208.3.65](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v208.3.65): fix(woodwing): The blob-store createReadStream returns a promise, await it
 - [v208.3.64](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v208.3.64): fix(indexing): Also index systemMetadata properties present in the static mapping
 - [v208.3.63](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v208.3.63): fix(documents): Fix `metadataEntity` typo
@@ -321,6 +325,7 @@ Here is a list of all patches after the release has been announced.
 - [v208.3.3](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v208.3.3): fix(cli reencrypt): now uses correct stringify
 
 ### Livingdocs Editor Patches
+
 - [v87.5.77](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v87.5.77): fix(li-list-assignments): avoid flickering after list was selected
 - [v87.5.76](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v87.5.76): fix(menu): fix drag and drop handler - quick fix
 - [v87.5.75](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v87.5.75): fix(publish control): allow opening publish control panel when text in editable is selected
@@ -395,9 +400,10 @@ Here is a list of all patches after the release has been announced.
 - [v87.5.6](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v87.5.6): fix(document-lists): Update German translation for "Close"
 - [v87.5.5](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v87.5.5): fix(loader): added and styled for translation card
 
-  ---
+  ***
+
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

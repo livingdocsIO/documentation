@@ -57,7 +57,9 @@
       {{- else if $hasNewerApiVersion -}}
         <blockquote class="info info-warning">
           This endpoint has changes in version
-          <a href="?version={{ $lastestVersionedEndpointStart.version }}">{{ $lastestVersionedEndpointStart.version }}</a>.
+          <a href="?version={{ $lastestVersionedEndpointStart.version }}"
+            >{{ $lastestVersionedEndpointStart.version }}</a
+          >.
         </blockquote>
       {{- end -}}
     </div>

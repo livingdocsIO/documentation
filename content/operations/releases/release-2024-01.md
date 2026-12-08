@@ -20,11 +20,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-01`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://vimeo.com/1231284790) | Passcode: j@PkK@96
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/1HRI9w_mhPuIoMJeUUChel0aSqF8zu5d6CQJ_QgebqFE)
-* [Dev Webinar Recording](https://vimeo.com/1231284785) | Passcode: $2BSSyTt
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/14qFd0X_G49WWuYRlH8rTLzDlM_rMky_Ofafojr1OhS4)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://vimeo.com/1231284790) | Passcode: j@PkK@96
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/1HRI9w_mhPuIoMJeUUChel0aSqF8zu5d6CQJ_QgebqFE)
+- [Dev Webinar Recording](https://vimeo.com/1231284785) | Passcode: $2BSSyTt
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/14qFd0X_G49WWuYRlH8rTLzDlM_rMky_Ofafojr1OhS4)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
@@ -47,7 +47,7 @@ To learn about the necessary actions to update Livingdocs to `release-2024-01`, 
 | ------------------------------ | ---------------------------------------------------------------------------------------- |
 | Node                           | 18                                                                                       |
 | NPM                            | 9                                                                                        |
-| Postgres                       | (Deprecated Postgres v12)  12                                                            |
+| Postgres                       | (Deprecated Postgres v12) 12                                                             |
 | Elasticsearch<br/>OpenSearch   | 7.x<br/>1                                                                                |
 | Redis                          | 6.2                                                                                      |
 | Livingdocs Server Docker Image | livingdocs/server-base:18.4                                                              |
@@ -66,7 +66,7 @@ No upstream migrations were added this release.
 
 Drop support for Node versions below 18.17 due to a dependency. Use `livingdocs/server-base:20` and `livingdocs/editor-base:20` or the latest `livingdocs/server-base:18.x` or `livingdocs/editor-base:18.x` container images: `livingdocs/server-base:18.4` and `livingdocs/editor-base:18.6`.
 
-* [Server: Remove Node <v18.17 support](https://github.com/livingdocsIO/livingdocs-server/pull/6363)
+- [Server: Remove Node <v18.17 support](https://github.com/livingdocsIO/livingdocs-server/pull/6363)
 
 {{< feature-info "Project configuration" "server" >}}
 ### Custom downstream plugins paramSchema validation changes :fire:
@@ -90,26 +90,27 @@ You should remove the `serverConfig.useStrictSchemas` property if you set it in 
 
 Please contact your Livingdocs customer manager if you have any problems with the limitations imposed by the supported plugin contexts.
 
-* [Server PR: Validate plugin configuration in various contexts](https://github.com/livingdocsIO/livingdocs-server/pull/6205)
+- [Server PR: Validate plugin configuration in various contexts](https://github.com/livingdocsIO/livingdocs-server/pull/6205)
 
 {{< feature-info "Server configuration" "server" >}}
 ### Config option `realtimeUpdates.enabled` :fire:
 
-The option `serverConfig.documents.realtimeUpdates.enabled` has been removed. 
+The option `serverConfig.documents.realtimeUpdates.enabled` has been removed.
 Please remove the `enabled` property from your Server configuration and replace it with one or both of the following properties instead:
-  - `serverConfig.documents.realtimeUpdates.pollingEnabled`
-  - `serverConfig.documents.realtimeUpdates.websocketsEnabled`
+
+- `serverConfig.documents.realtimeUpdates.pollingEnabled`
+- `serverConfig.documents.realtimeUpdates.websocketsEnabled`
 
 This breaking change concerns the [Teaser includes reload]({{< ref "operations/releases/release-2023-11#teaser-includes-reload" >}}) feature. Please read the feature documentation for more information.
 
-* [Server PR: Remove `enabled` config property from `serverConfig.documents.realtimeUpdates`](https://github.com/livingdocsIO/livingdocs-server/pull/6380)
+- [Server PR: Remove `enabled` config property from `serverConfig.documents.realtimeUpdates`](https://github.com/livingdocsIO/livingdocs-server/pull/6380)
 
 {{< feature-info "li-documents feature" "server" >}}
 ### Document Patch API :fire:
 
 Document patch API `document.patch` support has been removed. Please replace it with `documentApi.executeDocumentCommands`. No data migration is required, but you will need to swap `patches` parameter with `commands`, and `user` with `userId`.
 
-* [Server PR: Remove document patch endpoint and method](https://github.com/livingdocsIO/livingdocs-server/pull/6378)
+- [Server PR: Remove document patch endpoint and method](https://github.com/livingdocsIO/livingdocs-server/pull/6378)
 
 {{< feature-info "Editing api" "server" >}}
 ### Endpoint `PATCH /documents/:id` :fire:
@@ -119,7 +120,7 @@ in the past by customizations.
 
 The Endpoint `PATCH /documents/:id` support has been removed. Please replace it with `PATCH /documents/:id/commands`. No data migration is required, but you will need to swap `patches` parameter with `commands`.
 
-* [Server PR: Remove document patch endpoint and method](https://github.com/livingdocsIO/livingdocs-server/pull/6378)
+- [Server PR: Remove document patch endpoint and method](https://github.com/livingdocsIO/livingdocs-server/pull/6378)
 
 {{< feature-info "Project configuration" "server" >}}
 ### Custom Channel config Properties via `uiComponent` property :fire:
@@ -128,22 +129,22 @@ Support for custom Channel config Properties via `uiComponent` property has been
 Please remove your property registration on the server `liServer.registerChannelConfigProperty()`.
 There isn't a replacement for this functionality.
 
-* [Server PR: Remove support for custom Channel config property](https://github.com/livingdocsIO/livingdocs-server/pull/6379)
-* [Editor PR: Remove support for custom Channel config property](https://github.com/livingdocsIO/livingdocs-editor/pull/7766)
+- [Server PR: Remove support for custom Channel config property](https://github.com/livingdocsIO/livingdocs-server/pull/6379)
+- [Editor PR: Remove support for custom Channel config property](https://github.com/livingdocsIO/livingdocs-editor/pull/7766)
 
 {{< feature-info "Editor UI" "editor" >}}
 ### Prepare Publish Flow feature :fire:
 
 Support for the Prepare Publish Flow is removed, Publish Control is always used. No action is required.
 
-* [Editor PR: Remove Prepare Publish Flow](https://github.com/livingdocsIO/livingdocs-editor/pull/7664)
+- [Editor PR: Remove Prepare Publish Flow](https://github.com/livingdocsIO/livingdocs-editor/pull/7664)
 
 {{< feature-info "Dashboards" "editor" >}}
 ### Filter Sets feature :fire:
 
 Filter Sets feature has been removed in favor of configuring multiple dashboards to provide fast access to different sets of documents for different roles.
 
-* [Editor PR: Remove Filter Sets](https://github.com/livingdocsIO/livingdocs-editor/pull/7737)
+- [Editor PR: Remove Filter Sets](https://github.com/livingdocsIO/livingdocs-editor/pull/7737)
 
 ## Deprecations :warning:
 
@@ -161,6 +162,7 @@ Please add explicit `defaultComponents` to containers, if they shall not inherit
 New behavior added to the Media Library. When clicking a thumbnail on the Media Library view, a sidepanel appears with reduced details. The sidepanel allows users to edit metadata properties, but media actions and multi-language edit are not available. This view allows you to quickly inspect the details of a media library entry without leaving the Media Library view.
 
 Hovering over the thumbnail will show the actions:
+
 - Pencil button links to full edit page
 - Magnifying glass button opens overlay with large image preview with the possibility to show a reduced set of metadata properties. The supported metadata property types are:
   - li-text
@@ -177,9 +179,10 @@ Hovering over the thumbnail will show the actions:
 `actor` property has been added to the webhook payload. This property reports the actor that triggered the event. The use case can be defining a priority lane to prioritise events triggered by humans over machines or filter events by trigger actor.
 
 The following actors are supported:
-  - `user` - user triggered the event, user name is not reported in the webhook payload: `{type: 'user'}`
-  - `importer` - import actor triggered the event, actor name is reported in the webhook payload: `{type: 'importer', name: 'importer-name'}`
-  - `api-client` - api client triggered the event, actor name is reported in the webhook payload: `{type: 'api-client', name: 'api-client-name'}`
+
+- `user` - user triggered the event, user name is not reported in the webhook payload: `{type: 'user'}`
+- `importer` - import actor triggered the event, actor name is reported in the webhook payload: `{type: 'importer', name: 'importer-name'}`
+- `api-client` - api client triggered the event, actor name is reported in the webhook payload: `{type: 'api-client', name: 'api-client-name'}`
 
 Example webhook payload:
 
@@ -209,7 +212,7 @@ search: {
     // AWS Credentials support for OpenSearch
     // You can configure any AWS Credentials provider supported by the AWS SDK credentials-provider-node
     // configuration provided: https://www.npmjs.com/package/@aws-sdk/credential-provider-node#supported-configuration
-    // Please make sure to always define aws object, even if you don't use AWS credentials 
+    // Please make sure to always define aws object, even if you don't use AWS credentials
     aws: {
       accessKeyId: '*****',
       secretAccessKey: '*****',
@@ -220,6 +223,7 @@ search: {
 ```
 
 For production environments:
+
 - using AWS IAM Roles you can define a token with `accessKeyId` and `secretAccessKey` in the `aws` object
 - when running the Livingdocs Server in EKS, use the [IAM Roles for Service Accounts](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) feature to assign the required permissions to the Livingdocs Server pod.
 - when running the Livingdocs Server in ECS/Fargate, use the [IAM Roles for Tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) feature to assign the required permissions to the Livingdocs Server task.
@@ -287,44 +291,49 @@ This feature has also been backported to `release-2023-11` and `release-2023-09`
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.
 
 ### Livingdocs Server
+
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
-* [CVE-2023-36665](https://github.com/advisories/GHSA-h755-8qp9-cq85) patched in `protobufjs` v7.2.5
-* [CVE-2024-28176](https://github.com/advisories/GHSA-hhhv-q57g-882q) patched in `jose` v4.15.5
-* [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-29041](https://github.com/advisories/GHSA-rv95-896h-c2vc) patched in `express` v4.19.2
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
-* [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
+- [CVE-2023-36665](https://github.com/advisories/GHSA-h755-8qp9-cq85) patched in `protobufjs` v7.2.5
+- [CVE-2024-28176](https://github.com/advisories/GHSA-hhhv-q57g-882q) patched in `jose` v4.15.5
+- [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-29041](https://github.com/advisories/GHSA-rv95-896h-c2vc) patched in `express` v4.19.2
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+- [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
 
 No known vulnerabilities. :tada:
 
 ### Livingdocs Editor
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
-* [CVE-2023-51701](https://github.com/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.7.0
-* [CVE-2024-21501](https://github.com/advisories/GHSA-rm97-x556-q36h) patched in `sanitize-html` v2.12.1
-* [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-29180](https://github.com/advisories/GHSA-wr3j-pwj9-hqq6) patched in `webpack-dev-middleware` v6.1.2
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
+- [CVE-2023-51701](https://github.com/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.7.0
+- [CVE-2024-21501](https://github.com/advisories/GHSA-rm97-x556-q36h) patched in `sanitize-html` v2.12.1
+- [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-29180](https://github.com/advisories/GHSA-wr3j-pwj9-hqq6) patched in `webpack-dev-middleware` v6.1.2
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
 
-* [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v245.0.51](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v245.0.51): fix(deps): update dependency axios from 1.6.2 to 1.7.4 [security]
 - [v245.0.50](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v245.0.50): fix(li-tree): Fix reference extraction of translated document references in li-tree
 - [v245.0.49](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v245.0.49): fix(deps): update dependency @livingdocs/framework from 27.2.17 to v27.2.18
@@ -377,6 +386,7 @@ Here is a list of all patches after the release has been announced.
 - [v245.0.2](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v245.0.2): fix(release-2024-01): Update framework to 27.2.5 (release-2024-01 tag)
 
 ### Livingdocs Editor Patches
+
 - [v106.0.116](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v106.0.116): fix(deps): update dependency webpack from 5.89.0 to 5.94.0 [security]
 - [v106.0.115](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v106.0.115): fix(deps): update dependency axios from 1.6.2 to 1.7.4 [security]
 - [v106.0.114](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v106.0.114): fix(deps): update dependency @livingdocs/framework from 27.2.17 to v27.2.18
@@ -491,10 +501,10 @@ Here is a list of all patches after the release has been announced.
 - [v106.0.4](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v106.0.4): fix(li-link-edit): extend typeahead search baseFilters from useDashboard
 - [v106.0.3](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v106.0.3): fix(release-2024-01): Update framework to 27.2.5 (release-2024-01 tag)
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

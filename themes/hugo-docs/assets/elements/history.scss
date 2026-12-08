@@ -13,9 +13,9 @@
   opacity: 0;
 
   transition:
-      height 1.5 * $transition-time ease,
-      margin-top 1.5 * $transition-time ease,
-      opacity 1.5 * $transition-time ease;
+    height 1.5 * $transition-time ease,
+    margin-top 1.5 * $transition-time ease,
+    opacity 1.5 * $transition-time ease;
 
   &.show {
     margin-top: $space-m;

@@ -123,11 +123,11 @@ liServer.registerInitializedHook(async () => {
         title,
         contentType,
         // optional properties of return object
-        content: [],                                  // default: []
-        metadata,                                     // default: {}
-        designVersion: '1.0.0',                       // default: project designVersion
-        metadataSource: {},                           // default: {}
-        translations: []                              // default: []
+        content: [], // default: []
+        metadata, // default: {}
+        designVersion: '1.0.0', // default: project designVersion
+        metadataSource: {}, // default: {}
+        translations: [] // default: []
       }
     }
   })

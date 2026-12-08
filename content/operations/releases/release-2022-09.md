@@ -17,38 +17,39 @@ header:
 
 ## Webinar
 
-* [Feature Webinar Recording](https://us02web.zoom.us/rec/share/7ivkbnEw5FdzhlCxiryVzWlGYeOYb-PCvcT0HZrWy3EgdJfEM4oTQmdkmjE0_VMP.HwPfmfRXWrho_xVJ) | Passcode: .0!7P1Ln
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/1gkmTncbcfPGa5bTvwzzHc9gJrFXv89r3vz9rKVZxDdM)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/nNkGhQFuwb7d4Bn0GDLjaIS8_Q5Ib3k0fJVupEjO7jICeBqslF-B9AIjJxSoR9-8.PugJKMmM3FqbUEt9?startTime=1663059782000) | Passcode: 1Ck$qQ8j
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/18PrR9_blY0PbobQYvEMVZrz718v0ZLXlHUFxPnWaQMU/edit?usp=sharing)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://us02web.zoom.us/rec/share/7ivkbnEw5FdzhlCxiryVzWlGYeOYb-PCvcT0HZrWy3EgdJfEM4oTQmdkmjE0_VMP.HwPfmfRXWrho_xVJ) | Passcode: .0!7P1Ln
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/1gkmTncbcfPGa5bTvwzzHc9gJrFXv89r3vz9rKVZxDdM)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/nNkGhQFuwb7d4Bn0GDLjaIS8_Q5Ib3k0fJVupEjO7jICeBqslF-B9AIjJxSoR9-8.PugJKMmM3FqbUEt9?startTime=1663059782000) | Passcode: 1Ck$qQ8j
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/18PrR9_blY0PbobQYvEMVZrz718v0ZLXlHUFxPnWaQMU/edit?usp=sharing)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
 ### Suggested
-|Name|Version|
-|-|-|
-|Node|16|
-|NPM|8|
-|Postgres|14|
-|Elasticsearch|7|
-|Redis|7|
-|Livingdocs Server Docker Image|livingdocs/server-base:16|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:16|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
+
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 16                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 14                                                                                       |
+| Elasticsearch                  | 7                                                                                        |
+| Redis                          | 7                                                                                        |
+| Livingdocs Server Docker Image | livingdocs/server-base:16                                                                |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:16                                                                |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ### Minimal
-|Name|Version|
-|-|-|
-|Node|14|
-|NPM|7|
-|Postgres|12|
-|Elasticsearch|6.x (Deprecated)|
-|Redis|5 (Deprecated)|
-|Livingdocs Server Docker Image|livingdocs/server-base:14.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:14.3|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
 
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 14                                                                                       |
+| NPM                            | 7                                                                                        |
+| Postgres                       | 12                                                                                       |
+| Elasticsearch                  | 6.x (Deprecated)                                                                         |
+| Redis                          | 5 (Deprecated)                                                                           |
+| Livingdocs Server Docker Image | livingdocs/server-base:14.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:14.3                                                              |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ## Highlights
 
@@ -56,49 +57,50 @@ header:
 
 Add new config options `minLength`, `recommendedMinLength`, `maxLength`, `recommendedMaxLength` and a better visual feedback if the values are exceeded or fallen below.
 
-* [PR: new li-text config options](https://github.com/livingdocsIO/livingdocs-editor/pull/5663)
-* [PR: li-text form feedback](https://github.com/livingdocsIO/livingdocs-editor/pull/5665)
+- [PR: new li-text config options](https://github.com/livingdocsIO/livingdocs-editor/pull/5663)
+- [PR: li-text form feedback](https://github.com/livingdocsIO/livingdocs-editor/pull/5665)
 
 ### Metadata Plugin li-date
 
 The metadata plugin `li-date` allows to set a date **without** time.
 
-* [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4698)
-* [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5658)
+- [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4698)
+- [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5658)
 
 ### Metadata Plugin li-tree
 
 `li-tree` lets you set up a tree with items of the 3 possible types `group`, `link`, `document`.
 
-* [Documentation]({{< ref "/reference/document/metadata/plugins/li-tree" >}})
-* [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4591)
-* [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5580)
+- [Documentation]({{< ref "/reference/document/metadata/plugins/li-tree" >}})
+- [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4591)
+- [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5580)
 
 ### Metadata Plugin li-issue-management
 
 The `li-issue-management` metadata plugin can be used to manage issues (a data-record with references to pages).
 
-* [Documentation]({{< ref "/reference/document/metadata/plugins/li-issue-management" >}})
-* [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5662)
-* [PR: Editor - Sortable Issues](https://github.com/livingdocsIO/livingdocs-editor/pull/5732)
-* [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4686)
+- [Documentation]({{< ref "/reference/document/metadata/plugins/li-issue-management" >}})
+- [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5662)
+- [PR: Editor - Sortable Issues](https://github.com/livingdocsIO/livingdocs-editor/pull/5732)
+- [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4686)
 
 ### Document Creation Flow
 
 With a Document Creation Flow you can configure how a document gets created:
 
-* Define a create button (only supported for Table Dashboards)
-* Define fields on the document creation modal
-* Register a create function to parse the data which creates the document
+- Define a create button (only supported for Table Dashboards)
+- Define fields on the document creation modal
+- Register a create function to parse the data which creates the document
 
 References:
-* [Guide]({{< ref "/guides/editor/document-creation-flow" >}})
-* [PR: Register Create Function](https://github.com/livingdocsIO/livingdocs-server/pull/4606)
-* [PR: Document Creation Flow Config](https://github.com/livingdocsIO/livingdocs-server/pull/4635)
-* [PR: Editor Project Config - Webhook: Add webhook event 'document.build'](https://github.com/livingdocsIO/livingdocs-editor/pull/5628)
-* [PR: Add Create Button to Dashboard](https://github.com/livingdocsIO/livingdocs-editor/pull/5637)
-* [PR: Simplify Create Wizard](https://github.com/livingdocsIO/livingdocs-editor/pull/5633)
-* [PR: Allow Flow Config on editorSettings.documentCreationFlows](https://github.com/livingdocsIO/livingdocs-server/pull/4708)
+
+- [Guide]({{< ref "/guides/editor/document-creation-flow" >}})
+- [PR: Register Create Function](https://github.com/livingdocsIO/livingdocs-server/pull/4606)
+- [PR: Document Creation Flow Config](https://github.com/livingdocsIO/livingdocs-server/pull/4635)
+- [PR: Editor Project Config - Webhook: Add webhook event 'document.build'](https://github.com/livingdocsIO/livingdocs-editor/pull/5628)
+- [PR: Add Create Button to Dashboard](https://github.com/livingdocsIO/livingdocs-editor/pull/5637)
+- [PR: Simplify Create Wizard](https://github.com/livingdocsIO/livingdocs-editor/pull/5633)
+- [PR: Allow Flow Config on editorSettings.documentCreationFlows](https://github.com/livingdocsIO/livingdocs-server/pull/4708)
 
 ### Deliveries: Status and Build Triggers
 
@@ -110,44 +112,46 @@ For infinite products like an e-paper there is usually a "build" stage involved.
 
 References:
 
-* [Guide]({{< ref "/guides/editor/publish-control/delivery" >}})
-* [PR: Server Config + Webhook + Events](https://github.com/livingdocsIO/livingdocs-server/pull/4670)
-* [PR: Delivery Status Reporting](https://github.com/livingdocsIO/livingdocs-server/pull/4731)
-* [PR: Delivery Status Fetching](https://github.com/livingdocsIO/livingdocs-server/pull/4740)
-* [PR: UI](https://github.com/livingdocsIO/livingdocs-editor/pull/5723)
+- [Guide]({{< ref "/guides/editor/publish-control/delivery" >}})
+- [PR: Server Config + Webhook + Events](https://github.com/livingdocsIO/livingdocs-server/pull/4670)
+- [PR: Delivery Status Reporting](https://github.com/livingdocsIO/livingdocs-server/pull/4731)
+- [PR: Delivery Status Fetching](https://github.com/livingdocsIO/livingdocs-server/pull/4740)
+- [PR: UI](https://github.com/livingdocsIO/livingdocs-editor/pull/5723)
 
 ### Table Dashboards (full working version)
 
 Table Dashboards are a flexible type of dashboards where individual columns can be configured. From the September release on this is the new standard Dashboard and old versions should be migrated to these new type of Dashboard.
 
 References:
-* [Documentation]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}})
+
+- [Documentation]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}})
 
 ### Desk-Net: Schedule Extensions + Production Features
 
 The Desk-Net integration has been extended with some new features:
-* Fixing the Desk-Net Schedule side panel to a specific date
-* Filtering the documents displayed in the Desk-Net Schedule side panel by story status, platform status, and whether they have been imported to Livingdocs
-* Linking Livingdocs documents to Desk-Net using a metadata value when li-desknet-integration is not used
-* Registering a server function to handle the placement of teasers into a document using the Desk-Net Schedule data
+
+- Fixing the Desk-Net Schedule side panel to a specific date
+- Filtering the documents displayed in the Desk-Net Schedule side panel by story status, platform status, and whether they have been imported to Livingdocs
+- Linking Livingdocs documents to Desk-Net using a metadata value when li-desknet-integration is not used
+- Registering a server function to handle the placement of teasers into a document using the Desk-Net Schedule data
 
 References:
-* Documentation:
-  * [Desk-Net Schedule Guide]({{< ref "/guides/integrations/desknet-schedule" >}})
-* li-desknet-schedule Metadata Plugin:
-  * [Server PR: li-desknet-schedule metadata plugin](https://github.com/livingdocsIO/livingdocs-server/pull/4673)
-  * [Editor PR: li-desknet-schedule metadata plugin](https://github.com/livingdocsIO/livingdocs-editor/pull/5627)
-  * [Server PR: Schedule filtering](https://github.com/livingdocsIO/livingdocs-server/pull/4678)
-  * [Server PR: Link Desk-Net elements using external ids](https://github.com/livingdocsIO/livingdocs-server/pull/4680)
-  * [Server PR: Limit schedule to a specific date](https://github.com/livingdocsIO/livingdocs-server/pull/4706)
-  * [Editor PR: Limit schedule to a specific date](https://github.com/livingdocsIO/livingdocs-editor/pull/5664)
-* Automatic Placement:
-  * [Server PR: Update document using Desk-Net Schedule](https://github.com/livingdocsIO/livingdocs-server/pull/4766)
-  * [Editor PR: Display "Run Automatic Placement" button in Desk-Net Schedule side panel](https://github.com/livingdocsIO/livingdocs-editor/pull/5728)
-* UI Improvements:
-  * [Editor PR: Desk-Net Schedule: Use a Table Dashboard to show Articles](https://github.com/livingdocsIO/livingdocs-editor/pull/5736)
-  * [Editor PR: Desk-Net Schedule side panel improvements](https://github.com/livingdocsIO/livingdocs-editor/pull/5751)
 
+- Documentation:
+  - [Desk-Net Schedule Guide]({{< ref "/guides/integrations/desknet-schedule" >}})
+- li-desknet-schedule Metadata Plugin:
+  - [Server PR: li-desknet-schedule metadata plugin](https://github.com/livingdocsIO/livingdocs-server/pull/4673)
+  - [Editor PR: li-desknet-schedule metadata plugin](https://github.com/livingdocsIO/livingdocs-editor/pull/5627)
+  - [Server PR: Schedule filtering](https://github.com/livingdocsIO/livingdocs-server/pull/4678)
+  - [Server PR: Link Desk-Net elements using external ids](https://github.com/livingdocsIO/livingdocs-server/pull/4680)
+  - [Server PR: Limit schedule to a specific date](https://github.com/livingdocsIO/livingdocs-server/pull/4706)
+  - [Editor PR: Limit schedule to a specific date](https://github.com/livingdocsIO/livingdocs-editor/pull/5664)
+- Automatic Placement:
+  - [Server PR: Update document using Desk-Net Schedule](https://github.com/livingdocsIO/livingdocs-server/pull/4766)
+  - [Editor PR: Display "Run Automatic Placement" button in Desk-Net Schedule side panel](https://github.com/livingdocsIO/livingdocs-editor/pull/5728)
+- UI Improvements:
+  - [Editor PR: Desk-Net Schedule: Use a Table Dashboard to show Articles](https://github.com/livingdocsIO/livingdocs-editor/pull/5736)
+  - [Editor PR: Desk-Net Schedule side panel improvements](https://github.com/livingdocsIO/livingdocs-editor/pull/5751)
 
 ## Breaking Changes :fire:
 
@@ -199,7 +203,7 @@ If you have issues with the update, you can enable the [backward compatibility m
 metadataPluginsToIgnoreForConfigValidation: ['li-text', 'li-string-list'],
 ```
 
-* [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4780)
+- [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4780)
 
 ### All HTTP APIs: Remove support for contentType: 'multipart/form-data'"
 
@@ -215,8 +219,7 @@ metadataPluginsToIgnoreForConfigValidation: ['li-text', 'li-string-list'],
 During the migration to the `preparePublish` hooks, the order accidentally changed. Before, the `prePublish` hooks were run after the metadata plugin `onPublish` hooks.
 This has the effect that required metadata are always present in the `preparePublish` hooks, unlike before where they still could be missing.
 
-* [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4778)
-
+- [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4778)
 
 ## Deprecations
 
@@ -225,6 +228,7 @@ This has the effect that required metadata are always present in the `preparePub
 The following configurations are deprecated and will be removed in the future. If you need them longer than `release-2022-11`, please think about a plan with timing to not depend on the Legacy Dashboards anymore and let your Customer Solutions Manager know about it. We will find a solution.
 
 Deprecated Editor Configs:
+
 - `app.filters.inlineArticleList`
 - `app.filters.articleList`
 - `app.filters.pageList`
@@ -233,7 +237,6 @@ Deprecated Editor Configs:
 - `search.articleSearch.listItemComponent`
 
 * [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5498)
-
 
 ### Systemdata
 
@@ -264,13 +267,13 @@ The `li-desknet-platforms` metadata plugin has been replaced by `li-desknet-sche
 
 Please remove `projectConfig.settings.desknet.scheduleEnabled`, because it has no longer has any effect. The schedule will be enabled when Desk-Net is enabled in the server config, and the content type has the li-desknet-schedule metadata plugin.
 
-* [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4647)
+- [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4647)
 
 ### Deprecate ui.config.rows of li-text
 
 Remove `ui.config.rows` config of metadata plugin `li-text`. If defined, replace it with `config.allowNewlines: true`, if you want to allow newline characters stored.
 
-* [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4707)
+- [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4707)
 
 ## APIs :gift:
 
@@ -290,50 +293,54 @@ Remove `ui.config.rows` config of metadata plugin `li-text`. If defined, replace
 
 ### Security
 
-* [Cheerio is now an optional dependency, downstream has to include it](https://github.com/livingdocsIO/livingdocs-server/pull/4838)
-* [Google Vision and Google Translate are now an optional dependency, downstream has to include it](https://github.com/livingdocsIO/livingdocs-server/pull/4833)
+- [Cheerio is now an optional dependency, downstream has to include it](https://github.com/livingdocsIO/livingdocs-server/pull/4838)
+- [Google Vision and Google Translate are now an optional dependency, downstream has to include it](https://github.com/livingdocsIO/livingdocs-server/pull/4833)
 
 ### Design
-* [Dashboards: Flatter Design](https://github.com/livingdocsIO/livingdocs-editor/pull/5605)
+
+- [Dashboards: Flatter Design](https://github.com/livingdocsIO/livingdocs-editor/pull/5605)
 
 ### Features
-* [Define storage.computeKey() function to compute the storage path fo a Media Library asset](https://github.com/livingdocsIO/livingdocs-server/pull/4674)
-* [Enable Publish Control for Data Records](https://github.com/livingdocsIO/livingdocs-editor/pull/5656)
-* [Public API: /latestDraft allows access with token 'public-api:drafts:read'](https://github.com/livingdocsIO/livingdocs-server/pull/4739)
+
+- [Define storage.computeKey() function to compute the storage path fo a Media Library asset](https://github.com/livingdocsIO/livingdocs-server/pull/4674)
+- [Enable Publish Control for Data Records](https://github.com/livingdocsIO/livingdocs-editor/pull/5656)
+- [Public API: /latestDraft allows access with token 'public-api:drafts:read'](https://github.com/livingdocsIO/livingdocs-server/pull/4739)
 
 ### Improvements
 
-* [Project Config: Add maxTextLength config for Retresco Integration](https://github.com/livingdocsIO/livingdocs-server/pull/4677)
-* [Editor Back Button: Find the best dashboard to navigate to if article was opened directly](https://github.com/livingdocsIO/livingdocs-editor/pull/5680)
-* [Document Inbox: allow manual sorting](https://github.com/livingdocsIO/livingdocs-editor/pull/5683)
-* [Administration: Regular users can modify their first-/last-name](https://github.com/livingdocsIO/livingdocs-server/pull/4726)
-* [Dragon Drop: Allow to replace teaser images in resolved includes](https://github.com/livingdocsIO/livingdocs-editor/pull/5688)
-* [Dashboards: compute entity labels with best effort from baseFilters](https://github.com/livingdocsIO/livingdocs-editor/pull/5696)
-* [Safe error serializer that handles circular references](https://github.com/livingdocsIO/livingdocs-server/pull/4758)
-* [Support `mediaIndex` configuration in `li-category` plugin](https://github.com/livingdocsIO/livingdocs-server/pull/4774)
+- [Project Config: Add maxTextLength config for Retresco Integration](https://github.com/livingdocsIO/livingdocs-server/pull/4677)
+- [Editor Back Button: Find the best dashboard to navigate to if article was opened directly](https://github.com/livingdocsIO/livingdocs-editor/pull/5680)
+- [Document Inbox: allow manual sorting](https://github.com/livingdocsIO/livingdocs-editor/pull/5683)
+- [Administration: Regular users can modify their first-/last-name](https://github.com/livingdocsIO/livingdocs-server/pull/4726)
+- [Dragon Drop: Allow to replace teaser images in resolved includes](https://github.com/livingdocsIO/livingdocs-editor/pull/5688)
+- [Dashboards: compute entity labels with best effort from baseFilters](https://github.com/livingdocsIO/livingdocs-editor/pull/5696)
+- [Safe error serializer that handles circular references](https://github.com/livingdocsIO/livingdocs-server/pull/4758)
+- [Support `mediaIndex` configuration in `li-category` plugin](https://github.com/livingdocsIO/livingdocs-server/pull/4774)
 
 ### Bugfixes
-* [Editable links: Show current (and not configured link)](https://github.com/livingdocsIO/livingdocs-editor/pull/5554)
-* [Desk-Net: Support any handle for li-desknet-integration](https://github.com/livingdocsIO/livingdocs-server/pull/4672)
-* [Document Copy: Filter unknown components during copy](https://github.com/livingdocsIO/livingdocs-server/pull/4737)
-* [Fix fake progress bar for image drops on embedded livingdoc](https://github.com/livingdocsIO/livingdocs-editor/pull/5708)
-* [Document Editing: Correctly handle multiple dashboard actions](https://github.com/livingdocsIO/livingdocs-editor/pull/5697)
-* [Fix login redirect when session expired using OpenID](https://github.com/livingdocsIO/livingdocs-editor/pull/5684)
-* [Deliveries: Ensure optional url property is handled correctly](https://github.com/livingdocsIO/livingdocs-editor/pull/5672)
-* [Avoid loading content when retrieving lists](https://github.com/livingdocsIO/livingdocs-server/pull/4712)
-* [Disable editing toolbar actions on conflict mode](https://github.com/livingdocsIO/livingdocs-editor/pull/5657)
-* [Add IDs for components of defaultContent on document creation](https://github.com/livingdocsIO/livingdocs-server/pull/4699)
-* [Highlight error for Vue Select inputs](https://github.com/livingdocsIO/livingdocs-editor/pull/5675)
-* [Fix issues related with pasting over selected text that contained formatting tags.](https://github.com/livingdocsIO/livingdocs-editor/pull/5699)
-* [ImportApi: ensure untouched flag is respected](https://github.com/livingdocsIO/livingdocs-server/pull/4762)
-* [Confirm remove page action in li-publish-control-delivery](https://github.com/livingdocsIO/livingdocs-editor/pull/5734)
-* [Media Library: Don't show Media Library Navigation/Toolbar Buttons for types with only hidden mediaTypes](https://github.com/livingdocsIO/livingdocs-editor/pull/5742)
+
+- [Editable links: Show current (and not configured link)](https://github.com/livingdocsIO/livingdocs-editor/pull/5554)
+- [Desk-Net: Support any handle for li-desknet-integration](https://github.com/livingdocsIO/livingdocs-server/pull/4672)
+- [Document Copy: Filter unknown components during copy](https://github.com/livingdocsIO/livingdocs-server/pull/4737)
+- [Fix fake progress bar for image drops on embedded livingdoc](https://github.com/livingdocsIO/livingdocs-editor/pull/5708)
+- [Document Editing: Correctly handle multiple dashboard actions](https://github.com/livingdocsIO/livingdocs-editor/pull/5697)
+- [Fix login redirect when session expired using OpenID](https://github.com/livingdocsIO/livingdocs-editor/pull/5684)
+- [Deliveries: Ensure optional url property is handled correctly](https://github.com/livingdocsIO/livingdocs-editor/pull/5672)
+- [Avoid loading content when retrieving lists](https://github.com/livingdocsIO/livingdocs-server/pull/4712)
+- [Disable editing toolbar actions on conflict mode](https://github.com/livingdocsIO/livingdocs-editor/pull/5657)
+- [Add IDs for components of defaultContent on document creation](https://github.com/livingdocsIO/livingdocs-server/pull/4699)
+- [Highlight error for Vue Select inputs](https://github.com/livingdocsIO/livingdocs-editor/pull/5675)
+- [Fix issues related with pasting over selected text that contained formatting tags.](https://github.com/livingdocsIO/livingdocs-editor/pull/5699)
+- [ImportApi: ensure untouched flag is respected](https://github.com/livingdocsIO/livingdocs-server/pull/4762)
+- [Confirm remove page action in li-publish-control-delivery](https://github.com/livingdocsIO/livingdocs-editor/pull/5734)
+- [Media Library: Don't show Media Library Navigation/Toolbar Buttons for types with only hidden mediaTypes](https://github.com/livingdocsIO/livingdocs-editor/pull/5742)
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v194.0.31](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v194.0.31): fix(document-lists): Support list updates with a lot of document ids
 - [v194.0.30](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v194.0.30): fix(performance): Give postgres better query hints by adding a project_id to content type joins
 - [v194.0.29](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v194.0.29): fix(scheduled-publishing): Coerce schedule dates to a proper iso date with time zone
@@ -366,6 +373,7 @@ Here is a list of all patches after the release has been announced.
 - [v??.?.?](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v??.?.?): text
 
 ### Livingdocs Editor Patches
+
 - [v81.20.91](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v81.20.91): fix(scheduled-publishing): handle iso date only once
 - [v81.20.90](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v81.20.90): fix(occupations): Migrate to utc time queries on the billing screen
 - [v81.20.89](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v81.20.89): fix(scheduled-publishing): Send iso dates with timestamp to the server
@@ -456,9 +464,10 @@ Here is a list of all patches after the release has been announced.
 - [v81.20.3](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v81.20.3): fix: update framework version to release-2022-09
 - [v??.?.?](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v??.?.?): text
 
-  ---
+  ***
+
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

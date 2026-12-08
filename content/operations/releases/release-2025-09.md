@@ -563,6 +563,7 @@ We are aware of the following vulnerabilities in the Livingdocs Editor:
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v281.3.46](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v281.3.46): fix: Fix ajv string format for comma separated ids
 
 - [v281.3.45](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v281.3.45): fix(images): Allow gif uploads with 1800 frames
@@ -615,6 +616,7 @@ Here is a list of all patches after the release has been announced.
 - [v281.3.2](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v281.3.2): fix(release-2025-09): Update framework to v32.9.4 (release-2025-09 tag)
 
 ### Livingdocs Editor Patches
+
 - [v119.14.57](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v119.14.57): fix(deps): update dependency fastify from 5.7.3 to 5.8.1 [security]
 
 - [v119.14.56](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v119.14.56): fix(images): Allow gif uploads with 1800 frames

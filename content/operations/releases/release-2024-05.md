@@ -20,11 +20,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-05`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://vimeo.com/1231284786) | Passcode: %k#RI*8%
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/17qMzFWOMIwfkpCb9lunktFfE5oJFwX1IhYqjbj8IQ40/edit)
-* [Dev Webinar Recording](https://vimeo.com/1231284789) | Passcode: tRdq!9OW
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1OHzs_RrQXWyecb8hElK2rOydT8wRE_BNIUdtAX3kuZA/edit?usp=sharing)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://vimeo.com/1231284786) | Passcode: %k#RI*8%
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/17qMzFWOMIwfkpCb9lunktFfE5oJFwX1IhYqjbj8IQ40/edit)
+- [Dev Webinar Recording](https://vimeo.com/1231284789) | Passcode: tRdq!9OW
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1OHzs_RrQXWyecb8hElK2rOydT8wRE_BNIUdtAX3kuZA/edit?usp=sharing)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
@@ -83,7 +83,7 @@ The tag suggestion management feature has been removed from the Livingdocs Edito
 
 Customers should apply the new database migration by running `li-server migrate up`. This drops the `tag_suggestions` table.
 
-⚠️  **Warning:** All data within this table will be irreversibly deleted. Customers must ensure that any open suggestions are migrated to iMatrics' new suggestion management system. To determine that there are no pending suggestions, they should open the Livingdocs editor at `/<project>/tags/imatrics` and verify that there are no pending suggestions visible. Alternatively, they can also execute the following database query and confirm that it returns no results.
+⚠️ **Warning:** All data within this table will be irreversibly deleted. Customers must ensure that any open suggestions are migrated to iMatrics' new suggestion management system. To determine that there are no pending suggestions, they should open the Livingdocs editor at `/<project>/tags/imatrics` and verify that there are no pending suggestions visible. Alternatively, they can also execute the following database query and confirm that it returns no results.
 
 ```sql
 SELECT * FROM tag_suggestions WHERE status LIKE 'open';
@@ -99,7 +99,7 @@ Customers should remove menu items `{liItem: 'tags'}` from their project configu
 
 Customers should verify that _Concept Management and Concept Suggestions_ is enabled in their iMatrics account. If this is not the case, they should reach out to iMatrics to have it enabled.
 
-* [Server PR: Replace iMatrics suggestion management](https://github.com/livingdocsIO/livingdocs-server/pull/6774)
+- [Server PR: Replace iMatrics suggestion management](https://github.com/livingdocsIO/livingdocs-server/pull/6774)
 
 {{< feature-info "liServer" "server" >}}
 ### Remove internal arrays `liServer.onShutdownHandlers` and `liServer.initializedHooks` :fire:
@@ -115,7 +115,8 @@ The internal arrays `liServer.onShutdownHandlers` and `liServer.initializedHooks
 
 Please migrate text count config from `appConfig.textcount` to `projectConfig.editorSettings.textCount`.
 
-Be careful, the `textCount` configuration needs to be written in camelCase in the new location. 
+Be careful, the `textCount` configuration needs to be written in camelCase in the new location.
+
 ```js
 editorSettings: {
   ...
@@ -143,7 +144,7 @@ Livingdocs provides with Table Dashboards a structured and customizable approach
 {{< feature-info "Dashboards" "server" >}}
 ### Angular custom dashboard cards :warning:
 
-As part of our ongoing migration from Angular to Vue, we are deprecating Angular dashboard cards and will remove support for them in `release-2024-11`. Custom dashboard cards are currently supported in media library dashboards and dashboards of type `kanbanBoard`, `taskBoard`, and `dashboard` (deprecated, see  [Deprecating dashboards of type `dashboard`]({{< relref "#dashboards-of-type-dashboard-" >}})). If you are affected by this change, you should consider using the provided upstream dashboard cards instead. If these do not meet your requirements, please migrate your custom dashboard cards to Vue components.
+As part of our ongoing migration from Angular to Vue, we are deprecating Angular dashboard cards and will remove support for them in `release-2024-11`. Custom dashboard cards are currently supported in media library dashboards and dashboards of type `kanbanBoard`, `taskBoard`, and `dashboard` (deprecated, see [Deprecating dashboards of type `dashboard`]({{< relref "#dashboards-of-type-dashboard-" >}})). If you are affected by this change, you should consider using the provided upstream dashboard cards instead. If these do not meet your requirements, please migrate your custom dashboard cards to Vue components.
 
 ## Features
 
@@ -271,9 +272,7 @@ Reference the metadata property in the display filter:
 ```js
 dashboards: [
   {
-    displayFilters: [
-      {metadataPropertyName: 'imatrics'}
-    ]
+    displayFilters: [{metadataPropertyName: 'imatrics'}]
   }
 ]
 ```
@@ -298,9 +297,7 @@ Reference the metadata property in the display filter:
 ```js
 dashboards: [
   {
-    displayFilters: [
-      {metadataPropertyName: 'retresco'}
-    ]
+    displayFilters: [{metadataPropertyName: 'retresco'}]
   }
 ]
 ```
@@ -341,6 +338,7 @@ Next we are improving language support by using language specific fields which a
 ```
 
 We also add the option to configure a german decompounder which will break up compound words. This needs two files a dictionary and a file with hyphenation patterns. Specify the path to those in the settings:
+
 ```js
 {
   elasticIndex: {
@@ -359,7 +357,6 @@ We also add the option to configure a german decompounder which will break up co
 ```
 
 Note that both the language specific fields and the german decompounder need a recreation of the elastic index.
-
 
 {{< feature-info "Document State" "editor" >}}
 ### Manual document status
@@ -409,9 +406,7 @@ Reference the metadata property in the display filter:
 ```js
 dashboards: [
   {
-    displayFilters: [
-      {metadataPropertyName: 'manualDocumentStatus'}
-    ]
+    displayFilters: [{metadataPropertyName: 'manualDocumentStatus'}]
   }
 ]
 ```
@@ -435,7 +430,7 @@ Check out the [breaking changes]({{< ref "#migrate-imatrics-tag-suggestion-manag
 
 For a long time, the Livingdocs Server has supported images and videos import via the Public API. With this release, we also added support for general file imports (e.g. PDF). Now, for all media types, files can be imported into the Livingdocs Media Library from external systems, such as DAMs or similar.
 
-An [additional endpoint]({{< ref "/reference/public-api/imports/files#import-files" >}}) has been introduced `POST api/v1/import/files` to support [Public API file imports]({{< ref "/reference/public-api/imports/files" >}}). Similar to images and videos imports, the endpoint requires parameters an array `files` and `systemName` as input and returns the media library's file id. 
+An [additional endpoint]({{< ref "/reference/public-api/imports/files#import-files" >}}) has been introduced `POST api/v1/import/files` to support [Public API file imports]({{< ref "/reference/public-api/imports/files" >}}). Similar to images and videos imports, the endpoint requires parameters an array `files` and `systemName` as input and returns the media library's file id.
 
 ```js
 {
@@ -464,11 +459,13 @@ Document Statistics allow users to better understand the shape and completeness 
 Statistics include the component counts of a document as well as the character count.
 
 The feature builds on top of existing concepts, respectively extends them:
+
 - New table dashboard cell component [`liTableDashboardCellStatistics`]({{< ref "/reference/project-config/editor-settings#upstream-components" >}})
 - Query DSL for [Base Filters]({{< ref "/customising/advanced/editor-configuration/base-filter#example---filter-by-document-statistics" >}})
 - [Named Display Filters]({{< ref "/customising/advanced/editor-configuration/display-filter#named-filters" >}}) for `includedComponents`, `missingComponents` and `characterCount`
 
 Example Dashboard config excerpt:
+
 ```js
 {
   handle: 'articles',
@@ -511,6 +508,7 @@ Example Dashboard config excerpt:
 ```
 
 Watch out:
+
 - ⚠️&nbsp;&nbsp;Statistics are only computed for new documents. To get them also for old documents, please run the following manual migration and the elasticsearch indexing.
 
   ```bash
@@ -523,45 +521,50 @@ Watch out:
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.
 
 ### Livingdocs Server
+
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
-* [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
-* [CVE-2024-43799](https://nvd.nist.gov/vuln/detail/CVE-2024-43799) patched in `send` v0.19.0
-* [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
-* [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
+
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+- [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+- [CVE-2024-43799](https://nvd.nist.gov/vuln/detail/CVE-2024-43799) patched in `send` v0.19.0
+- [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
+- [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
 
 No known vulnerabilities. :tada:
 
 ### Livingdocs Editor
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8s
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2024-4367](https://github.com/advisories/GHSA-wgrm-67xf-hhpq) patched in `pdfjs-dist` v4.3.136
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
-* [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
-* [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
-* [CVE-2024-45590](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `body-parser` v1.20.3
-* [CVE-2024-45813](https://nvd.nist.gov/vuln/detail/CVE-2024-45813) patched in `find-my-way` v8.2.2
+
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8s
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2024-4367](https://github.com/advisories/GHSA-wgrm-67xf-hhpq) patched in `pdfjs-dist` v4.3.136
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+- [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
+- [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
+- [CVE-2024-45590](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `body-parser` v1.20.3
+- [CVE-2024-45813](https://nvd.nist.gov/vuln/detail/CVE-2024-45813) patched in `find-my-way` v8.2.2
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
 
-* [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
-* [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution.
+- [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v251.8.43](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v251.8.43): fix(import): Do not serialize query strings in import api filename as it could include tokens
 - [v251.8.41](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v251.8.41): fix(character-count): Support excludeFromTextCount on container directives
 - [v251.8.40](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v251.8.40): fix(deps): update dependency express from 4.19.2 to 4.20.0 [security]
@@ -605,6 +608,7 @@ Here is a list of all patches after the release has been announced.
 - [v251.8.2](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v251.8.2): fix(release-2024-05): Update framework to v29.3.7 (release-2024-05 tag)
 
 ### Livingdocs Editor Patches
+
 - [v110.13.82](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.13.82): fix: hide display filters on media board with external sources
 - [v110.13.81](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.13.81): fix(user-avatar): icon size
 - [v110.13.80](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.13.80): fix(menu-item): increase max length
@@ -687,10 +691,10 @@ Here is a list of all patches after the release has been announced.
 - [v110.13.3](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.13.3): fix(bundle): don't show "add to bundle" if no bundle configured
 - [v110.13.2](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.13.2): fix(deps): Upgrade @livingdocs/framework@release-2024-05
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

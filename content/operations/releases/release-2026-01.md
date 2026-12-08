@@ -490,6 +490,7 @@ We are aware of the following vulnerabilities in the Livingdocs Editor:
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v294.0.39](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v294.0.39): fix(deps): update dependency @livingdocs/framework from 32.11.11 to v32.11.12
 - [v294.0.38](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v294.0.38): fix: remove server-lib workspace
 
@@ -535,6 +536,7 @@ Here is a list of all patches after the release has been announced.
 - [v294.0.1](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v294.0.1): fix(release-2026-01): Update framework to v32.11.2 (release-2026-01 tag)
 
 ### Livingdocs Editor Patches
+
 - [v123.3.63](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v123.3.63): fix(deps): update dependency axios from 1.16.0 to 1.18.0 [security]
 - [v123.3.62](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v123.3.62): fix(deps): update dependency @livingdocs/framework from 32.11.11 to v32.11.12
 - [v123.3.61](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v123.3.61): fix(deps): update dependency @babel/core from 7.28.5 to 7.29.6 [security]

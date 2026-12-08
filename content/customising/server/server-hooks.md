@@ -281,11 +281,13 @@ throw validationError({
 // Array of content validation errors
 throw validationError({
   message: 'Unable to publish due to validation errors',
-  errors: [{
-    message: 'Section titles must not be empty',
-    componentId: component.id,
-    directiveName: 'section-title'
-  }]
+  errors: [
+    {
+      message: 'Section titles must not be empty',
+      componentId: component.id,
+      directiveName: 'section-title'
+    }
+  ]
 })
 
 // Single metadata validation error
@@ -298,10 +300,12 @@ throw validationError({
 // Array of metadata validation errors
 throw validationError({
   message: 'Unable to publish due to validation errors',
-  errors: [{
-    message: 'Description cannot contain a number',
-    metadataProperty: 'description',
-    translationLocale: 'en' // optional
-  }]
+  errors: [
+    {
+      message: 'Description cannot contain a number',
+      metadataProperty: 'description',
+      translationLocale: 'en' // optional
+    }
+  ]
 })
 ```

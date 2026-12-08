@@ -27,7 +27,8 @@ const dedent = require('dedent')
 module.exports = {
   name: 'header',
   label: 'Header',
-  iconUrl: 'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_header_and_image.svg',
+  iconUrl:
+    'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_header_and_image.svg',
   directives: [
     {
       name: 'image',

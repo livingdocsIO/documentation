@@ -17,45 +17,45 @@ header:
 
 ## Newsletter
 
-* Subscribe here: https://confirmsubscription.com/h/j/61B064416E79453D
-
+- Subscribe here: https://confirmsubscription.com/h/j/61B064416E79453D
 
 ## Webinar
 
 ### Features
 
-* [Recording](https://us02web.zoom.us/rec/share/TqruhYHYmnfgv4cJoCdwFO7nmGgHfNFsRXpe8ZVFxm0z4H4sAyiHdcBxsX9KuKkc.espYdCzJ3EvJqyPz) | PW: 9RmW6ZH#
-* [Documentation](https://docs.google.com/document/d/1HF5icxlcjgFTuzj-vcTugowQLIm0FXnFvUwakPozCkE/edit?usp=sharing)
+- [Recording](https://us02web.zoom.us/rec/share/TqruhYHYmnfgv4cJoCdwFO7nmGgHfNFsRXpe8ZVFxm0z4H4sAyiHdcBxsX9KuKkc.espYdCzJ3EvJqyPz) | PW: 9RmW6ZH#
+- [Documentation](https://docs.google.com/document/d/1HF5icxlcjgFTuzj-vcTugowQLIm0FXnFvUwakPozCkE/edit?usp=sharing)
 
 ### Developers
 
-* [Recording](https://us02web.zoom.us/rec/share/QFejRPVPrcslXGHCiOXqh5mDix5nSLiAu4IH5zIN_JvaqUSDSfA7Ts6GJSQT5Wz6.61tmJBF6CL6eFeRL) | PW: 2!OqE8n&
-* [Slides](https://docs.google.com/presentation/d/1vJSl1_t8jBbsIuSnT3dNsD7K_Sm9HuPeAHoGAL8A83o/edit#slide=id.g5d9a6eb16f_1_0)
+- [Recording](https://us02web.zoom.us/rec/share/QFejRPVPrcslXGHCiOXqh5mDix5nSLiAu4IH5zIN_JvaqUSDSfA7Ts6GJSQT5Wz6.61tmJBF6CL6eFeRL) | PW: 2!OqE8n&
+- [Slides](https://docs.google.com/presentation/d/1vJSl1_t8jBbsIuSnT3dNsD7K_Sm9HuPeAHoGAL8A83o/edit#slide=id.g5d9a6eb16f_1_0)
 
 ## System Requirements
 
 ### Suggested
-|Name|Version|
-|-|-|
-|Node|16|
-|NPM|7|
-|Postgres|13|
-|Elasticsearch|7|
-|Redis|6|
-|Livingdocs Server Docker Image|livingdocs/server-base:16|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:16|
+
+| Name                           | Version                   |
+| ------------------------------ | ------------------------- |
+| Node                           | 16                        |
+| NPM                            | 7                         |
+| Postgres                       | 13                        |
+| Elasticsearch                  | 7                         |
+| Redis                          | 6                         |
+| Livingdocs Server Docker Image | livingdocs/server-base:16 |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:16 |
 
 ### Minimal
-|Name|Version|
-|-|-|
-|Node|14 :fire:|
-|NPM|7|
-|Postgres|9.6 (Deprecated Postgres 9 and 10)|
-|Elasticsearch|6.x|
-|Redis|5|
-|Livingdocs Server Docker Image|livingdocs/server-base:14.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:14.3|
 
+| Name                           | Version                            |
+| ------------------------------ | ---------------------------------- |
+| Node                           | 14 :fire:                          |
+| NPM                            | 7                                  |
+| Postgres                       | 9.6 (Deprecated Postgres 9 and 10) |
+| Elasticsearch                  | 6.x                                |
+| Redis                          | 5                                  |
+| Livingdocs Server Docker Image | livingdocs/server-base:14.3        |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:14.3        |
 
 ## Highlights
 
@@ -63,11 +63,10 @@ header:
 
 Allows to export/import a document via drag + drop (only between 2 projects of the same design on the same server). A user can drag a document A in project A onto the dashboard of project B, then the dropped document will be imported.
 
-* References
-  * [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4387)
-  * [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3604)
-  * [Documentation](https://github.com/livingdocsIO/documentation/pull/404)
-
+- References
+  - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4387)
+  - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3604)
+  - [Documentation](https://github.com/livingdocsIO/documentation/pull/404)
 
 ### Comment mentions :tada:
 
@@ -75,15 +74,15 @@ Allows to mention another user in the comments. When writing '@' in a comment a 
 
 Important: If you want to use comments mentioning, you have to enable [Notifications]({{< ref "/guides/editor/notifications/" >}})
 
-* References
-  * [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4375)
-  * [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3652)
-  * [Documentation](https://github.com/livingdocsIO/documentation/pull/403)
-
+- References
+  - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4375)
+  - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3652)
+  - [Documentation](https://github.com/livingdocsIO/documentation/pull/403)
 
 ### Composition API (in beta)
 
 There is a new public api endpoint:
+
 ```http
 POST /api/beta/composition/:documentId
 ```
@@ -94,49 +93,48 @@ It also offers optimised performance for all those tasks and will replace the Re
 
 We plan to add additional functionalities like automatic design updates of documents and more to the composition Api in upcoming releases and are open for inputs what we could add to the composition Api.
 
-* [Composition API](https://github.com/livingdocsIO/livingdocs-server/pull/3667)
-* [Public API Doc](https://github.com/livingdocsIO/livingdocs-editor/pull/4434)
+- [Composition API](https://github.com/livingdocsIO/livingdocs-server/pull/3667)
+- [Public API Doc](https://github.com/livingdocsIO/livingdocs-editor/pull/4434)
 
 ### Media Library - Multi Language :tada:
 
 With the introduction of the multi language metadata feature, one can now translate metadata into different languages.
 
-* References
-  * [Documentation](https://github.com/livingdocsIO/documentation/pull/402)
-  * [Multilanguage Metadata for Images](https://github.com/livingdocsIO/livingdocs-editor/pull/4283)
-  * [Multilanguage Metadata for Videos](https://github.com/livingdocsIO/livingdocs-editor/pull/4372)
-  * [Prefilling for Images](https://github.com/livingdocsIO/livingdocs-editor/pull/4357)
-  * [Multilanguage Media Upload](https://github.com/livingdocsIO/livingdocs-editor/pull/4364)
-  * [Multilanguage Media Library Types](https://github.com/livingdocsIO/livingdocs-server/pull/3512)
-  * [Media Library Support for Granular Patches](https://github.com/livingdocsIO/livingdocs-server/pull/3624)
-  * [Replace / Translate Assets Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/4393) :gift:
+- References
+  - [Documentation](https://github.com/livingdocsIO/documentation/pull/402)
+  - [Multilanguage Metadata for Images](https://github.com/livingdocsIO/livingdocs-editor/pull/4283)
+  - [Multilanguage Metadata for Videos](https://github.com/livingdocsIO/livingdocs-editor/pull/4372)
+  - [Prefilling for Images](https://github.com/livingdocsIO/livingdocs-editor/pull/4357)
+  - [Multilanguage Media Upload](https://github.com/livingdocsIO/livingdocs-editor/pull/4364)
+  - [Multilanguage Media Library Types](https://github.com/livingdocsIO/livingdocs-server/pull/3512)
+  - [Media Library Support for Granular Patches](https://github.com/livingdocsIO/livingdocs-server/pull/3624)
+  - [Replace / Translate Assets Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/4393) :gift:
 
 ### Media Library - File - Add Support for Files :tada:
 
 Additionally to the existing images and videos, we now also support files in the Media Library. Files can be added to documents in order to allow downloads, e.g. providing a downloadable press release next to an article.
 
-* References
-  * [File Upload Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/4373)
-  * [File Icons Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/4385)
-  * [File Upload Server](https://github.com/livingdocsIO/livingdocs-server/pull/3595)
-  * [Documentation Media Type mediaFile](https://github.com/livingdocsIO/documentation/pull/395)
-  * [Documentation Media Library Config](https://github.com/livingdocsIO/documentation/pull/393)
-
+- References
+  - [File Upload Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/4373)
+  - [File Icons Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/4385)
+  - [File Upload Server](https://github.com/livingdocsIO/livingdocs-server/pull/3595)
+  - [Documentation Media Type mediaFile](https://github.com/livingdocsIO/documentation/pull/395)
+  - [Documentation Media Library Config](https://github.com/livingdocsIO/documentation/pull/393)
 
 ### Media Library - Video - Add Transcoding Metadata Plugin :tada:
 
 With the video transcoding metadata plugin
+
 - You can notify an external system to start transcoding a video
 - The external system can call the public API and respond with transcoding state
 - The editor shows the current state
 
 * References
-  * [Documentation](https://github.com/livingdocsIO/documentation/pull/397)
-  * [Basic Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4324)
-  * [Basic Server PR](https://github.com/livingdocsIO/livingdocs-editor/pull/3568)
-  * [Update Transcoding State in Realtime w/o reload](https://github.com/livingdocsIO/livingdocs-editor/pull/4382)
-  * [Realtime Metadata Sync for li-transcoding state](https://github.com/livingdocsIO/livingdocs-server/pull/3665)
-
+  - [Documentation](https://github.com/livingdocsIO/documentation/pull/397)
+  - [Basic Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4324)
+  - [Basic Server PR](https://github.com/livingdocsIO/livingdocs-editor/pull/3568)
+  - [Update Transcoding State in Realtime w/o reload](https://github.com/livingdocsIO/livingdocs-editor/pull/4382)
+  - [Realtime Metadata Sync for li-transcoding state](https://github.com/livingdocsIO/livingdocs-server/pull/3665)
 
 ### Sitemaps + Feeds :tada:
 
@@ -144,25 +142,21 @@ With the video transcoding metadata plugin
 - We support you to implement your own RSS Feed (RSS 2.0) via server APIs (because feeds are highly customizable)
 
 * References
-  * [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3664)
-  * [Guide on how to generate Sitemaps & Feeds](https://github.com/livingdocsIO/documentation/pull/401)
-  * [Public API doc](https://github.com/livingdocsIO/livingdocs-editor/pull/4409)
-
+  - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3664)
+  - [Guide on how to generate Sitemaps & Feeds](https://github.com/livingdocsIO/documentation/pull/401)
+  - [Public API doc](https://github.com/livingdocsIO/livingdocs-editor/pull/4409)
 
 ### New License Model and Billing :tada:
 
 We provide a new "Billing" screen in the server admin backend that shows per month which kinds of users are on the system and the changes from month to month. In that way customers can keep track of their inferred license costs.
 Also, all screens to invite users to your projects now require you to specify the kind of user: Editorial User (full license), Freelancer or Technical User (free). The employment type can be corrected if need be on the server admin detail screen.
 
-* References
-  * [License Model - Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4334)
-  * [License Model - Server PR Iteration 1](https://github.com/livingdocsIO/livingdocs-server/pull/3594)
-  * [License Model - Server PR Iteration 2](https://github.com/livingdocsIO/livingdocs-server/pull/3637)
-  * [Billing - Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4388)
-  * [Billing - Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3669)
-
-
-
+- References
+  - [License Model - Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4334)
+  - [License Model - Server PR Iteration 1](https://github.com/livingdocsIO/livingdocs-server/pull/3594)
+  - [License Model - Server PR Iteration 2](https://github.com/livingdocsIO/livingdocs-server/pull/3637)
+  - [Billing - Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4388)
+  - [Billing - Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3669)
 
 ## Breaking Changes :fire:
 
@@ -223,7 +217,6 @@ livingdocs-server migrate up
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4256)
 
-
 ##### Add Strict Schema Validation for JSON Schema :fire:
 
 - We've migrated our json validator from `tv4` to `ajv` and applied a :fire: strict schema validation.
@@ -244,15 +237,11 @@ body: {
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3681)
 
-
-
-
 #### Remove set() hook for metadata plugins :fire:
 
 :fire: Remove `set()` hook for metadata plugins. Use `onUpdate()` instead.
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3541)
-
 
 #### Remove Gravatar for User Avatars as Default Solution :fire:
 
@@ -261,7 +250,6 @@ User Avatars are now generated using initials of the user name (first letter of 
 Gravatar: If you want to keep using Gravatar for user avatars, you have to opt-in by setting `app.useGravatar: true` in the editor config.
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4250)
-
 
 #### LegacyDocumentModel Getters :fire:
 
@@ -287,13 +275,14 @@ module.exports = {
     {
       handle: 'title',
       type: 'li-text',
-      ui: {component: 'liMetaTextForm'},
+      ui: {component: 'liMetaTextForm'}
     }
   ]
 }
 ```
 
 References:
+
 - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4373)
 
 #### Remove Registration Endpoints :fire:
@@ -302,8 +291,8 @@ References:
 - :fire: removed editing API endpoint `register/website`
 
 References:
-- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3594)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3594)
 
 ### Configs :fire:
 
@@ -337,7 +326,6 @@ We removed a few server configs which are deprecated for a long time.
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3577)
 
-
 #### Media Library Server Config :fire:
 
 - :fire: remove serverConfig `assetManagement` (googleVision and enabled has no effect since release-2020-07)
@@ -347,8 +335,8 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3
 - :fire: remove serverConfig `mediaLibrary.paginationSize` (had no effect since release-2020-07)
 
 References:
-- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3642)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3642)
 
 #### Moved Elasticsearch Properties :fire:
 
@@ -359,8 +347,8 @@ The server configuration `search.indexer` got moved into `elasticIndex`. The old
 - :fire: Move `search.indexer.maxCpu` to `elasticIndex.maxCpu`
 
 References:
-- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3640)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3640)
 
 #### Handles and mediaLibraryEntry.asset.url :fire:
 
@@ -373,13 +361,14 @@ Please alert us if the pattern is too restrictive. We already applied those patt
 In all the cases known to us, this won't affect the existing setups.
 
 ##### mediaLibraryEntry.asset.url
+
 Before the changes in here either the `mediaLibraryEntry.asset.key` or `mediaLibraryEntry.asset.url` were mandatory on an media library asset object. From now on the `url` is not considered as fallback for the key and therefore the `key` property is :fire: `mandatory`.
 This change shouldn't affect you and you should see warnings in case you've invoked the internal apis without key, you should see a validation error.
 Please let us know if you run into any issues with that.
 
 References:
-- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3672)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3672)
 
 ### Drop Callback Support :fire:
 
@@ -388,6 +377,7 @@ References:
 :fire: Remove callback support for `authenticationApi` (`server.features.api('li-authentication')`) functions. Only promise based calls are supported.
 
 References:
+
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3633)
 
 #### Drop Callbacks for localAuthenticationApi :fire:
@@ -395,23 +385,21 @@ References:
 :fire: Remove callback support for localAuthenticationApi (server.features.api('li-authentication-local')) functions. Only promise based calls are supported
 
 References:
+
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3670)
-
-
-
 
 ## Deprecations
 
 We did a cleanup for asset related server configs and moved them into the mediaLibrary feature. The old configs are still supported, but we suggest to move them now.
 
-🔧  Deprecate server config `files`. Move config to server config `mediaLibrary.files`
-🔧  Deprecate server config `videos`. Move config to server config `mediaLibrary.videos`
-🔧  Deprecate server config `images`. Move config to server config `mediaLibrary.images`
+🔧 Deprecate server config `files`. Move config to server config `mediaLibrary.files`
+🔧 Deprecate server config `videos`. Move config to server config `mediaLibrary.videos`
+🔧 Deprecate server config `images`. Move config to server config `mediaLibrary.images`
 
 References:
-* [Server PR - files/videos](https://github.com/livingdocsIO/livingdocs-server/pull/3595)
-* [Server PR - images](https://github.com/livingdocsIO/livingdocs-server/pull/3627)
 
+- [Server PR - files/videos](https://github.com/livingdocsIO/livingdocs-server/pull/3595)
+- [Server PR - images](https://github.com/livingdocsIO/livingdocs-server/pull/3627)
 
 ## APIs :gift:
 
@@ -420,19 +408,21 @@ References:
 #### Includes API
 
 The includes API got a lot of improvements regarding batch loading and performance, please check out the [pull request](https://github.com/livingdocsIO/livingdocs-server/pull/3618) to get more info. The most important features are:
+
 - Bulk include resolver
 - Preloading include param refrences
 - Duplicate Filtering
 - Added `li-list` metadata plugin
 
 Extended APIs:
+
 - 🎁 `includesApi.resolveIncludes({options, includes})`: resolve multiple includes at once. This will automatically batch requests with the new batchLoader. This will drastically reduce the number of database requests as well as response times.
 - 🍬 `includesApi.resolveIncludes({..., batchLoader})`: you can now pass in a batchLoader instance.
 - 🎁 `includesApi.buildOptions({documentVersion})`: new helper method to build the options params which need to be passed to resolveInclude() and resolveIncludes()
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3618)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3618)
 
 #### Sitemaps API
 
@@ -445,7 +435,8 @@ Added a new Sitemaps API to simplify setting up and maintaining sitemaps and RSS
 The renderFeedXml is based on [RSS 2.0 Specification](https://validator.w3.org/feed/docs/rss2.html)
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3664)
+
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3664)
 
 #### Import API
 
@@ -457,14 +448,16 @@ References:
 
 #### Document List API
 
-* 🎁 `documentListApi.get(id, null, {reverseMatched: false})` - Add reverse option
+- 🎁 `documentListApi.get(id, null, {reverseMatched: false})` - Add reverse option
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3654)
+
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3654)
 
 #### DocumentVersion
 
 Some customers still use internal properties of the `DocumentVersion` model which always can change. Please don't use them.
+
 - :fire: don't use `documentVersion.documentEntity`
 - :fire: don't use `documentVersion.revisionEntity`
 - :fire: don't use `documentVersion.publicationEntity`
@@ -475,6 +468,7 @@ Always use the [official API of the documentVersion](https://github.com/livingdo
 We also have deprecated some functions in the `DocumentVersion`. Please go through the list below and replace internal and deprecated calls.
 
 **Deprecations**
+
 - `documentVersion.getContentType()` -> `documentVersion.contentType`
 - `documentVersion.getDocumentType()` -> `documentVersion.documentType`
 - `documentVersion.getProjectId()` -> `documentVersion.projectId`
@@ -487,10 +481,6 @@ We also have deprecated some functions in the `DocumentVersion`. Please go throu
 - `documentVersion.getMetadataSource()` -> `documentVersion.metadataSource`
 - `documentVersion.getSystemdata()` -> `documentVersion.systemdata`
 
-
-
-
-
 ### Public API's
 
 #### Add Filters for latestPublications
@@ -498,47 +488,52 @@ We also have deprecated some functions in the `DocumentVersion`. Please go throu
 Introduce more filters on `api/v1/documents/latestPublications`.
 
 `/api/v1/documents/latestPublications`
+
 - 🎁 Introduce `?reverse=true` to order publications in ascending order
 - 🎁 Introduce `?contentTypes=regular,interview` content type filters
 - 🎁 Introduce `?documentTypes=article,page` document type filters
 - 🎁 Introduce `?id.gte=1&id.lte=100` range filters
-Supported filters: `id.gte`, `id.gt`, `id.lte`, `id.lt`, `publishedAt.gte`, `publishedAt.gt`, `publishedAt.lte`, `publishedAt.lt`
+  Supported filters: `id.gte`, `id.gt`, `id.lte`, `id.lt`, `publishedAt.gte`, `publishedAt.gt`, `publishedAt.lte`, `publishedAt.lt`
 
 `/api/v1/publicationEvents`
+
 - 🎁 Introduce `?reverse` in addition to `/api/v1/publicationEvents?reverse=true`
 - 🎁 Introduce `?contentTypes=regular,interview` content type filters
 - 🎁 Introduce `?documentTypes=article,page` document type filters
 - 🎁 Introduce `?id.gte=1&id.lte=100` range filters
-Supported filters: `id.gte`, `id.gt`, `id.lte`, `id.lt`, `createdAt.gte`, `createdAt.gt`, `createdAt.lte`, `createdAt.lt`
+  Supported filters: `id.gte`, `id.gt`, `id.lte`, `id.lt`, `createdAt.gte`, `createdAt.gt`, `createdAt.lte`, `createdAt.lt`
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3596)
-* [Documentation](https://github.com/livingdocsIO/livingdocs-editor/pull/4336)
+
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3596)
+- [Documentation](https://github.com/livingdocsIO/livingdocs-editor/pull/4336)
 
 #### Media Library - Add Version property
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3567)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3567)
 
 #### Document Import - Set Creation Date of Publication
 
 Allows to import documents with a publicationDate flag which will set the creation date of a publication.
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3569)
-* [Documentation](https://github.com/livingdocsIO/documentation/pull/390)
+
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3569)
+- [Documentation](https://github.com/livingdocsIO/documentation/pull/390)
 
 #### Sitemaps
 
 Allows to get sitemap infos. Two new HTTP endpoints accessible with a public API token with the 'read'-scope
 
-- 🎁 Introduce  `GET ${serverUrl}/api/v1/sitemaps/index?contentTypes=articles&baseUrl=https://livingdocs.io` (public API token with 'read'-scope needed)
-- 🎁 Introduce  `GET ${serverUrl}/api/v1/sitemaps/entries?date=2020-01&contentTypes=article&baseUrl=https://livingdocs.io/&entriesPerPage=20000` (public API token with 'read'-scope needed)
+- 🎁 Introduce `GET ${serverUrl}/api/v1/sitemaps/index?contentTypes=articles&baseUrl=https://livingdocs.io` (public API token with 'read'-scope needed)
+- 🎁 Introduce `GET ${serverUrl}/api/v1/sitemaps/entries?date=2020-01&contentTypes=article&baseUrl=https://livingdocs.io/&entriesPerPage=20000` (public API token with 'read'-scope needed)
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3664)
-* [Documentation](https://github.com/livingdocsIO/livingdocs-editor/pull/4409)
+
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3664)
+- [Documentation](https://github.com/livingdocsIO/livingdocs-editor/pull/4409)
 
 ### Server CLI
 
@@ -547,8 +542,8 @@ References:
 `livingdocs-server project-truncate -p <your-project> -y` truncates documents in Elasticsearch too (instead of only truncating Postgres documents).
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3545)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3545)
 
 ## Other Changes
 
@@ -558,97 +553,93 @@ When you opt-in by setting the editor config to `metadata.useVueBasedFormRenderi
 
 :gift: You can support us with the transition to Vue when opt-in to the vue based form rendering.
 
-
 References:
-* [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4231)
+
+- [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4231)
 
 #### Features
 
-* Add `minLength`, `recommendedMinLength` and `recommendedMaxLength` to `doc-editable` directive [livingdocs-editor #4255](https://github.com/livingdocsIO/livingdocs-editor/pull/4255) :gift:
-* Woodwing: Add media source example into the example server [livingdocs-server #3565](https://github.com/livingdocsIO/livingdocs-server/pull/3565) :gift:
-* Auth: Sync OpenId Connect user groups on login [livingdocs-server #3563](https://github.com/livingdocsIO/livingdocs-server/pull/3563) :gift:
-* Storage: Add support for storage prefix [livingdocs-server #3587](https://github.com/livingdocsIO/livingdocs-server/pull/3587) :gift:
-* Includes: add bulk resolve endpoint to editingApi [livingdocs-server #3688](https://github.com/livingdocsIO/livingdocs-server/pull/3688) :gift:
-* Toolbar: Add localised quotation marks to toolbar [livingdocs-editor #4391](https://github.com/livingdocsIO/livingdocs-editor/pull/4391) :gift:
-
+- Add `minLength`, `recommendedMinLength` and `recommendedMaxLength` to `doc-editable` directive [livingdocs-editor #4255](https://github.com/livingdocsIO/livingdocs-editor/pull/4255) :gift:
+- Woodwing: Add media source example into the example server [livingdocs-server #3565](https://github.com/livingdocsIO/livingdocs-server/pull/3565) :gift:
+- Auth: Sync OpenId Connect user groups on login [livingdocs-server #3563](https://github.com/livingdocsIO/livingdocs-server/pull/3563) :gift:
+- Storage: Add support for storage prefix [livingdocs-server #3587](https://github.com/livingdocsIO/livingdocs-server/pull/3587) :gift:
+- Includes: add bulk resolve endpoint to editingApi [livingdocs-server #3688](https://github.com/livingdocsIO/livingdocs-server/pull/3688) :gift:
+- Toolbar: Add localised quotation marks to toolbar [livingdocs-editor #4391](https://github.com/livingdocsIO/livingdocs-editor/pull/4391) :gift:
 
 #### Improvements
 
-* Do not use offensive project handles [livingdocs-server #3589](https://github.com/livingdocsIO/livingdocs-server/pull/3589) :gift:
-* Show tasks in toolbar as soon as the content-type has a task config [livingdocs-editor #4359](https://github.com/livingdocsIO/livingdocs-editor/pull/4359) :gift:
-* MediaLibrary
-  * Download files in editor via server [livingdocs-server #3627](https://github.com/livingdocsIO/livingdocs-server/pull/3627) :gift:
-  * Improve config error handling [livingdocs-server #3647](https://github.com/livingdocsIO/livingdocs-server/pull/3647) :gift:
-  * Use video poster image in dashboard card [livingdocs-editor #4363](https://github.com/livingdocsIO/livingdocs-editor/pull/4363) :gift:
-* Public API: fix order and validation in `/api/v1/documents/latestPublications` [livingdocs-server #3649](https://github.com/livingdocsIO/livingdocs-server/pull/3649) :gift:
-* Editor
-  * Emitting event before a connection is initialised no longer throws errors. [livingdocs-editor #4366](https://github.com/livingdocsIO/livingdocs-editor/pull/4366) :gift:
-  * Consider image drop cases with insertsBlocked [livingdocs-editor #4377](https://github.com/livingdocsIO/livingdocs-editor/pull/4377) :gift:
-  * Configure Icons for each ContentType [livingdocs-editor #4339](https://github.com/livingdocsIO/livingdocs-editor/pull/4339) :gift:
-  * Imatrics performance improvements [livingdocs-editor #4347](https://github.com/livingdocsIO/livingdocs-editor/pull/4347) :gift:
-  * Includes: bulk resolve includes [livingdocs-editor #4400](https://github.com/livingdocsIO/livingdocs-editor/pull/4400) :gift:
+- Do not use offensive project handles [livingdocs-server #3589](https://github.com/livingdocsIO/livingdocs-server/pull/3589) :gift:
+- Show tasks in toolbar as soon as the content-type has a task config [livingdocs-editor #4359](https://github.com/livingdocsIO/livingdocs-editor/pull/4359) :gift:
+- MediaLibrary
+  - Download files in editor via server [livingdocs-server #3627](https://github.com/livingdocsIO/livingdocs-server/pull/3627) :gift:
+  - Improve config error handling [livingdocs-server #3647](https://github.com/livingdocsIO/livingdocs-server/pull/3647) :gift:
+  - Use video poster image in dashboard card [livingdocs-editor #4363](https://github.com/livingdocsIO/livingdocs-editor/pull/4363) :gift:
+- Public API: fix order and validation in `/api/v1/documents/latestPublications` [livingdocs-server #3649](https://github.com/livingdocsIO/livingdocs-server/pull/3649) :gift:
+- Editor
+  - Emitting event before a connection is initialised no longer throws errors. [livingdocs-editor #4366](https://github.com/livingdocsIO/livingdocs-editor/pull/4366) :gift:
+  - Consider image drop cases with insertsBlocked [livingdocs-editor #4377](https://github.com/livingdocsIO/livingdocs-editor/pull/4377) :gift:
+  - Configure Icons for each ContentType [livingdocs-editor #4339](https://github.com/livingdocsIO/livingdocs-editor/pull/4339) :gift:
+  - Imatrics performance improvements [livingdocs-editor #4347](https://github.com/livingdocsIO/livingdocs-editor/pull/4347) :gift:
+  - Includes: bulk resolve includes [livingdocs-editor #4400](https://github.com/livingdocsIO/livingdocs-editor/pull/4400) :gift:
 
 ### Bugfixes
 
 #### Security
 
-* Prevent identity creation without a user  [livingdocs-server #3560](https://github.com/livingdocsIO/livingdocs-server/pull/3560) :beetle:
-* Do not send out too many 'new device login' emails [livingdocs-server #3571](https://github.com/livingdocsIO/livingdocs-server/pull/3571) :beetle:
-* Users will be able to log in even if new device emails cant be sent [livingdocs-server #3597](https://github.com/livingdocsIO/livingdocs-server/pull/3597) :beetle:
-* Correctly redirect upon signup [livingdocs-editor #4232](https://github.com/livingdocsIO/livingdocs-editor/pull/4232) :beetle:
-* Log users in even if they dont have a default design [livingdocs-editor #4275](https://github.com/livingdocsIO/livingdocs-editor/pull/4275) :beetle:
+- Prevent identity creation without a user [livingdocs-server #3560](https://github.com/livingdocsIO/livingdocs-server/pull/3560) :beetle:
+- Do not send out too many 'new device login' emails [livingdocs-server #3571](https://github.com/livingdocsIO/livingdocs-server/pull/3571) :beetle:
+- Users will be able to log in even if new device emails cant be sent [livingdocs-server #3597](https://github.com/livingdocsIO/livingdocs-server/pull/3597) :beetle:
+- Correctly redirect upon signup [livingdocs-editor #4232](https://github.com/livingdocsIO/livingdocs-editor/pull/4232) :beetle:
+- Log users in even if they dont have a default design [livingdocs-editor #4275](https://github.com/livingdocsIO/livingdocs-editor/pull/4275) :beetle:
 
 #### Editor
 
-* Link tool
-  * Make removing an existing link possible again [livingdocs-editor #4321](https://github.com/livingdocsIO/livingdocs-editor/pull/4321) :beetle:
-  * Improve delivery path pattern matching and handling of matching paths with nonexisting IDs [livingdocs-editor #4325](https://github.com/livingdocsIO/livingdocs-editor/pull/4325) :beetle:
-* Multiselect: Only allow to transform available components of a content-type [livingdocs-editor #4331](https://github.com/livingdocsIO/livingdocs-editor/pull/4331) :beetle:
-* Clipboard
-  * Fix drag and drop of a container [livingdocs-editor #4243](https://github.com/livingdocsIO/livingdocs-editor/pull/4243) :beetle:
-  * Render includes when dropping a component from the clipboard [livingdocs-editor #4330](https://github.com/livingdocsIO/livingdocs-editor/pull/4330) :beetle:
-  * Do not insert default content when dropping a component [livingdocs-editor #4358](https://github.com/livingdocsIO/livingdocs-editor/pull/4358) :beetle:
-* Search Filter: Fix multiSourceSearch to use filters [livingdocs-editor #4257](https://github.com/livingdocsIO/livingdocs-editor/pull/4257) :beetle:
-* Editor Admin
-  * Fix ordering of semantic versions in design screen [livingdocs-editor #4260](https://github.com/livingdocsIO/livingdocs-editor/pull/4260) :beetle:
-  * Fix group screen errors [livingdocs-editor #4226](https://github.com/livingdocsIO/livingdocs-editor/pull/4226) :beetle:
-  * Webhooks: fix the form layout for the event checkboxes [livingdocs-editor #4320](https://github.com/livingdocsIO/livingdocs-editor/pull/4320) :beetle:
-* Includes: Fix checkboxes for twitch and instagram include [livingdocs-editor #4262](https://github.com/livingdocsIO/livingdocs-editor/pull/4262) :beetle:
-* Show correct message when server is offline and proxiedHost is enabled [livingdocs-editor #4264](https://github.com/livingdocsIO/livingdocs-editor/pull/4264) :beetle:
-* Metadata
-  * li-text: correctly render when `config.useAsTitle` [livingdocs-editor #4270](https://github.com/livingdocsIO/livingdocs-editor/pull/4270) :beetle:
-  * li-image: Crop url fix [livingdocs-editor #4348](https://github.com/livingdocsIO/livingdocs-editor/pull/4348) :beetle:
-  * li-image / li-poster-image: Crop handling [livingdocs-editor #4352](https://github.com/livingdocsIO/livingdocs-editor/pull/4352) :beetle:
-  * li-date-time-validity: Ensure date input format for all metadata fields is ISO 8601 compatible [livingdocs-editor #4356](https://github.com/livingdocsIO/livingdocs-editor/pull/4356) :beetle:
-* Images:
-  * Fix the step behavior of the zoom buttons on the image cropper [livingdocs-editor #4367](https://github.com/livingdocsIO/livingdocs-editor/pull/4367) :beetle:
-  * Fix issue where an image could not be dropped onto a directive of a fixed component if no insert before or after this component is allowed. [livingdocs-editor #4377](https://github.com/livingdocsIO/livingdocs-editor/pull/4377) :beetle:
-* Upload Center: Don't close the upload dialog when the crop tool is opened from the upload dialog [livingdocs-editor #4383](https://github.com/livingdocsIO/livingdocs-editor/pull/4383) :beetle:
-* Comments: Init comments only when they are enabled on collab bar [livingdocs-editor #4337](https://github.com/livingdocsIO/livingdocs-editor/pull/4337) :beetle:
-* Handle multiple open dialogs in dialogService [livingdocs-editor #4383](https://github.com/livingdocsIO/livingdocs-editor/pull/4383) :beetle:
-
+- Link tool
+  - Make removing an existing link possible again [livingdocs-editor #4321](https://github.com/livingdocsIO/livingdocs-editor/pull/4321) :beetle:
+  - Improve delivery path pattern matching and handling of matching paths with nonexisting IDs [livingdocs-editor #4325](https://github.com/livingdocsIO/livingdocs-editor/pull/4325) :beetle:
+- Multiselect: Only allow to transform available components of a content-type [livingdocs-editor #4331](https://github.com/livingdocsIO/livingdocs-editor/pull/4331) :beetle:
+- Clipboard
+  - Fix drag and drop of a container [livingdocs-editor #4243](https://github.com/livingdocsIO/livingdocs-editor/pull/4243) :beetle:
+  - Render includes when dropping a component from the clipboard [livingdocs-editor #4330](https://github.com/livingdocsIO/livingdocs-editor/pull/4330) :beetle:
+  - Do not insert default content when dropping a component [livingdocs-editor #4358](https://github.com/livingdocsIO/livingdocs-editor/pull/4358) :beetle:
+- Search Filter: Fix multiSourceSearch to use filters [livingdocs-editor #4257](https://github.com/livingdocsIO/livingdocs-editor/pull/4257) :beetle:
+- Editor Admin
+  - Fix ordering of semantic versions in design screen [livingdocs-editor #4260](https://github.com/livingdocsIO/livingdocs-editor/pull/4260) :beetle:
+  - Fix group screen errors [livingdocs-editor #4226](https://github.com/livingdocsIO/livingdocs-editor/pull/4226) :beetle:
+  - Webhooks: fix the form layout for the event checkboxes [livingdocs-editor #4320](https://github.com/livingdocsIO/livingdocs-editor/pull/4320) :beetle:
+- Includes: Fix checkboxes for twitch and instagram include [livingdocs-editor #4262](https://github.com/livingdocsIO/livingdocs-editor/pull/4262) :beetle:
+- Show correct message when server is offline and proxiedHost is enabled [livingdocs-editor #4264](https://github.com/livingdocsIO/livingdocs-editor/pull/4264) :beetle:
+- Metadata
+  - li-text: correctly render when `config.useAsTitle` [livingdocs-editor #4270](https://github.com/livingdocsIO/livingdocs-editor/pull/4270) :beetle:
+  - li-image: Crop url fix [livingdocs-editor #4348](https://github.com/livingdocsIO/livingdocs-editor/pull/4348) :beetle:
+  - li-image / li-poster-image: Crop handling [livingdocs-editor #4352](https://github.com/livingdocsIO/livingdocs-editor/pull/4352) :beetle:
+  - li-date-time-validity: Ensure date input format for all metadata fields is ISO 8601 compatible [livingdocs-editor #4356](https://github.com/livingdocsIO/livingdocs-editor/pull/4356) :beetle:
+- Images:
+  - Fix the step behavior of the zoom buttons on the image cropper [livingdocs-editor #4367](https://github.com/livingdocsIO/livingdocs-editor/pull/4367) :beetle:
+  - Fix issue where an image could not be dropped onto a directive of a fixed component if no insert before or after this component is allowed. [livingdocs-editor #4377](https://github.com/livingdocsIO/livingdocs-editor/pull/4377) :beetle:
+- Upload Center: Don't close the upload dialog when the crop tool is opened from the upload dialog [livingdocs-editor #4383](https://github.com/livingdocsIO/livingdocs-editor/pull/4383) :beetle:
+- Comments: Init comments only when they are enabled on collab bar [livingdocs-editor #4337](https://github.com/livingdocsIO/livingdocs-editor/pull/4337) :beetle:
+- Handle multiple open dialogs in dialogService [livingdocs-editor #4383](https://github.com/livingdocsIO/livingdocs-editor/pull/4383) :beetle:
 
 #### Server
 
-* Fix Desk-Net plugin [livingdocs-server #3547](https://github.com/livingdocsIO/livingdocs-server/pull/3547) :beetle:
-* Seeding: Always reset project handle cache on every project seeding [livingdocs-server #3556](https://github.com/livingdocsIO/livingdocs-server/pull/3556) :beetle:
-* Lists: Fix config schema validation [livingdocs-server #3579](https://github.com/livingdocsIO/livingdocs-server/pull/3579) :beetle:
-* Indexing
-  * Do not delete consumers when we can't transfer the pending messages [livingdocs-server #3581](https://github.com/livingdocsIO/livingdocs-server/pull/3581) :beetle:
-  * Fix typo in xtransferexit and reduce the Redis calls during xcleanup [livingdocs-server #3584](https://github.com/livingdocsIO/livingdocs-server/pull/3584) :beetle:
-  * Queue Fixes [livingdocs-server #3607](https://github.com/livingdocsIO/livingdocs-server/pull/3607) :beetle:
-  * Resume indexing after a process and queue got paused [livingdocs-server #3615](https://github.com/livingdocsIO/livingdocs-server/pull/3615) :beetle:
-* Media Sources: Fix Unsplash plugin [livingdocs-server #3588](https://github.com/livingdocsIO/livingdocs-server/pull/3588) :beetle:
-* Print: Fix crash on certificate errors [livingdocs-server #3590](https://github.com/livingdocsIO/livingdocs-server/pull/3590) :beetle:
-* Copy: Copy Config Fix [livingdocs-server #3613](https://github.com/livingdocsIO/livingdocs-server/pull/3613) :beetle:
-* Email: Schema Fix [livingdocs-server #3692](https://github.com/livingdocsIO/livingdocs-server/pull/3692) :gift:
-
-
-
+- Fix Desk-Net plugin [livingdocs-server #3547](https://github.com/livingdocsIO/livingdocs-server/pull/3547) :beetle:
+- Seeding: Always reset project handle cache on every project seeding [livingdocs-server #3556](https://github.com/livingdocsIO/livingdocs-server/pull/3556) :beetle:
+- Lists: Fix config schema validation [livingdocs-server #3579](https://github.com/livingdocsIO/livingdocs-server/pull/3579) :beetle:
+- Indexing
+  - Do not delete consumers when we can't transfer the pending messages [livingdocs-server #3581](https://github.com/livingdocsIO/livingdocs-server/pull/3581) :beetle:
+  - Fix typo in xtransferexit and reduce the Redis calls during xcleanup [livingdocs-server #3584](https://github.com/livingdocsIO/livingdocs-server/pull/3584) :beetle:
+  - Queue Fixes [livingdocs-server #3607](https://github.com/livingdocsIO/livingdocs-server/pull/3607) :beetle:
+  - Resume indexing after a process and queue got paused [livingdocs-server #3615](https://github.com/livingdocsIO/livingdocs-server/pull/3615) :beetle:
+- Media Sources: Fix Unsplash plugin [livingdocs-server #3588](https://github.com/livingdocsIO/livingdocs-server/pull/3588) :beetle:
+- Print: Fix crash on certificate errors [livingdocs-server #3590](https://github.com/livingdocsIO/livingdocs-server/pull/3590) :beetle:
+- Copy: Copy Config Fix [livingdocs-server #3613](https://github.com/livingdocsIO/livingdocs-server/pull/3613) :beetle:
+- Email: Schema Fix [livingdocs-server #3692](https://github.com/livingdocsIO/livingdocs-server/pull/3692) :gift:
 
 ## Patches
 
 ### Livingdocs Server Patches
+
 - [v135.1.84](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v135.1.84): chore: check type of assets
 - [v135.1.83](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v135.1.83): fix: use the updated release-notes-patch repo
 - [v135.1.82](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v135.1.82): fix(document-lists): Allow empty lists to be published
@@ -726,8 +717,8 @@ References:
 - [v135.1.9](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v135.1.9): fix(indexing): Fix channelId comparison in live indexing
 - [v135.1.8](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v135.1.8): Group projection: add archived to return object
 
-
 ### Livingdocs Editor Patches
+
 - [v67.6.83](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v67.6.83): chore: Change NZZ default integration branch
 - [v67.6.82](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v67.6.82): fix: use the updated release-notes-patch repo
 - [v67.6.81](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v67.6.81): fix(collab bar): Show tooltip with name to the left of avatar
@@ -804,10 +795,10 @@ References:
 - [v67.6.10](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v67.6.10): fix(media library): don't show upload dialog for uploads without required metadata
 - [v67.6.9](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v67.6.9): Upgrade fastify-reply-from to get rid of deprecation message with node 16
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

@@ -44,7 +44,7 @@ jobs:
     steps:
       - id: token
         uses: livingdocsIO/actions/token@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
-        with: { repositories: livingdocsIO/documentation, permissions: "contents: write" }
+        with: {repositories: livingdocsIO/documentation, permissions: 'contents: write'}
 
       # The branch the run is on as it is when the run starts, not when it
       # was queued: main, or a branch to try the workflow on.
@@ -55,7 +55,7 @@ jobs:
           persist-credentials: true
 
       - uses: livingdocsIO/actions/setup-node@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
-        with: { node-version: 24 }
+        with: {node-version: 24}
 
       # A push that lost against another one starts over on the new tip.
       - name: Add the release to the release notes

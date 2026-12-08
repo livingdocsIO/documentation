@@ -58,9 +58,8 @@ module.exports = {
       notifications: {
         transport: 'default',
         subject: 'Changes on a document you are subscribed to',
-        htmlTemplatePath: require.resolve(
-          '@livingdocs/server/plugins/email-templates/notifications.html'
-        )
+        htmlTemplatePath:
+          require.resolve('@livingdocs/server/plugins/email-templates/notifications.html')
       }
     }
   }

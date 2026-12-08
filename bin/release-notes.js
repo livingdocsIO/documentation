@@ -31,7 +31,11 @@ function addItem(notes, isHeading, item) {
 export function addPatch(notes, {repo, tag, message}) {
   if (notes.includes(`[${tag}](`)) return notes
   const heading = new RegExp(`^#+ livingdocs ${PRODUCTS[repo]} patches\\s*$`, 'i')
-  return addItem(notes, (l) => heading.test(l), `- [${tag}](https://github.com/livingdocsIO/${repo}/releases/tag/${tag}): ${message}`)
+  return addItem(
+    notes,
+    (l) => heading.test(l),
+    `- [${tag}](https://github.com/livingdocsIO/${repo}/releases/tag/${tag}): ${message}`
+  )
 }
 
 // Below `## PRs to Categorize` of the upcoming release's notes.
@@ -41,8 +45,16 @@ export function addPull(notes, {pullTitle, pullUrl}) {
 }
 
 function main(env, root) {
-  const {REPO: repo, TAG: tag, BRANCH: branch, MESSAGE: message, PULL_TITLE: pullTitle, PULL_URL: pullUrl} = env
-  if (!PRODUCTS[repo]) throw new Error(`REPO must be one of ${Object.keys(PRODUCTS).join(', ')}, not '${repo}'`)
+  const {
+    REPO: repo,
+    TAG: tag,
+    BRANCH: branch,
+    MESSAGE: message,
+    PULL_TITLE: pullTitle,
+    PULL_URL: pullUrl
+  } = env
+  if (!PRODUCTS[repo])
+    throw new Error(`REPO must be one of ${Object.keys(PRODUCTS).join(', ')}, not '${repo}'`)
   if (!tag || !branch) throw new Error('TAG and BRANCH are required')
 
   const releasesFile = join(root, 'data/releases.json')
@@ -55,8 +67,12 @@ function main(env, root) {
 
   const notesFile = join(root, 'content', releases[branch].ref)
   const notes = readFileSync(notesFile, 'utf8')
-  const patched = branch === 'main' ? addPull(notes, {pullTitle, pullUrl}) : addPatch(notes, {repo, tag, message})
-  if (patched === notes) console.log(`::notice::${notesFile} unchanged: already listed, no pull request, or no section for it`)
+  const patched =
+    branch === 'main' ? addPull(notes, {pullTitle, pullUrl}) : addPatch(notes, {repo, tag, message})
+  if (patched === notes)
+    console.log(
+      `::notice::${notesFile} unchanged: already listed, no pull request, or no section for it`
+    )
   writeFileSync(notesFile, patched)
 }
 

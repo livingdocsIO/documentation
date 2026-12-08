@@ -20,11 +20,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-09`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://vimeo.com/1231284802) | Passcode: LIYaJH9!
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/1oglK4CBdBXV_kC2AN5e7Pa6oIAQFMSie_Jpfu-ZAjSI/edit?usp=sharing)
-* [Dev Webinar Recording](https://vimeo.com/1231284799) | Passcode: iu2@A%&8 
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/10cmmJLw898DzmOwk31pW1tyeuv3pd1XpcF4lzSa3TsE/edit?usp=sharing)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://vimeo.com/1231284802) | Passcode: LIYaJH9!
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/1oglK4CBdBXV_kC2AN5e7Pa6oIAQFMSie_Jpfu-ZAjSI/edit?usp=sharing)
+- [Dev Webinar Recording](https://vimeo.com/1231284799) | Passcode: iu2@A%&8
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/10cmmJLw898DzmOwk31pW1tyeuv3pd1XpcF4lzSa3TsE/edit?usp=sharing)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
@@ -141,9 +141,10 @@ Editor PR: [Remove URLs from editor states](https://github.com/livingdocsIO/livi
 {{< feature-info "Operations" "server/editor" >}}
 ### Node.js 18 :warning:
 
-Support for Node.js v18 will be removed in `release-2025-01`. Please upgrade your docker images and local environments to node v20 or v22. 
+Support for Node.js v18 will be removed in `release-2025-01`. Please upgrade your docker images and local environments to node v20 or v22.
 
 In your docker images change:
+
 - `FROM livingdocs/server-base:18` to  
   `FROM livingdocs/server-base:22` or `FROM livingdocs/server-base:20`
 - `FROM livingdocs/editor-base:18` to  
@@ -182,7 +183,7 @@ By referencing a table dashboard using a handle, it's possible to control which 
  documentType: 'page',
  inbox: {
    useDashboardColumns: 'inboxDashboard', // Specifies the dashboard columns to use for the documents in the inbox
-   contentTypes: ['article'], // Added in release-2024-09 
+   contentTypes: ['article'], // Added in release-2024-09
    mediaTypes: ['image'] // Pre-existing; allows media library entries in the inbox as well
  }
 }
@@ -197,24 +198,30 @@ This new feature simplifies document copying and transformation, offering more c
 
 **What's New:**
 These new flows allow for:
+
 - Defining multiple copy functions for the same content type.
 - Specific transformations based on the target content type, allowing for tailored content adaptations.
 
 **Key Benefits:**
+
 - Copying for Different Platforms: If you need to reuse articles across multiple (regional) platforms with only minor metadata differences, the new copy flows provide transparency by naming each flow and clearly indicating what happens during the copy process.
 - Transforming Content Types: If a user has selected the wrong content type when creating an article, they can now easily transform it into the correct type (provided the article has not been published yet).
 
 **Core Functionality:**
+
 - Flexible Copy Functions: The new **copyFunction** allows for different copy mechanisms to be registered and applied to content types. This separates the copy action from content type constraints and increases flexibility.
 - Transformation Control: Transformation flows can now specify how an article should change when adapted to a different content type.
 
 **UI Interaction:**
+
 - New buttons and modal dialog elements allow users to copy or transform content with clear, customizable labels and descriptions.
 
 **Handling Metadata and Special Cases:**
+
 - Special treatment is given to certain metadata plugins (e.g. push notifications, Desk-Net/Kordiam scheduling), ensuring that these are appropriately managed during the copy process.
 
 **Migration and Rollout:**
+
 - Voluntary Migration: We encourage teams to migrate to these new flows, but it is not mandatory. If you wish to adopt the new flows, reach out to your account manager to ensure the configuration aligns with your processes and needs.
 
 These enhanced Document Copy and Transform Flows empower teams to manage content more efficiently and effectively, adapting to multiple platforms or use cases with ease.
@@ -224,7 +231,7 @@ Please consult the [Document Copy Flows]({{< ref "/guides/editor/document-copy-f
 {{< feature-info "Document Management" "editor" >}}
 ### Document Info Panel :gift:
 
-The Document Info panel has been added to show general information about the document which includes document copy, document statistics and incoming and outgoing links. 
+The Document Info panel has been added to show general information about the document which includes document copy, document statistics and incoming and outgoing links.
 
 Copy information from the metadata panel has been moved to the Document Info panel. Additionally, the original document and copies of document are shown when using the Document Copy Flows.
 
@@ -310,11 +317,13 @@ throw validationError({
 // Array of content validation errors
 throw validationError({
   message: 'Unable to publish due to validation errors',
-  errors: [{
-    message: 'Section titles must not be empty',
-    componentId: component.id,
-    directiveName: 'section-title'
-  }]
+  errors: [
+    {
+      message: 'Section titles must not be empty',
+      componentId: component.id,
+      directiveName: 'section-title'
+    }
+  ]
 })
 
 // Single metadata validation error
@@ -327,34 +336,37 @@ throw validationError({
 // Array of metadata validation errors
 throw validationError({
   message: 'Unable to publish due to validation errors',
-  errors: [{
-    message: 'Description cannot contain a number',
-    metadataProperty: 'description',
-    translationLocale: 'en' // optional
-  }]
+  errors: [
+    {
+      message: 'Description cannot contain a number',
+      metadataProperty: 'description',
+      translationLocale: 'en' // optional
+    }
+  ]
 })
 ```
 
 {{< feature-info "Dashboards" "editor" >}}
 ### Table dashboards: Direct publish without safeguard :gift:
 
-When publishing a document from Table Dashboard cells there are safeguards in place to ensure document quality. This safeguards  make sure that it is not possible to directly publish when there are too many changes or document is still unpublished.
+When publishing a document from Table Dashboard cells there are safeguards in place to ensure document quality. This safeguards make sure that it is not possible to directly publish when there are too many changes or document is still unpublished.
 
 Those safeguards can now be disabled with the Editor configuration below. Please make sure you enable this configuration if it fits the newsroom workflows.
+
 ```js
 // editor_settings
 {
   dashboards: [
     {
-       handle: '...',
-       columns: [
-         {
-            componentOptions: {
-              allowQuickPublish: true,
-              ignoreQuickPublishRecencyRestriction: true
-            }
-         }
-       ]
+      handle: '...',
+      columns: [
+        {
+          componentOptions: {
+            allowQuickPublish: true,
+            ignoreQuickPublishRecencyRestriction: true
+          }
+        }
+      ]
     }
   ]
 }
@@ -412,47 +424,52 @@ Please have a look at the [Transition from Desk-Net to Kordiam Guide]({{< ref "/
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.
 
 ### Livingdocs Server
+
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
-* [CVE-2024-21538](https://github.com/advisories/GHSA-3xgq-45jj-v275) patched in `cross-spawn` v7.0.6
-* [CVE-2024-38372](https://nvd.nist.gov/vuln/detail/CVE-2024-38372) patched in `undici` v6.19.2
-* [CVE-2024-39338](https://nvd.nist.gov/vuln/detail/CVE-2024-39338) patched in `axios` v1.7.4
-* [CVE-2024-41818](https://nvd.nist.gov/vuln/detail/CVE-2024-41818) patched in `fast-xml-parser` v4.4.1
-* [CVE-2024-43796](https://nvd.nist.gov/vuln/detail/CVE-2024-43796) patched in `express` v4.20.0
-* [CVE-2024-43799](https://nvd.nist.gov/vuln/detail/CVE-2024-43799) patched in `send` v0.19.0
-* [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
-* [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
-* [CVE-2024-52798](https://github.com/advisories/GHSA-rhx6-c78j-4q9w) patched in `path-to-regexp` v0.1.12
-* [CVE-2024-55565](https://github.com/advisories/GHSA-mwcw-c2x4-8c55) patched in `nanoid` v3.3.8
+
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
+- [CVE-2024-21538](https://github.com/advisories/GHSA-3xgq-45jj-v275) patched in `cross-spawn` v7.0.6
+- [CVE-2024-38372](https://nvd.nist.gov/vuln/detail/CVE-2024-38372) patched in `undici` v6.19.2
+- [CVE-2024-39338](https://nvd.nist.gov/vuln/detail/CVE-2024-39338) patched in `axios` v1.7.4
+- [CVE-2024-41818](https://nvd.nist.gov/vuln/detail/CVE-2024-41818) patched in `fast-xml-parser` v4.4.1
+- [CVE-2024-43796](https://nvd.nist.gov/vuln/detail/CVE-2024-43796) patched in `express` v4.20.0
+- [CVE-2024-43799](https://nvd.nist.gov/vuln/detail/CVE-2024-43799) patched in `send` v0.19.0
+- [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
+- [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
+- [CVE-2024-52798](https://github.com/advisories/GHSA-rhx6-c78j-4q9w) patched in `path-to-regexp` v0.1.12
+- [CVE-2024-55565](https://github.com/advisories/GHSA-mwcw-c2x4-8c55) patched in `nanoid` v3.3.8
 
 No known vulnerabilities. :tada:
 
 ### Livingdocs Editor
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
-* [CVE-2024-21538](https://github.com/advisories/GHSA-3xgq-45jj-v275) patched in `cross-spawn` v7.0.6
-* [CVE-2024-39338](https://nvd.nist.gov/vuln/detail/CVE-2024-39338) patched in `axios` v1.7.4
-* [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
-* [CVE-2024-43788](https://nvd.nist.gov/vuln/detail/CVE-2024-43788) patched in `webpack` v5.94.0
-* [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
-* [CVE-2024-45813](https://nvd.nist.gov/vuln/detail/CVE-2024-45813) patched in `find-my-way` v8.2.2
-* [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
-* [CVE-2024-48948](https://github.com/advisories/GHSA-fc9h-whq2-v747) patched in `elliptic` v6.6.0
-* [CVE-2024-52810](https://github.com/advisories/GHSA-hjwq-mjwj-4x6c) patched in `@intlify/shared` v9.14.2
-* [CVE-2024-55565](https://github.com/advisories/GHSA-mwcw-c2x4-8c55) patched in `nanoid` v3.3.8
+
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
+- [CVE-2024-21538](https://github.com/advisories/GHSA-3xgq-45jj-v275) patched in `cross-spawn` v7.0.6
+- [CVE-2024-39338](https://nvd.nist.gov/vuln/detail/CVE-2024-39338) patched in `axios` v1.7.4
+- [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
+- [CVE-2024-43788](https://nvd.nist.gov/vuln/detail/CVE-2024-43788) patched in `webpack` v5.94.0
+- [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
+- [CVE-2024-45813](https://nvd.nist.gov/vuln/detail/CVE-2024-45813) patched in `find-my-way` v8.2.2
+- [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
+- [CVE-2024-48948](https://github.com/advisories/GHSA-fc9h-whq2-v747) patched in `elliptic` v6.6.0
+- [CVE-2024-52810](https://github.com/advisories/GHSA-hjwq-mjwj-4x6c) patched in `@intlify/shared` v9.14.2
+- [CVE-2024-55565](https://github.com/advisories/GHSA-mwcw-c2x4-8c55) patched in `nanoid` v3.3.8
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
 
-* [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
-* [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution. Editor build is always done in a trusted environment and the vulnerability is not exploitable.
-* [CVE-2024-9506](https://github.com/advisories/GHSA-5j4c-8p2g-v4jx) vulnerability in `vue`, an ReDoS vulnerability exploitable through inefficient regex evaluation in parseHTML function. The issue can cause excessive CPU usage but is not exploitable in the editor as we don't load untrusted HTML at runtime.
+- [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution. Editor build is always done in a trusted environment and the vulnerability is not exploitable.
+- [CVE-2024-9506](https://github.com/advisories/GHSA-5j4c-8p2g-v4jx) vulnerability in `vue`, an ReDoS vulnerability exploitable through inefficient regex evaluation in parseHTML function. The issue can cause excessive CPU usage but is not exploitable in the editor as we don't load untrusted HTML at runtime.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v257.0.37](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v257.0.37): fix(deps): update dependency axios from 1.7.7 to 1.8.2 [security]
 - [v257.0.36](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v257.0.36): fix(logger): Do not try to serialize streams in pino serializer for axios
 - [v257.0.35](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v257.0.35): fix(webhooks): Add webhook timeout config property
@@ -492,6 +509,7 @@ Here is a list of all patches after the release has been announced.
 - [v257.0.1](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v257.0.1): fix(events): Delete unused event related to LIBREAKING035
 
 ### Livingdocs Editor Patches
+
 - [v110.34.69](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.34.69): fix(deps): update dependency nanoid [security]
 - [v110.34.68](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.34.68): fix(trackjs): sanitize Bearer, Basic, and Authorization strings in payload
 - [v110.34.67](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.34.67): fix(proxy): Increase headers timeout to 1h. The livingdocs server handles the timeouts separately.
@@ -548,10 +566,10 @@ Here is a list of all patches after the release has been announced.
 - [v110.34.16](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.34.16): fix(translations): Only set default locale if none is present on document create
 - [v110.34.15](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.34.15): fix(info-panel): close info panel when clicked outside
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

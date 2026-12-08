@@ -250,7 +250,9 @@ To enable it, add `li-distribution-dates` to the `paramsSchema` of a flow and st
 paramsSchema: [{handle: 'distributionDates', type: 'li-distribution-dates'}]
 
 // your create function
-metadata: {distributionDates: params.distributionDates}
+metadata: {
+  distributionDates: params.distributionDates
+}
 ```
 
 {{< img src="release-2027-01-distribution-dates-creation-dialog.png" alt="Planning creation dialog with two distribution dates set below the working title, abstract and team" width="450" caption="Editors set distribution dates directly in the creation dialog." >}}

@@ -20,11 +20,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-03`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://vimeo.com/1231284787) | Passcode: G%N^41+R
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/1RpNYURKUZZ3y3squnTZ68wDFsQhV2Vd6qJjpigR68BQ/edit?usp=sharing)
-* [Dev Webinar Recording](https://vimeo.com/1231284788) | Passcode: Nwj3z%0t
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1PUPS02t1XDlAg90VSRkPRx7mhvrU_0bzik7ymrHeUzE/edit?usp=sharing)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://vimeo.com/1231284787) | Passcode: G%N^41+R
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/1RpNYURKUZZ3y3squnTZ68wDFsQhV2Vd6qJjpigR68BQ/edit?usp=sharing)
+- [Dev Webinar Recording](https://vimeo.com/1231284788) | Passcode: Nwj3z%0t
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1PUPS02t1XDlAg90VSRkPRx7mhvrU_0bzik7ymrHeUzE/edit?usp=sharing)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
@@ -33,7 +33,7 @@ To learn about the necessary actions to update Livingdocs to `release-2024-03`, 
 | Name                           | Version                                                                                  |
 | ------------------------------ | ---------------------------------------------------------------------------------------- |
 | Node                           | 20                                                                                       |
-| NPM                            | 10                                                                                        |
+| NPM                            | 10                                                                                       |
 | Postgres                       | 16                                                                                       |
 | Elasticsearch<br/>OpenSearch   | 8.x<br/>v2.3.0                                                                           |
 | Redis                          | 7                                                                                        |
@@ -47,7 +47,7 @@ To learn about the necessary actions to update Livingdocs to `release-2024-03`, 
 | ------------------------------ | ---------------------------------------------------------------------------------------- |
 | Node                           | 18                                                                                       |
 | NPM                            | 9                                                                                        |
-| Postgres                       | 13                                                            |
+| Postgres                       | 13                                                                                       |
 | Elasticsearch<br/>OpenSearch   | 7.x<br/>1                                                                                |
 | Redis                          | 6.2                                                                                      |
 | Livingdocs Server Docker Image | livingdocs/server-base:18.3                                                              |
@@ -80,29 +80,29 @@ Image objects always have those attributes, so only tests might need an update t
 
 Enforce specific mimeType on `doc-image`, `doc-video`, `doc-audio`, `li-image` and `li-poster-image`:
 
-* The mime type of `doc-image` must start with `image/`.
-* The mime type of `doc-audio` must start with `audio/`.
-* The mime type of `doc-video` must start with `video/`.
+- The mime type of `doc-image` must start with `image/`.
+- The mime type of `doc-audio` must start with `audio/`.
+- The mime type of `doc-video` must start with `video/`.
 
 [Image directives]({{< ref "reference/document/document-design/directives/image">}}) now require an `originalUrl`, `mimeType`, `width` and `height`.
 Image objects always have those attributes, so it's most likely just your tests that need to be fixed.
 
-* [Server PR: Extend image structure](https://github.com/livingdocsIO/livingdocs-server/pull/6537)
+- [Server PR: Extend image structure](https://github.com/livingdocsIO/livingdocs-server/pull/6537)
 
 {{< feature-info "Server Config" "server" >}}
-###  `images`, `files` and `videos` configs removed :fire:
+### `images`, `files` and `videos` configs removed :fire:
 
 Long-deprecated `images`, `files` and `videos` objects in the [Server config]({{< ref "customising/server-configuration">}}) have been removed.
 They got migrated to `mediaLibrary.images`, `mediaLibrary.files` and `mediaLibrary.videos`, but backwards compatibility was in place for a long time. Please move the properties if you see errors. You can find the documentation at [Media Library]({{< ref "customising/server-configuration/#media-library" >}}).
 
-* [Server PR: Extend image structure](https://github.com/livingdocsIO/livingdocs-server/pull/6537)
+- [Server PR: Extend image structure](https://github.com/livingdocsIO/livingdocs-server/pull/6537)
 
 {{< feature-info "liEditor Methods" "editor" >}}
 ### `initializeOembedMetadataExtractor()` :fire:
 
 Support for `initializeOembedMetadataExtractor()`, previously used to initialize Oembed with custom extractors, has been removed with `release-2024-03`. If you are using the default extractor, you can safely remove the call to `initializeOembedMetadataExtractor()`. If `initializeOembedMetadataExtractor()` is used for custom extractors please contact your Livingdocs manager.
 
-* [Editor PR: Removed initializeOembedMetadataExtractor()](https://github.com/livingdocsIO/livingdocs-editor/pull/8074)
+- [Editor PR: Removed initializeOembedMetadataExtractor()](https://github.com/livingdocsIO/livingdocs-editor/pull/8074)
 
 {{< feature-info "DisplayFilters" "editor" >}}
 ### displayFilters using `li-category` :fire:
@@ -110,25 +110,24 @@ Support for `initializeOembedMetadataExtractor()`, previously used to initialize
 The filter `{filterName: "category"}` is no longer supported starting with `release-2024-03`. Please replace the filter `{filterName: "category"}` in the [displayFilter config]({{< ref "customising/advanced/editor-configuration/display-filter#metadata-filters">}}) with filter `{metadataPropertyName: "category"}` or any other metadata property name of type li-category. This change allows you to use any handle of type `li-category` metadata.
 
 Old configuration:
+
 ```js
-displayFilters: [
-  'category'
-]
+displayFilters: ['category']
 ```
 
 New configuration:
+
 ```js
-displayFilters: [
-  {metadataPropertyName: 'category'}
-]
+displayFilters: [{metadataPropertyName: 'category'}]
 ```
 
-* [Editor PR: li-integer filter](https://github.com/livingdocsIO/livingdocs-editor/pull/6136)
+- [Editor PR: li-integer filter](https://github.com/livingdocsIO/livingdocs-editor/pull/6136)
 
 {{< feature-info "Metadata Plugins" "server" >}}
 ### Changes in metadata plugin schemas :fire:
 
 The metadata plugin schemas are more strict. The server will throw an error for `uiSchema` errors. And log a deprecation for common misusage. There have been certain cases where `ui.config.label` was defined. Please remove that, replace it with `ui.label`.
+
 ```diff
     {
       handle: 'teaserImage',
@@ -166,21 +165,21 @@ uiSchema: ms.obj({
 
 Please define a `uiSchema` and `configSchema` json schema on the custom metadata plugins. A deprecation is logged if a plugin doesn't define those. Use `uiSchema: null` to not allow any config at all.
 
-* [Server PR: Integration Media Library and Document Metadata schema](https://github.com/livingdocsIO/livingdocs-server/pull/6391)
+- [Server PR: Integration Media Library and Document Metadata schema](https://github.com/livingdocsIO/livingdocs-server/pull/6391)
 
 {{< feature-info "Styleguide" "editor" >}}
 ### Styleguide :fire:
 
 The Styleguide endpoint in the Server and the Editor view has been removed. Previously, under `https://hostname/styleguide`. If you are stil using `li-` prefixed CSS classes or Livingdocs SCSS files you should consider adapting your styles to the new CSS classes and SCSS files, as Livingdocs components might change in the future.
 
-* [Editor PR: Remove Styleguide](https://github.com/livingdocsIO/livingdocs-editor/pull/7872)
+- [Editor PR: Remove Styleguide](https://github.com/livingdocsIO/livingdocs-editor/pull/7872)
 
 {{< feature-info "Operations" "server" >}}
 ### Postgres v12 support dropped :fire:
 
 Postgres v12 support has been dropped and will be end-of-life in November 2024. Please upgrade to Postgres v16.
 
-* [Server PR: Drop support Postgres v12](https://github.com/livingdocsIO/livingdocs-server/pull/6481)
+- [Server PR: Drop support Postgres v12](https://github.com/livingdocsIO/livingdocs-server/pull/6481)
 
 ## Deprecations ⚠️
 
@@ -194,9 +193,9 @@ The `isDefault` property for named crops is deprecated in both `li-image` and `l
 
 In the release notes for `release-2024-01`, we announced that the behavior for `defaultComponents` in nested containers is going to have a breaking change.
 
-*After some considerations, we decided not to introduce this breaking change.* Nested containers in document content will not inherit the configuration of parent containers.
+_After some considerations, we decided not to introduce this breaking change._ Nested containers in document content will not inherit the configuration of parent containers.
 
-Default components are looked up in the direct parent container. If no config for the given type was found, it looks for a config in the documents' Content Type (new in `release-2024-03`) and then in the design config. It will *not* look into the configurations of parent containers.
+Default components are looked up in the direct parent container. If no config for the given type was found, it looks for a config in the documents' Content Type (new in `release-2024-03`) and then in the design config. It will _not_ look into the configurations of parent containers.
 
 ## APIs :gift:
 
@@ -224,6 +223,7 @@ In the contentType config within the project config there is now a new option to
 Only `'dateTime'` is supported.
 
 The following Public API endpoints support conditional components:
+
 - `GET /api/v1/documents/:documentId/latestPublication`
 - `GET /api/v1/documents/latestPublications`
 - `GET /api/v1/documents/:documentId/latestPublication/renditions/:renditionHandles`
@@ -237,6 +237,7 @@ The following Public API endpoints support conditional components:
 All of the `GET` endpoints support `ignoreComponentConditions` and `componentConditions` query parameters. The `POST` endpoint supports `ignoreComponentConditions` and `componentConditions` in the request body.
 
 Along with the endpoints, the connected Public API methods also support `ignoreComponentConditions` and `componentConditions` arguments (existing arguments have been excluded for brevity):
+
 - `publicApi.getLatestPublication({ignoreComponentConditions, componentConditions})`
 - `publicApi.getLatestPublications({ignoreComponentConditions, componentConditions})`
 - `publicApi.getRenditions({ignoreComponentConditions, componentConditions})`
@@ -281,7 +282,7 @@ Below is an example of the `publication.update` webhook payload. The `actor` pro
   "projectId": 3,
   "projectHandle": "service",
   "webhookHandle": "handle",
-  "documentId": 187,
+  "documentId": 187
 }
 ```
 
@@ -297,6 +298,7 @@ In addition to this there is a new [`li-invalid`]({{< ref "/reference/document/m
 If there is a state change we emit the relevant event. Please be aware that we emit a create or update event along side any state change event, so if you need a generic event use `mediaLibraryEntry.create` and `mediaLibraryEntry.update`, and for specific state events use `mediaLibraryEntry.archive`, `mediaLibraryEntry.revoke`, `mediaLibraryEntry.active` and `mediaLibraryEntry.invalid`.
 
 The [`li-invalid`]({{< ref "/reference/document/metadata/plugins/li-invalid" >}}) metadata plugin can be configured in the media type config:
+
 ```js
 {
   type: 'mediaImage',
@@ -317,6 +319,7 @@ The [`li-invalid`]({{< ref "/reference/document/metadata/plugins/li-invalid" >}}
 ```
 
 The webhook payloads will look similar to the JSON below:
+
 ```json
 {
   "event": "mediaLibraryEntry.active",
@@ -332,6 +335,7 @@ The webhook payloads will look similar to the JSON below:
   }
 }
 ```
+
 ```json
 {
   "event": "mediaLibraryEntry.invalid",
@@ -356,15 +360,16 @@ That means changes of `documents.selectedImageService` are respected and image u
 The functionality can be enabled by setting `mediaLibrary.generateImageServiceUrlsOnRead` to `true`.
 When this is enabled, a new `key` attribute gets added on all asset objects.
 Image urls also get patched at the following locations:
-  - `doc-image`, `doc-audio`, `doc-file` directives
-  - `li-image` and `li-poster-image` metadata plugins (also on include params sub-property values)
-  - The `params` object of `doc-include` directives
-  - Any other object that has an `originalUrl` and `mimeType` attribute. If you have custom attributes using those attributes, please let us know.
+
+- `doc-image`, `doc-audio`, `doc-file` directives
+- `li-image` and `li-poster-image` metadata plugins (also on include params sub-property values)
+- The `params` object of `doc-include` directives
+- Any other object that has an `originalUrl` and `mimeType` attribute. If you have custom attributes using those attributes, please let us know.
 
 If you want to read more on how to compute URLs in the delivery read our guide [here]({{< ref "/guides/media-library/image-services.md#delivery" >}})
 
-
 Watch out:
+
 - ⚠️ When you've configured a `storage.computeKey` function, a `storage.extractKey` config is now also required that can extract an asset `key` attribute from an url. If the functions do not result in the same key, the process does not start.
   Possible values are:
   - `stripHostnamePrefix`, this removes just the hostname from the original url
@@ -413,6 +418,7 @@ New [configuration property for named crops]({{< ref "/guides/media-library/medi
 New pre-condition `isPublishedAndHasNoChanges` was added to [Command API]({{< ref "reference/public-api/document-command-api" >}}). It checks if the document is published and has no changes. It can be passed as data payload in the `PATCH /api/v1/documents/:id/commands` endpoint. As previous pre-conditions, commands won't be executed if the pre-condition is not met and a 409 error will be returned.
 
 Example request:
+
 ```json
 {
   "version": 1,
@@ -474,49 +480,53 @@ We are constantly patching module vulnerabilities for the Livingdocs Server and 
 ### Livingdocs Server
 
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [GHSA-9h6g-pr28-7cqp](https://github.com/advisories/GHSA-9h6g-pr28-7cqp) patched in `nodemailer` v6.9.9
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2024-24758](https://github.com/advisories/GHSA-3787-6prv-h9w3) patched in `undici` v5.28.3
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.4
-* [CVE-2024-28176](https://github.com/advisories/GHSA-hhhv-q57g-882q) patched in `jose` v4.15.5
-* [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-29041](https://github.com/advisories/GHSA-rv95-896h-c2vc) patched in `express` v4.19.2
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
-* [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+
+- [GHSA-9h6g-pr28-7cqp](https://github.com/advisories/GHSA-9h6g-pr28-7cqp) patched in `nodemailer` v6.9.9
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2024-24758](https://github.com/advisories/GHSA-3787-6prv-h9w3) patched in `undici` v5.28.3
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.4
+- [CVE-2024-28176](https://github.com/advisories/GHSA-hhhv-q57g-882q) patched in `jose` v4.15.5
+- [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-29041](https://github.com/advisories/GHSA-rv95-896h-c2vc) patched in `express` v4.19.2
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+- [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
 
 No known vulnerabilities. :tada:
 
 ### Livingdocs Editor
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.4
-* [CVE-2023-51701](https://github.com/fastify/fastify-reply-from/security/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.6.0
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2024-4367](https://github.com/advisories/GHSA-wgrm-67xf-hhpq) patched in `pdfjs-dist` v4.3.136
-* [CVE-2024-24758](https://github.com/advisories/GHSA-3787-6prv-h9w3) patched in `undici` v5.28.3
-* [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-29180](https://github.com/advisories/GHSA-wr3j-pwj9-hqq6) patched in `webpack-dev-middleware` v6.1.2
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
-* [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
+
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.4
+- [CVE-2023-51701](https://github.com/fastify/fastify-reply-from/security/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.6.0
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2024-4367](https://github.com/advisories/GHSA-wgrm-67xf-hhpq) patched in `pdfjs-dist` v4.3.136
+- [CVE-2024-24758](https://github.com/advisories/GHSA-3787-6prv-h9w3) patched in `undici` v5.28.3
+- [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-29180](https://github.com/advisories/GHSA-wr3j-pwj9-hqq6) patched in `webpack-dev-middleware` v6.1.2
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+- [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
 
-* [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
-* [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution.
+- [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v248.5.45](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v248.5.45): fix(security): Patch security vulnerabilities CVE-2024-4067 in `micromatch` and CVE-2024-41818 in `fast-xml-parser`
 - [v248.5.44](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v248.5.44): fix(deps): update dependency axios from 1.6.7 to 1.7.4 [security]
 - [v248.5.43](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v248.5.43): fix(deps): update dependency @livingdocs/framework from 29.2.13 to v29.2.14
@@ -564,6 +574,7 @@ Here is a list of all patches after the release has been announced.
 - [v248.5.1](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v248.5.1): fix(release-2024-03): Update framework to v29.2.2 (release-2024-03 tag)
 
 ### Livingdocs Editor Patches
+
 - [v110.1.100](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.1.100): fix(security): Patch security vulnerabilities CVE-2024-4067 in `micromatch` and CVE-2024-42459 in `elliptic`
 - [v110.1.99](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.1.99): fix(deps): update dependency webpack from 5.90.3 to 5.94.0 [security]
 - [v110.1.98](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.1.98): fix(media-library): Fix media library dashboard with metadata property display filters
@@ -659,10 +670,10 @@ Here is a list of all patches after the release has been announced.
 - [v110.1.8](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.1.8): fix(groups): Fix li-tag usage in angular. The `text=` attribute gets bound as variable
 - [v110.1.7](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.1.7): fix(release-2024-03): Update framework to v29.2.2 (release-2024-03 tag)
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

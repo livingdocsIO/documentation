@@ -14,15 +14,18 @@ Say, we want to add a new metadata field "catchline" for articles. The catchline
 You will first need to configure this in your server.
 
 **Configuration Example with a Default Plugin**
+
 ```js
 metadata: [
   {
-    handle: 'catchline',               // Name of the metadata field
-    type: 'li-text',                   // name of the metadata plugin
-    config: {                          // config e.g. boundaries when saving values
+    handle: 'catchline', // Name of the metadata field
+    type: 'li-text', // name of the metadata plugin
+    config: {
+      // config e.g. boundaries when saving values
       maxLength: 400
     },
-    ui: {                              // UI config for the editor
+    ui: {
+      // UI config for the editor
       label: 'My Catchline'
     }
   }

@@ -22,11 +22,11 @@ To learn about the necessary actions to update Livingdocs to `release-2023-09`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://us02web.zoom.us/rec/share/kXglSR22wezHhzBLJNO0SNtvfX-Z4-w8QY25z0ykD8gbNZRh_L-DjKW7rIExpQUe.9DiSYOSYOtyjSlIK) | Passcode: 8e+4+k%B
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/13lebRD_R1KzV-fMn2b7DA7kdLAAD5bvfL8rHOcIA04Q/)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/fiLSbWO-I1eMt-PTjIO6g2RpYZUdhCxxXoVCmNMPkuOkmMy4Ct7oh6MNXoOZdro5.gdBbbsBXhdYnPqTZ) | Passcode: #yUHR362
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1KfJmsHcUHrM-GLNV2R7Kp2BfSugtRk3VIHdgW3WxjIc/edit?usp=sharing)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://us02web.zoom.us/rec/share/kXglSR22wezHhzBLJNO0SNtvfX-Z4-w8QY25z0ykD8gbNZRh_L-DjKW7rIExpQUe.9DiSYOSYOtyjSlIK) | Passcode: 8e+4+k%B
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/13lebRD_R1KzV-fMn2b7DA7kdLAAD5bvfL8rHOcIA04Q/)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/fiLSbWO-I1eMt-PTjIO6g2RpYZUdhCxxXoVCmNMPkuOkmMy4Ct7oh6MNXoOZdro5.gdBbbsBXhdYnPqTZ) | Passcode: #yUHR362
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1KfJmsHcUHrM-GLNV2R7Kp2BfSugtRk3VIHdgW3WxjIc/edit?usp=sharing)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
@@ -56,7 +56,6 @@ To learn about the necessary actions to update Livingdocs to `release-2023-09`, 
 | Livingdocs Editor Docker Image | livingdocs/editor-base:18.5                                                              |
 | Browser Support                | Edge >= 92, Firefox >= 90, Chrome >= 92, Safari >= 15.4, iOS Safari >= 15.4, Opera >= 78 |
 
-
 ## Breaking Changes 🔥
 
 ### Migrate the Postgres Database 🔥
@@ -76,17 +75,18 @@ Custom AngularJS metadata plugins are no longer supported. You should migrate to
 
 This includes Angular Metadata UI components, Metadata Services, mixing custom UI with Livingdocs core metadata types and custom types with Livingdocs UI components.
 
-* [Editor PR: Remove Angular Metadata Support](https://github.com/livingdocsIO/livingdocs-editor/pull/7043)
+- [Editor PR: Remove Angular Metadata Support](https://github.com/livingdocsIO/livingdocs-editor/pull/7043)
 
 ### Drop support for Legacy Dashboards 🔥
 
 Support for Legacy Dashboards has been removed in favor of the new Table Dashboards. If you are using a legacy dashboard, you should migrate to the new [Table Dashboard]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}}).
 
-* [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
+- [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
 ### Drop support for most filters in Editor Config 🔥
 
 Support for 4 Editor Config `filters.*` has been removed. Please use specific [Table Dashboards]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}}) instead.
+
 - `filters.articleList`
 - `filters.dataRecordList`
 - `filters.inlineArticleList`
@@ -98,38 +98,38 @@ Support for 4 Editor Config `filters.*` has been removed. Please use specific [T
 
 The Editor Config `filters.documentListList` has no effect anymore. Configure the filters for the document-list search dashboard in the Project Config at `editorSettings.documentLists.dashboard.displayFilters`.
 
-* [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
+- [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
 ### Drop support for Editor Config documents.useLegacyDashboards 🔥
 
 Editor Config `documents.useLegacyDashboards` has no effect anymore.
 Support for Legacy Dashboards has been dropped. Livingdocs will automatically generate a Table Dashboard with default display filters if no dashboard is explicitly defined.
 
-* [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
+- [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
 ### Drop support for Editor Config search.articleSearch.listItemComponent 🔥
 
 Editor Config `search.articleSearch.listItemComponent` has no effect anymore. Please use [Table Dashboards]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}}) instead.
 
-* [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
+- [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
 ### Drop support for `legacyFilters` in `searchManager.searchPublications()` 🔥
 
 Customers calling `searchManager.searchPublications()` directly, and providing a `legacyFilters` property in the first argument, should update to the new `filters` in the [new Search DSL]({{< ref "/reference/public-api/publications/search" >}}).
 
-* [Server PR: Remove support for `legacyFilters` property in `searchManager.searchPublications()](https://github.com/livingdocsIO/livingdocs-server/pull/6002)
+- [Server PR: Remove support for `legacyFilters` property in `searchManager.searchPublications()](https://github.com/livingdocsIO/livingdocs-server/pull/6002)
 
 ### Drop support for `project.contentType.publicationIndex.scheduledPublishing` 🔥
 
 Please remove the `project.contentType.publicationIndex.scheduledPublishing` property from your project config and configure scheduled publishing using Publish Control as described [here]({{< ref "/guides/editor/publish-control/scheduled-publishing" >}}).
 
-* [Server PR: Remove support for `project.contentType.publicationIndex.scheduledPublishing`](https://github.com/livingdocsIO/livingdocs-server/pull/6003)
+- [Server PR: Remove support for `project.contentType.publicationIndex.scheduledPublishing`](https://github.com/livingdocsIO/livingdocs-server/pull/6003)
 
 ### Drop support for `propertyConfig.config.behaveAsLiImage` 🔥
 
 Custom metadata plugins cannot use `propertyConfig.config.behaveAsLiImage` to take advantage of upstream `li-image` plugin features. Please use type `li-image` instead.
 
-* [Server PR: Replace `teaserImage` type with `li-image` due `behaveAsLiImage` removal](https://github.com/livingdocsIO/livingdocs-server/pull/6053)
+- [Server PR: Replace `teaserImage` type with `li-image` due `behaveAsLiImage` removal](https://github.com/livingdocsIO/livingdocs-server/pull/6053)
 
 ### Structure changes in references extracted from `li-document-references` 🔥
 
@@ -137,29 +137,35 @@ We have changed the structure of references extracted from metadata properties w
 Every document member within the stored value of the metadata property is now listed separately as reference.
 
 Before:
+
 ```js
-references: [{
-  type: 'documents',
-  ids: ['1', '2'],
-  location: 'metadata',
-  propertyName: 'referenceListTest'
-}]
+references: [
+  {
+    type: 'documents',
+    ids: ['1', '2'],
+    location: 'metadata',
+    propertyName: 'referenceListTest'
+  }
+]
 ```
 
 Now:
+
 ```js
-references: [{
-  type: 'document',
-  id: '1',
-  location: 'metadata',
-  propertyName: 'referenceListTest'
-},
-{
-  type: 'document',
-  id: '2',
-  location: 'metadata',
-  propertyName: 'referenceListTest'
-}]
+references: [
+  {
+    type: 'document',
+    id: '1',
+    location: 'metadata',
+    propertyName: 'referenceListTest'
+  },
+  {
+    type: 'document',
+    id: '2',
+    location: 'metadata',
+    propertyName: 'referenceListTest'
+  }
+]
 ```
 
 This change only affects newly updated documents. Existing documents will keep the old structure.
@@ -169,6 +175,7 @@ To optionally update existing documents, run the following command:
 The manual migration can be executed any time after the deployment.
 
 Affected API endpoints:
+
 - [`GET api/beta/documents/:documentId/latestPublication`]({{< ref "/reference/public-api/publications/latest-publication" >}}?version=beta)
 - [`GET api/beta/documents/latestPublications`]({{< ref "/reference/public-api/publications/latest-publications" >}}?version=beta)
 - [`GET api/v1/documents/:documentId/incomingDocumentReferences`]({{< ref "/reference/public-api/publications/references#get-incoming-publication-references-for-a-document" >}})
@@ -180,19 +187,19 @@ Affected API endpoints:
 
 The backwards compatibility mode for `li-text` for `ui.component` and `ui.config.rows` has been removed. If you still have `ui.component` or `ui.config.rows` in the metadata config for a `li-text` property, you have to move to `config.allowNewlines` and length Editor configurations: `config.minLength`, `config.maxLength`, `config.recommendedMinLength`, `config.recommendedMaxLength`.
 
-* [Editor PR: Remove backwards compatibility mode for `li-text`](https://github.com/livingdocsIO/livingdocs-editor/pull/7249)
+- [Editor PR: Remove backwards compatibility mode for `li-text`](https://github.com/livingdocsIO/livingdocs-editor/pull/7249)
 
 ### Drop support for `li-media-language` metadata plugin 🔥
 
 Metadata plugin type `li-media-language` got replaced with `li-metadata-translations`. Upgrade path using `li-metadata-translations` instead which supports the same config as `li-media-language`.
 
-* [Server PR: Remove `li-media-language` metadata plugin](https://github.com/livingdocsIO/livingdocs-server/pull/6054)
+- [Server PR: Remove `li-media-language` metadata plugin](https://github.com/livingdocsIO/livingdocs-server/pull/6054)
 
 ### Preview API 🔥
 
 The previewApi (`li-preview`) feature support has been removed. Use [`registerPreviewFunction`]({{< ref "/customising/server-configuration/#custom-previews" >}}) instead.
 
-* [Server PR: Remove `li-preview` feature](https://github.com/livingdocsIO/livingdocs-server/pull/6008)
+- [Server PR: Remove `li-preview` feature](https://github.com/livingdocsIO/livingdocs-server/pull/6008)
 
 ## Deprecations
 
@@ -204,13 +211,13 @@ Using Editor config `document.customPublicationDateField` is deprecated and will
 
 Metadata plugin type `li-reference` has been deprecated. Please replace it with `li-document-reference`. No data migration is required, but you will need to remove `referenceType` from the metadata plugin config. If you encounter any other schema errors please check the documentation for the [`li-document-reference`]({{< ref "/reference/document/metadata/plugins/li-document-reference" >}}) plugin for further details.
 
-* [Reference plugin feature parity](https://github.com/livingdocsIO/livingdocs-server/pull/6030)
+- [Reference plugin feature parity](https://github.com/livingdocsIO/livingdocs-server/pull/6030)
 
 ### `li-reference-list` metadata plugin is deprecated
 
 Metadata plugin type `li-reference-list` has been deprecated. Please replace it with `li-document-references`. No data migration is required, but you will need to remove `referenceType` from the metadata plugin config. If you encounter any other schema errors please check the documentation for the [`li-document-references`]({{< ref "/reference/document/metadata/plugins/li-document-references" >}}) plugin for further details.
 
-* [Reference plugin feature parity](https://github.com/livingdocsIO/livingdocs-server/pull/6030)
+- [Reference plugin feature parity](https://github.com/livingdocsIO/livingdocs-server/pull/6030)
 
 ### `storageFormat.label` property within the `li-language` metadata plugin is deprecated
 
@@ -227,6 +234,7 @@ The `storageFormat.label` property within the `li-language` metadata plugin is d
 Livingdocs now offers a tool to create ticker articles with ease. This feature uses a contentType as Ticker Host document, and another contentType as the Ticker Entry. The Ticker Host is used to create a new ticker article, and the Ticker Entry is used to create new entries in the ticker.
 
 An example Ticker Host contentType configuration:
+
 ```js
 handle: 'tickerHost',
 documentType: 'article',
@@ -242,7 +250,9 @@ ticker: {
 // ...the rest of your content type configuration
 // like metadata, components, publishControl etc.
 ```
+
 An example Ticker Entry contentType configuration:
+
 ```js
 handle: 'tickerEntry',
 
@@ -257,6 +267,7 @@ metadata: [
 // ...the rest of your content type configuration
 // like metadata, components, publishControl etc.
 ```
+
 Notice the Ticker Host contentType has a `ticker` property, which defines the Ticker Entry contentType. The Ticker Entry contentType has a metadata property `tickerHost`, which defines the reference to the ticker host. This reference is set on creation of each ticker entry.
 
 ### Anchor Linking
@@ -285,6 +296,7 @@ To enable anchor linking for a project, at least one component with a doc-editab
 In the July 2023 release, we introduced in the possibility for users to create configurable filters. With this release, we have added filter support for more core metadata plugins.
 
 We have added the possibility to configure [Display Filters]({{< ref "/customising/advanced/editor-configuration/display-filter#metadata-filters" >}}) for the following metadata plugins:
+
 - `li-document-reference` with `style: minimal`
 - `li-document-references` with `style: minimal`
 - `li-enum`
@@ -292,6 +304,7 @@ We have added the possibility to configure [Display Filters]({{< ref "/customisi
 - `li-text` with `dataProvider`
 
 We have added the possibility to configure base filters for the following metadata plugins:
+
 - `li-desknet-integration`
 - `li-retresco`
 - `li-imatrics-nlp-tags`
@@ -323,13 +336,15 @@ The external project can either be on the same or a different livingdocs cluster
 Please also see the [Cross Project Content Sharing Guide]({{< ref "/guides/integrations/cross-project-content-sharing">}}) where the setup steps are described in detail.
 
 There are some limitations to this feature:
-* In case documents of another Livingdocs instance should get embedded, the same Elasticsearch instance must be configured on the remote Livingdocs Server.
-* The content type of the external document that should get embeded must be of a content type present in the destination project configuration.
-* It only works for table dashboards that are shown in the metadata property context. Therefore you'll need to configure `useDashboard` on either `li-document-reference`, `li-document-references` or `li-tree` metadata plugins.
+
+- In case documents of another Livingdocs instance should get embedded, the same Elasticsearch instance must be configured on the remote Livingdocs Server.
+- The content type of the external document that should get embeded must be of a content type present in the destination project configuration.
+- It only works for table dashboards that are shown in the metadata property context. Therefore you'll need to configure `useDashboard` on either `li-document-reference`, `li-document-references` or `li-tree` metadata plugins.
 
 To enable this feature you can configure your current server cluster with `clusterId` in the server configuration and the `externalSystems: []` in the project configuration, see code snippets below. You can generate `livingdocsServerToken` in the Livingdocs Server Project Admin page in the Editor under [Api Clients]({{< ref "/reference/public-api/get-started#authorization" >}}) you can create a new token with `Enable cross-project content sharing` checked.
 
 Server configuration:
+
 ```js
 {
   clusterId: 'my-cluster-id', // must be unique per database / livingdocs cluster
@@ -337,12 +352,14 @@ Server configuration:
 ```
 
 Keep attention, if you change this config on an already-existing server, you will need to reindex document on Elasticsearch as document ids get prefixed using the cluster id.
+
 ```sh
 npx livingdocs-server elasticsearch-index --handle=li-documents --recreate -y
 npx livingdocs-server elasticsearch-index --handle=li-publications --recreate -y
 ```
 
 Include `externalSystems` in the project configuration that fetches documents from other projects:
+
 ```js
 externalSystems: [
   {
@@ -367,13 +384,13 @@ externalSystems: [
 
 Then create a dashboard that includes the `crossProjectContentSearch` filter.
 Use that dashboard on one of the metadata properties that should support embedding external documents.
+
 ```js
-displayFilters: [
-  {filterName: 'crossProjectContentSearch', config: {filterLabel: 'Content Hubs'}}
-]
+displayFilters: [{filterName: 'crossProjectContentSearch', config: {filterLabel: 'Content Hubs'}}]
 ```
 
 The dashboard must be referenced in a metadata property configuration.
+
 ```js
 {
   handle: 'relatedDocuments',
@@ -396,37 +413,43 @@ The dashboard must be referenced in a metadata property configuration.
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.
 
 ### Livingdocs Server
+
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [CVE-2023-36665](https://github.com/advisories/GHSA-h755-8qp9-cq85) patched in `protobufjs` v7.2.4
-* [CVE-2022-25883](https://github.com/advisories/GHSA-c2qf-rxjj-qqgw) patched in `semver` v5.7.2, v6.3.1, v7.5.4
-* [CVE-2023-26115](https://github.com/advisories/GHSA-j8xg-fqg3-53r7) patched in `word-wrap` v1.2.4
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
-* [CVE-2023-45857](https://github.com/advisories/GHSA-wf5p-g6vw-rhxx) patched in `axios` v1.6.5
+
+- [CVE-2023-36665](https://github.com/advisories/GHSA-h755-8qp9-cq85) patched in `protobufjs` v7.2.4
+- [CVE-2022-25883](https://github.com/advisories/GHSA-c2qf-rxjj-qqgw) patched in `semver` v5.7.2, v6.3.1, v7.5.4
+- [CVE-2023-26115](https://github.com/advisories/GHSA-j8xg-fqg3-53r7) patched in `word-wrap` v1.2.4
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
+- [CVE-2023-45857](https://github.com/advisories/GHSA-wf5p-g6vw-rhxx) patched in `axios` v1.6.5
 
 We are aware of the following vulnerabilities in the Livingdocs Server:
-* [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
+
+- [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
   This vulnerability is not exploitable in the Livingdocs Server.
 
 ### Livingdocs Editor
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2022-26136](https://github.com/advisories/GHSA-72xf-g2v4-qvf3) patched in `tough-cookie` v4.1.3
-* [CVE-2022-25883](https://github.com/advisories/GHSA-c2qf-rxjj-qqgw) patched in `semver` v5.7.2, v6.3.1, v7.5.4
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
-* [CVE-2023-51701](https://github.com/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.7.0
-* [CVE-2023-45857](https://github.com/advisories/GHSA-wf5p-g6vw-rhxx) patched in `axios` v1.6.5
-* [CVE-2023-46234](https://github.com/advisories/GHSA-x9w5-v3q2-3rhw) patched in `browserify-sign` v4.2.2
+
+- [CVE-2022-26136](https://github.com/advisories/GHSA-72xf-g2v4-qvf3) patched in `tough-cookie` v4.1.3
+- [CVE-2022-25883](https://github.com/advisories/GHSA-c2qf-rxjj-qqgw) patched in `semver` v5.7.2, v6.3.1, v7.5.4
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
+- [CVE-2023-51701](https://github.com/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.7.0
+- [CVE-2023-45857](https://github.com/advisories/GHSA-wf5p-g6vw-rhxx) patched in `axios` v1.6.5
+- [CVE-2023-46234](https://github.com/advisories/GHSA-x9w5-v3q2-3rhw) patched in `browserify-sign` v4.2.2
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
 
-* [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
+- [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
   This vulnerability is not exploitable in the Livingdocs Editor because `rangy` module is scoped in the `livingdocs-framework` and not exposed to the users.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v237.2.50](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v237.2.50): fix(queue): Properly await in lib/async-queue
 - [v237.2.49](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v237.2.49): fix(deps): update dependency @livingdocs/framework from 26.0.9 to v26.0.10
 - [v237.2.48](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v237.2.48): fix(lists): Define limit as option on `documentListModel.getInbox()`, as it is possible to retrieve more than 1010 leading to `Too many results` error
@@ -474,6 +497,7 @@ Here is a list of all patches after the release has been announced.
 - [v237.2.6](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v237.2.6): fix(documents): Truncate title on creation
 
 ### Livingdocs Editor Patches
+
 - [v100.8.113](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v100.8.113): fix(editor): Prefill existing teasers when dropped from side panel
 - [v100.8.112](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v100.8.112): fix(ticker): Reassign shallowReactive attributes to trigger reactivity
 - [v100.8.111](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v100.8.111): fix: Blur components when exiting the edit mode
@@ -588,10 +612,10 @@ Here is a list of all patches after the release has been announced.
 - [v100.8.2](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v100.8.2): fix: pass image original dimensions for crop preview
 - [v100.8.1](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v100.8.1): fix(release-2023-09): Update framework to 26.0.1 (release-2023-09 tag)
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

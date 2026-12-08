@@ -10,61 +10,62 @@ header:
   legacy: true
   current: false
   maintained: false
-  branchHandle: "release-2023-03"
+  branchHandle: 'release-2023-03'
 ---
 
 **Attention:** If you skipped one or more releases, please also check the release-notes of the skipped ones.
 
 ## Webinar
 
-* [Feature Webinar Recording](https://us02web.zoom.us/rec/share/dRvC-FtjfueWcmcvxVY6-rz8Ac_-x83tpCYdHckhEZzRIEFH1V3eu5nJsUsmj2pC.Sua3lgYxjTjcdBxH) | Passcode: B?^VPv7.
-* [Feature Webinar Slides](https://docs.google.com/presentation/d/1k2r0uP5Vg_-rBN6RWTFivR7c0Wy-B_XxPcHStDGINqg)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/vzIxocWVH6hGvI-QJB4cKj73gZrh4E97F4hEhgwnDP1DkM8mPHEB76ShwkpRb0sJ.ulrwLKkx_urrJaP1)  | Passcode: +yp9#sTZ
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1zXVo9CQ5U99ectwgW7cAU1m4ZqmHWWihdp4tcvUYfEs/edit?usp=sharing)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://us02web.zoom.us/rec/share/dRvC-FtjfueWcmcvxVY6-rz8Ac_-x83tpCYdHckhEZzRIEFH1V3eu5nJsUsmj2pC.Sua3lgYxjTjcdBxH) | Passcode: B?^VPv7.
+- [Feature Webinar Slides](https://docs.google.com/presentation/d/1k2r0uP5Vg_-rBN6RWTFivR7c0Wy-B_XxPcHStDGINqg)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/vzIxocWVH6hGvI-QJB4cKj73gZrh4E97F4hEhgwnDP1DkM8mPHEB76ShwkpRb0sJ.ulrwLKkx_urrJaP1) | Passcode: +yp9#sTZ
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1zXVo9CQ5U99ectwgW7cAU1m4ZqmHWWihdp4tcvUYfEs/edit?usp=sharing)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
 ### Suggested
-|Name|Version|
-|-|-|
-|Node|18|
-|NPM|8|
-|Postgres|15|
-|Elasticsearch<br/>OpenSearch|8.x<br/>v2.3.0|
-|Redis|7|
-|Livingdocs Server Docker Image|livingdocs/server-base:18.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:18.5|
+
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 18                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 15                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 8.x<br/>v2.3.0                                                                           |
+| Redis                          | 7                                                                                        |
+| Livingdocs Server Docker Image | livingdocs/server-base:18.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:18.5                                                              |
 | Browser Support                | Edge >= 92, Firefox >= 90, Chrome >= 92, Safari >= 15.4, iOS Safari >= 15.4, Opera >= 78 |
 
 ### Minimal
-|Name|Version|
-|-|-|
-|Node|16|
-|NPM|8|
-|Postgres|12|
-|Elasticsearch<br/>OpenSearch|7.x<br/>1|
-|Redis|6.2|
-|Livingdocs Server Docker Image|livingdocs/server-base:16.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:16.3|
-| Browser Support                | Edge >= 92, Firefox >= 90, Chrome >= 92, Safari >= 15.4, iOS Safari >= 15.4, Opera >= 78 |
 
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 16                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 12                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 7.x<br/>1                                                                                |
+| Redis                          | 6.2                                                                                      |
+| Livingdocs Server Docker Image | livingdocs/server-base:16.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:16.3                                                              |
+| Browser Support                | Edge >= 92, Firefox >= 90, Chrome >= 92, Safari >= 15.4, iOS Safari >= 15.4, Opera >= 78 |
 
 ## Highlights
 
 ### Planning System
 
-* [PR Server: Document Transform Functions](https://github.com/livingdocsIO/livingdocs-server/pull/5010)
-* [PR Editor: Create and transform UI](https://github.com/livingdocsIO/livingdocs-editor/pull/6060)
-* [PR Editor: Distribution Channel Groups and Navigation Component](https://github.com/livingdocsIO/livingdocs-editor/pull/6230)
-* [PR Server: Metadata Plugin: li-estimated-time-of-completion](https://github.com/livingdocsIO/livingdocs-server/pull/5176)
-* [PR Editor: Metadata Plugin: li-buy-in](https://github.com/livingdocsIO/livingdocs-editor/pull/6308)
-* [PR Server: Metadata Plugin: li-distribution-schedule](https://github.com/livingdocsIO/livingdocs-server/pull/5283)
-* [PR Editor: Metadata Plugin: li-integer - dataProvider support](https://github.com/livingdocsIO/livingdocs-editor/pull/6124)
-* [PR Editor: Distribution Planning: Table Cells](https://github.com/livingdocsIO/livingdocs-editor/pull/6303)
-* [PR Editor: Table Dashboard Cell: Buy-In](https://github.com/livingdocsIO/livingdocs-editor/pull/6332)
-* [PR Editor: Table Dashboard Cell: Distribution](https://github.com/livingdocsIO/livingdocs-editor/pull/6357)
-* [PR Editor: Distribution Planning (Part 1)](https://github.com/livingdocsIO/livingdocs-editor/pull/6077)
+- [PR Server: Document Transform Functions](https://github.com/livingdocsIO/livingdocs-server/pull/5010)
+- [PR Editor: Create and transform UI](https://github.com/livingdocsIO/livingdocs-editor/pull/6060)
+- [PR Editor: Distribution Channel Groups and Navigation Component](https://github.com/livingdocsIO/livingdocs-editor/pull/6230)
+- [PR Server: Metadata Plugin: li-estimated-time-of-completion](https://github.com/livingdocsIO/livingdocs-server/pull/5176)
+- [PR Editor: Metadata Plugin: li-buy-in](https://github.com/livingdocsIO/livingdocs-editor/pull/6308)
+- [PR Server: Metadata Plugin: li-distribution-schedule](https://github.com/livingdocsIO/livingdocs-server/pull/5283)
+- [PR Editor: Metadata Plugin: li-integer - dataProvider support](https://github.com/livingdocsIO/livingdocs-editor/pull/6124)
+- [PR Editor: Distribution Planning: Table Cells](https://github.com/livingdocsIO/livingdocs-editor/pull/6303)
+- [PR Editor: Table Dashboard Cell: Buy-In](https://github.com/livingdocsIO/livingdocs-editor/pull/6332)
+- [PR Editor: Table Dashboard Cell: Distribution](https://github.com/livingdocsIO/livingdocs-editor/pull/6357)
+- [PR Editor: Distribution Planning (Part 1)](https://github.com/livingdocsIO/livingdocs-editor/pull/6077)
 
 #### Estimated Time of Completion Plugin
 
@@ -72,9 +73,9 @@ The Estimated Time of Completion Metadata Plugin `li-estimated-time-of-completio
 
 **Notice**: The li-estimated-time-of-completion plugin is only available if the Planning System is enabled.
 
-* [Documentation]({{< ref "/reference/document/metadata/plugins/li-estimated-time-of-completion" >}})
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6255)
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5176)
+- [Documentation]({{< ref "/reference/document/metadata/plugins/li-estimated-time-of-completion" >}})
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6255)
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5176)
 
 #### Team Plugin
 
@@ -83,21 +84,22 @@ The plugin is available in the Metadata Form and the Table Dashboard.
 
 **Notice**: The li-team plugin is only available if the Planning System is enabled.
 
-* [Documentation]({{< ref "/reference/document/metadata/plugins/li-team" >}})
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6024)
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4974)
+- [Documentation]({{< ref "/reference/document/metadata/plugins/li-team" >}})
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6024)
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4974)
 
 #### Task List Table Dashboard Cell
 
 The Task List Table Dashboard Cell `liTableDashboardCellTaskList` is a read only component for the Table Dashboard. It gives an overview of current tasks connected with the given document.
 
-* [Documentation]({{< ref "/reference/project-config/editor-settings#litabledashboardcelltasklist" >}})
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6325)
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5230)
+- [Documentation]({{< ref "/reference/project-config/editor-settings#litabledashboardcelltasklist" >}})
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6325)
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5230)
 
 ### API Consumer Management
 
 With the new API Consumer Management feature you are now able to manage the lifecycle for tokens, e.g.
+
 - manage token rotation
 - manage token suspension
 - manage token expiration
@@ -113,8 +115,8 @@ With the new API Consumer Management feature you are now able to manage the life
 
 A new hook is introduced to the Retresco integration. It allows document re-enrich functionality with Retresco tags in a queued manner. This is useful if you want to re-enrich a large number of documents in a batch.
 
-* [Documentation]({{< ref "/guides/integrations/retresco#re-enrich-documents" >}})
-* [PR Server: Retresco retagging hook](https://github.com/livingdocsIO/livingdocs-server/pull/5254)
+- [Documentation]({{< ref "/guides/integrations/retresco#re-enrich-documents" >}})
+- [PR Server: Retresco retagging hook](https://github.com/livingdocsIO/livingdocs-server/pull/5254)
 
 ### Metadata Property Display Filters
 
@@ -126,25 +128,27 @@ With these filters, you will be able to easily configure a filter for any metada
 
 You can now add `rel="sponsored"` tag to an HTML link in the text formatting toolbar. This is useful if you want to mark links as sponsored for search engines.
 
-* [PR Editor: rel='sponsored' can be added to a HTML link in Text Formatting Toolbar](https://github.com/livingdocsIO/livingdocs-editor/pull/6245)
+- [PR Editor: rel='sponsored' can be added to a HTML link in Text Formatting Toolbar](https://github.com/livingdocsIO/livingdocs-editor/pull/6245)
 
 ### Anonymize User History
 
 You can now configure timespan in the server configuration after which the revision history will be anonymized.
 After said time, the editor does not receive a `user_id` with the revisions response and thus can not render the associated users but renders a fallback "Anonymous User".
 
-* [Documentation]({{< ref "/customising/server-configuration#documents" >}})
-* [PR Editor: Anonymized History after specified time](https://github.com/livingdocsIO/livingdocs-editor/pull/6284)
-* [PR Server: Anonymized History after specified time](https://github.com/livingdocsIO/livingdocs-server/pull/5191)
+- [Documentation]({{< ref "/customising/server-configuration#documents" >}})
+- [PR Editor: Anonymized History after specified time](https://github.com/livingdocsIO/livingdocs-editor/pull/6284)
+- [PR Server: Anonymized History after specified time](https://github.com/livingdocsIO/livingdocs-server/pull/5191)
 
 ## Small Improvements
 
 ### Publish Control Import API Support
 
 You can now set `publishControl.firstPublicationDate` and `publishControl.lastPublicationDate` when importing documents using the Import API.
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5253)
+
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5253)
 
 ## Breaking Changes :fire:
+
 ### Migrate the Postgres Database :fire:
 
 It's a simple/fast migration with no expected data losses.
@@ -166,8 +170,8 @@ This change only affects customers using a customized render pipeline or the hug
 - Newlines `\r\n` now get normalized to `\n`.
 
 References:
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5063)
 
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5063)
 
 ### Drop Imagemagick support :fire:
 
@@ -175,8 +179,8 @@ The usage of it was discouraged since a long time because of security issues.
 Remove the server config property `mediaLibrary.images.processingStrategy`.
 
 References:
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5095)
 
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5095)
 
 ### Do not support running the core tests in a downstream editor :fire:
 
@@ -185,15 +189,16 @@ References:
 
 Another recommended cleanup step is to move all `chai`, `mocha`, `karma` and `sinon` packages from `dependencies` to `devDependencies`
 
-
 ### Remove Dashboard Display Filters :fire:
 
 These Dashboard Display Filters are not supported anymore:
+
 - `coreApi.searchFilters.register`
 - `coreApi.searchFilters.registerList`
 - `coreApi.searchFilters.registerAngularComponent`
 
 Update the deprecated filter to the supported [Display Filters]({{< ref "/customising/advanced/editor-configuration/display-filter/" >}}) from the core.
+
 - Named Filters
 - Metadata Filters
 - ListV2 Filters
@@ -201,19 +206,22 @@ Update the deprecated filter to the supported [Display Filters]({{< ref "/custom
 If you can't handle your requirements with core filters it's best to contact your Customer Solutions manager to get inputs for solutions (one option is to create your custom Vue component, but that should be prevented whenever possible).
 
 References:
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6166)
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6136)
+
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6166)
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6136)
 
 ### Remove Editor Config appConfig.app.sidePanelItems :fire:
 
 The Editor Config `appConfig.app.sidePanelItems` is removed, move the config to the Project Config `editorSettings.mainNavigation`.
 
 References:
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6153)
+
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/6153)
 
 ### Document Revision Creation
 
 Previously we created a new revision for document updates when any of the following conditions were true:
+
 - First change after publication
 - User did not make the previous change
 - Revision is over 15 minutes old
@@ -222,26 +230,21 @@ Previously we created a new revision for document updates when any of the follow
 :fire: The rules above still apply, but only when revision data has changed. Changes to `Document Title`, `System Metadata`and `Publish Control` data will not create a new revision.
 
 References:
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5231)
 
-
-
-
-
-
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5231)
 
 ## Deprecations
 
 ### Deprecate appConfig.ui.welcome
 
 The editor config `appConfig.ui.welcome` is deprecated and will be removed in `release-2023-03`.
+
 - Option 1: Configure your welcome screen in the Project Config via [startPage]({{< ref "/reference/project-config/editor-settings#startpage" >}})
 - Option 2: Switch to a [Home Screen]({{< ref "/reference/project-config/editor-settings#home-screen" >}})
 
 Breaking Change: `release-2023-03`
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6153)
-
 
 ### Deprecate Display Filter config for category
 
@@ -250,7 +253,6 @@ The Display Filter of a metadata property of type `li-category` should be reconf
 Breaking Change: not defined yet
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6136)
-
 
 ### Public API - Project Endpoints
 
@@ -261,11 +263,6 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6136)
 Breaking Change: `release-2023-11`
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5178)
-
-
-
-
-
 
 ## APIs :gift:
 
@@ -301,39 +298,40 @@ Pass `content` and `design` on the top level of a document payload instead in a 
 }
 ```
 
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5172)
-
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5172)
 
 ## Other Changes
 
 ### Features
 
-* [Anonymized History after specified time](https://github.com/livingdocsIO/livingdocs-editor/pull/6284)
+- [Anonymized History after specified time](https://github.com/livingdocsIO/livingdocs-editor/pull/6284)
 
 ### Improvements
-* [Improve synchronisation of remote metadata changes](https://github.com/livingdocsIO/livingdocs-editor/pull/5861)
-* [Metadata: li-integer supports dataProvider](https://github.com/livingdocsIO/livingdocs-editor/pull/6124)
-* [Project Config: Prevent duplicate declarations](https://github.com/livingdocsIO/livingdocs-server/pull/5215)
-* [Support custom date formats in legacy elasticsearch mapping](https://github.com/livingdocsIO/livingdocs-server/pull/5190)
+
+- [Improve synchronisation of remote metadata changes](https://github.com/livingdocsIO/livingdocs-editor/pull/5861)
+- [Metadata: li-integer supports dataProvider](https://github.com/livingdocsIO/livingdocs-editor/pull/6124)
+- [Project Config: Prevent duplicate declarations](https://github.com/livingdocsIO/livingdocs-server/pull/5215)
+- [Support custom date formats in legacy elasticsearch mapping](https://github.com/livingdocsIO/livingdocs-server/pull/5190)
 
 ### Bugfixes
-* [Do not send new device emails for archived users](https://github.com/livingdocsIO/livingdocs-server/pull/5179)
-* [DisplayFilters: correctly apply url stored state again on reload](https://github.com/livingdocsIO/livingdocs-editor/pull/6365)
-* [doc-link: Iframely directive prefill fixed](https://github.com/livingdocsIO/livingdocs-editor/pull/6291)
 
+- [Do not send new device emails for archived users](https://github.com/livingdocsIO/livingdocs-server/pull/5179)
+- [DisplayFilters: correctly apply url stored state again on reload](https://github.com/livingdocsIO/livingdocs-editor/pull/6365)
+- [doc-link: Iframely directive prefill fixed](https://github.com/livingdocsIO/livingdocs-editor/pull/6291)
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v213.6.62](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.62): fix(security): Update `sharp` to version `0.32.6` to patch CVE-2023-4863
 - [v213.6.61](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.61): fix(woodwing): The blob-store createReadStream returns a promise, await it
 - [v213.6.60](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.60): fix(document import): copies metadata on drag
 - [v213.6.59](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.59): fix(indexing): Also index systemMetadata properties present in the static mapping
 - [v213.6.58](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.58): fix(documents): Fix `metadataEntity` typo
 - [v213.6.57](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.57): fix(sitemap): Add `entriesPerPage` to `getSitemapIndex` call
-- [v213.6.56](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.56): fix(security): Update `protobufjs` (CVE-2023-36665), `semver` (CVE-2022-25883), `vm2` (CVE-2023-37466, CVE-2023-37903), `tough-cookie` (CVE-2023-26136) and  `word-wrap` (CVE-2023-26115) to patch security vulnerabilities
+- [v213.6.56](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.56): fix(security): Update `protobufjs` (CVE-2023-36665), `semver` (CVE-2022-25883), `vm2` (CVE-2023-37466, CVE-2023-37903), `tough-cookie` (CVE-2023-26136) and `word-wrap` (CVE-2023-26115) to patch security vulnerabilities
 - [v213.6.55](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.55): chore: Add missing corrupted_imago.jpeg fixture
 - [v213.6.54](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.54): fix(media-library): Add failOn config for processing corrupt image files
 - [v213.6.53](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.53): fix(lists): Return scheduled_in_inbox with find request
@@ -389,6 +387,7 @@ Here is a list of all patches after the release has been announced.
 - [v213.6.3](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v213.6.3): fix(redis): Fix redis support in the repl
 
 ### Livingdocs Editor Patches
+
 - [v90.33.101](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v90.33.101): code(comments): always use the context from editable data
 - [v90.33.100](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v90.33.100): fix: switch webpack devtool setting to have less errors
 - [v90.33.99](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v90.33.99): fix(security): Update `semver` (CVE-2022-25883), `word-wrap` (CVE-2023-26115) and `tough-cookie` (CVE-2023-26136) to patch security vulnerabilities
@@ -485,9 +484,10 @@ Here is a list of all patches after the release has been announced.
 - [v90.33.8](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v90.33.8): fix(publish control): ensure button state changes on publish/draft creation
 - [v90.33.7](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v90.33.7): fix(distribution dashboard): Time cell
 
-  ---
+  ***
+
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:
