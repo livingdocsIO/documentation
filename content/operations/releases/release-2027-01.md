@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Check scheduled unpublishing with the document.unpublish access control action](https://github.com/livingdocsIO/livingdocs-server/pull/9560)
 - [Show configurable cells in the planning calendar cards](https://github.com/livingdocsIO/livingdocs-editor/pull/12007)
 - [Show configurable cells in the planning calendar cards](https://github.com/livingdocsIO/livingdocs-server/pull/10570)
 - [Require fastify-webpack 5.1.3 so @fastify/static 9.x cannot return](https://github.com/livingdocsIO/livingdocs-editor/pull/12037)
