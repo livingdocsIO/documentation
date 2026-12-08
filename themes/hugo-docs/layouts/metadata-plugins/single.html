@@ -152,10 +152,15 @@
         {{ .Content }}
       {{ end }}
 
+      {{/* Every plugin page repeats the config headings, so they stay out of search. With a
+        Markdown body, they start their own results, so the config isn't added to the body's last heading.
+      */}}
+      {{ $ignoreConfigHeadings := not .Content }}
+
       {{ if .Params.defaultUI }}
         <h2
           id="default-ui"
-          data-search-ignore
+          {{ if $ignoreConfigHeadings }}data-search-ignore{{ end }}
         >
           Default UI
         </h2>
@@ -165,7 +170,7 @@
       {{ if .Params.storageFormat }}
         <h2
           id="storage-format"
-          data-search-ignore
+          {{ if $ignoreConfigHeadings }}data-search-ignore{{ end }}
         >
           Storage Format
         </h2>
@@ -175,7 +180,7 @@
       {{ if .Params.contentTypeConfig }}
         <h2
           id="content-type-config"
-          data-search-ignore
+          {{ if $ignoreConfigHeadings }}data-search-ignore{{ end }}
         >
           Content Type Config
         </h2>
@@ -185,7 +190,7 @@
       {{ if .Params.mediaTypeConfig }}
         <h2
           id="media-type-config"
-          data-search-ignore
+          {{ if $ignoreConfigHeadings }}data-search-ignore{{ end }}
         >
           Media Type Config
         </h2>
@@ -195,7 +200,7 @@
       {{ if .Params.includeConfig }}
         <h2
           id="include-config"
-          data-search-ignore
+          {{ if $ignoreConfigHeadings }}data-search-ignore{{ end }}
         >
           Include Config
         </h2>
@@ -205,7 +210,7 @@
       {{ if .Params.tableDashboardConfig }}
         <h2
           id="table-dashboard-config"
-          data-search-ignore
+          {{ if $ignoreConfigHeadings }}data-search-ignore{{ end }}
         >
           Table Dashboard Config
         </h2>
@@ -215,7 +220,7 @@
       {{ if .Params.additionalConfig }}
         <h2
           id="additional-config"
-          data-search-ignore
+          {{ if $ignoreConfigHeadings }}data-search-ignore{{ end }}
         >
           Additional Config
         </h2>
