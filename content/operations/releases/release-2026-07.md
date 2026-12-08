@@ -633,6 +633,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Editor Patches
 
+- [v126.1.74](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.74): fix(deps): update @livingdocs/fastify-webpack from 5.1.1 to 5.1.3
 - [v126.1.73](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.73): fix(deps): update cross-spawn from 7.0.6 to 7.1.2
 - [v126.1.72](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.72): test(media-library): Drop the Vue error assertion, the helper is missing on this release
 - [v126.1.71](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.71): fix(draft-storage): Remove control characters before saving and merging
