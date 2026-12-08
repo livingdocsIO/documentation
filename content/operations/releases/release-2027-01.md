@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Limit customer features to closed user groups for the spellcheck pilot](https://github.com/livingdocsIO/livingdocs-server/pull/10605)
 - [Show pilot features to their closed user groups only](https://github.com/livingdocsIO/livingdocs-editor/pull/12034)
 - [Check scheduled unpublishing with the document.unpublish access control action](https://github.com/livingdocsIO/livingdocs-server/pull/9560)
 - [Show configurable cells in the planning calendar cards](https://github.com/livingdocsIO/livingdocs-editor/pull/12007)
