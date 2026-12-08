@@ -2,12 +2,12 @@
   <p class="required-for">
     Required scope:
     {{ $items := split .scopes ", " }}
-    {{ range $i, $item := $items }}{{ if $i }}, {{ end }}<code>{{ $item }}</code>{{ end }}
+    {{ range $i, $item := $items }}{{ if $i }}{{ ", " }}{{ end }}<code>{{ $item }}</code>{{ end }}
   </p>
 {{- else -}}
   <span class="required-for"
     >Required scope:
     {{ $items := split .scopes ", " }}
-    {{ range $i, $item := $items }}{{ if $i }}, {{ end }}<code>{{ $item }}</code>{{ end }}
+    {{ range $i, $item := $items }}{{ if $i }}{{ ", " }}{{ end }}<code>{{ $item }}</code>{{ end }}
   </span>
 {{- end -}}
