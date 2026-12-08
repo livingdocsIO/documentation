@@ -6,6 +6,7 @@
   <select
     class="api-example__version-selector"
     name="version"
+    data-search-ignore
     onchange="window.location.href = `?version=${this.value}`"
   >
     {{ $versions := slice }}
