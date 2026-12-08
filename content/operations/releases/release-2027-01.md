@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Show configurable cells in the planning calendar cards](https://github.com/livingdocsIO/livingdocs-server/pull/10570)
 - [Require fastify-webpack 5.1.3 so @fastify/static 9.x cannot return](https://github.com/livingdocsIO/livingdocs-editor/pull/12037)
 - [chore(deps): update dependency eslint-plugin-jsdoc from 65.6.3 to v65.7.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10647)
 - [chore(deps): update dependency prettier from 3.10.1 to v3.10.2 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12053)
