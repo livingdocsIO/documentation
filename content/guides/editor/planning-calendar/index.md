@@ -36,7 +36,7 @@ The Planning Calendar looks at two kinds of dates on each document. The best dat
 
 The best date is the first of these dates that exists:
 
-- The date the document was last published
+- The date the document was last published. If the content type has `publishControl.significantPublicationDate` enabled, this is the date of the last significant publish instead ({{< added-in "release-2027-01" >}}).
 - The date the document is scheduled to be published
 - The estimated time of completion, if the content type has the [`li-estimated-time-of-completion`]({{< ref "/reference/document/metadata/plugins/li-estimated-time-of-completion" >}}) plugin
 

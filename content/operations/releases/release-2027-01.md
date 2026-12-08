@@ -178,7 +178,13 @@ No migrations are required for this release.
 
 ### After the deployment
 
-No post-deployment steps are required after rolling out this release.
+#### Reindex the Documents
+
+If you use significant publications, reindex the `li-documents` index. With [Best Date Based on Significant Publications]({{< ref "#best-date-based-on-significant-publications" >}}), the best date of these documents changes. The indexed best date only changes when a document is saved again. Until then, filters and sorting use the old date. The reindex updates all documents at once.
+
+```sh
+livingdocs-server elasticsearch-index --handle=li-documents
+```
 
 ### Rollback
 
@@ -282,6 +288,23 @@ metadata: {
 {{< img src="release-2027-01-distribution-dates-creation-dialog.png" alt="Planning creation dialog with two distribution dates set below the working title, abstract and team" width="450" caption="Editors set distribution dates directly in the creation dialog." >}}
 
 For more information, see the [li-distribution-dates]({{< ref "/reference/document/metadata/plugins/li-distribution-dates#creation-copy-and-transform-flows" >}}) documentation.
+
+### Best Date Based on Significant Publications
+
+For content types with `publishControl.significantPublicationDate` enabled, the best date of a published document now only changes with a significant publish. Other content types are not affected. Before, every publish moved it to the date of that publish. For example, fixing a typo in yesterday's article and publishing it again moved the article to today on the Planning Board. Now it stays on yesterday. To move a document to a new date, editors mark the publish as significant.
+
+The best date is stored in `systemdata.expectedOrActualPublicationDate`. Everything that uses it changes the same way:
+
+- Planning Board
+- Planning Calendar
+- Best date and distribution dates columns in table dashboards
+- Distribution planning, for distributions without their own date
+- Copies in the info panel, which are sorted by best date
+- The `expectedOrActualPublicationDate` filter and sort of the documents API
+
+{{< info >}}
+The indexed best date only changes when a document is saved again. Until then, filters and sorting use the old date, while the editor already shows the new one. So a document can show up on a day that does not match its best date. See [After the deployment]({{< ref "#after-the-deployment" >}}) to update all documents at once.
+{{< /info >}}
 
 ## Vulnerability Patches
 
