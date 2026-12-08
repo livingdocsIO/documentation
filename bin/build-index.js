@@ -110,10 +110,16 @@ function joinSearchableText(text, node, i, nodes) {
 function getContentDom(data) {
   if (!RENDERED_PAGE_TYPES.has(data.type)) return parseHtml(JSON.parse(data.body))
 
-  const html = fs.readFileSync(`./public${data.url}index.html`, 'utf8')
+  const file = `./public${data.url}index.html`
+  if (!fs.existsSync(file)) throw new Error(`Search index: ${file} not found for page ${data.url}`)
+
   const isArticleContent = (elem) =>
     (getAttributeValue(elem, 'class') || '').split(/\s+/).includes('article__content')
-  return findOne(isArticleContent, parseHtml(html))?.children || []
+  const content = findOne(isArticleContent, parseHtml(fs.readFileSync(file, 'utf8')))
+  if (!content || !getSearchableText(content).trim()) {
+    throw new Error(`Search index: .article__content is missing or empty on page ${data.url}`)
+  }
+  return content.children
 }
 
 function parseHtml(html) {
