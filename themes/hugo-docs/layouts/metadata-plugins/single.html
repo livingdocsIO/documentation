@@ -142,43 +142,83 @@
       </table>
 
       {{ if or (.Params.description) (.Content) }}
-        <h2>Description</h2>
+        <h2
+          id="description"
+          data-search-ignore
+        >
+          Description
+        </h2>
         {{ .Params.description | .Page.RenderString (dict "display" "block") }}
         {{ .Content }}
       {{ end }}
 
       {{ if .Params.defaultUI }}
-        <h2>Default UI</h2>
+        <h2
+          id="default-ui"
+          data-search-ignore
+        >
+          Default UI
+        </h2>
         {{ .Params.defaultUI | .Page.RenderString }}
       {{ end }}
 
       {{ if .Params.storageFormat }}
-        <h2>Storage Format</h2>
+        <h2
+          id="storage-format"
+          data-search-ignore
+        >
+          Storage Format
+        </h2>
         {{ print "```js\n" .Params.storageFormat "\n```" | .Page.RenderString }}
       {{ end }}
 
       {{ if .Params.contentTypeConfig }}
-        <h2>Content Type Config</h2>
+        <h2
+          id="content-type-config"
+          data-search-ignore
+        >
+          Content Type Config
+        </h2>
         {{ print "```js\n{\n  handle: 'myContentType',\n  // ...\n  metadata: [\n    {\n" .Params.contentTypeConfig "    }\n    // ...\n  ]\n}" | .Page.RenderString }}
       {{ end }}
 
       {{ if .Params.mediaTypeConfig }}
-        <h2>Media Type Config</h2>
+        <h2
+          id="media-type-config"
+          data-search-ignore
+        >
+          Media Type Config
+        </h2>
         {{ print "```js\n{\n  handle: 'myMediaType',\n  // ...\n  metadata: [\n    {\n" .Params.mediaTypeConfig "    }\n    // ...\n  ]\n}" | .Page.RenderString }}
       {{ end }}
 
       {{ if .Params.includeConfig }}
-        <h2>Include Config</h2>
+        <h2
+          id="include-config"
+          data-search-ignore
+        >
+          Include Config
+        </h2>
         {{ print "```js\n{\n  name: 'myInclude',\n  paramsSchema: [\n    {\n" .Params.includeConfig "    }\n  ]\n}" | .Page.RenderString }}
       {{ end }}
 
       {{ if .Params.tableDashboardConfig }}
-        <h2>Table Dashboard Config</h2>
+        <h2
+          id="table-dashboard-config"
+          data-search-ignore
+        >
+          Table Dashboard Config
+        </h2>
         {{ print "```js\n{\n  handle: 'myDashboard',\n  // ...\n" .Params.tableDashboardConfig "}" | .Page.RenderString }}
       {{ end }}
 
       {{ if .Params.additionalConfig }}
-        <h2>Additional Config</h2>
+        <h2
+          id="additional-config"
+          data-search-ignore
+        >
+          Additional Config
+        </h2>
         {{ .Params.additionalConfig | .Page.RenderString }}
       {{ end }}
     </div>
@@ -194,13 +234,21 @@
     <nav id="TableOfContents">
       <ul>
         <li><a href="#supported-features">Supported Features</a></li>
-        {{ if .Params.description }}<li><a href="#description">Description</a></li>{{ end }}
+        {{ if or (.Params.description) (.Content) }}
+          <li><a href="#description">Description</a></li>
+        {{ end }}
         {{ if .Params.defaultUI }}<li><a href="#default-ui">Default UI</a></li>{{ end }}
-        {{ if .Params.storageformat }}
+        {{ if .Params.storageFormat }}
           <li><a href="#storage-format">Storage Format</a></li>
         {{ end }}
         {{ if .Params.contentTypeConfig }}
           <li><a href="#content-type-config">Content Type Config</a></li>
+        {{ end }}
+        {{ if .Params.mediaTypeConfig }}
+          <li><a href="#media-type-config">Media Type Config</a></li>
+        {{ end }}
+        {{ if .Params.includeConfig }}
+          <li><a href="#include-config">Include Config</a></li>
         {{ end }}
         {{ if .Params.tableDashboardConfig }}
           <li><a href="#table-dashboard-config">Table Dashboard Config</a></li>
