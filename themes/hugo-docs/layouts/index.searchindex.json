@@ -1,17 +1,22 @@
 {{- $pages := .Site.Pages -}}
 {{- $pages = where $pages "Params.hidden" "!=" true -}}
 {{- $pages = where $pages "Params.excludeFromSearch" "!=" true -}}
-[
-  {{- range $index, $page := $pages -}}
-    {{- $entry := (dict "url" $page.RelPermalink) -}}
+{{- $entries := slice -}}
+{{- range $page := $pages -}}
+  {{- $url := $page.RelPermalink -}}
+  {{- if and (not $url) (eq $page.Type "changelog-entry") -}}
+    {{- $url = printf "%s#%s" $page.CurrentSection.RelPermalink (partial "changelog-entry-id.html" $page) -}}
+  {{- end -}}
+  {{- if $url -}}
+    {{- $entry := (dict "url" $url) -}}
     {{- $entry = merge $entry (dict "type" $page.Type) -}}
     {{- $entry = merge $entry (dict "section" $page.Section) -}}
     {{- $entry = merge $entry (dict "categories" $page.Params.categories) -}}
     {{- $entry = merge $entry (dict "keywords" $page.Params.keywords) -}}
     {{- $entry = merge $entry (dict "title" $page.Title) -}}
-    {{- $entry = merge $entry (dict "description" ($page.Description | .Page.RenderString | plainify)) -}}
+    {{- $entry = merge $entry (dict "description" ($page.Description | $page.RenderString | plainify)) -}}
     {{- $entry = merge $entry (dict "body" ($page.Content | jsonify)) -}}
-    {{- if ne $index 0 -}} , {{- end -}}
-    {{- $entry | jsonify -}}
+    {{- $entries = $entries | append $entry -}}
   {{- end -}}
-]
+{{- end -}}
+{{- $entries | jsonify -}}

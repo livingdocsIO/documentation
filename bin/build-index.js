@@ -63,7 +63,7 @@ function prepareDataForIndex(data, elem) {
 
   // Customisation for page sections
   if (elem) {
-    dataForIndex.url = `${data.url}#${getAttributeValue(elem, 'id')}`
+    dataForIndex.url = `${data.url.replace(/#.*/, '')}#${getAttributeValue(elem, 'id')}`
     dataForIndex.title = ''
     dataForIndex.subtitle = getSearchableText(elem).replace(/\s+/g, ' ').trim()
     dataForIndex.description = ''
