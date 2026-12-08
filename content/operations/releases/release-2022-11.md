@@ -17,38 +17,39 @@ header:
 
 ## Webinar
 
-* [Feature Webinar Recording](https://us02web.zoom.us/rec/share/hdMzoDQaiMjRHpsk_lNy2MEdSRzRGqRJMOkuqiTUR5EzGPIiB8ESriEEGATw5TFP.0jGCoTVt8nDaY3O9) | Passcode: E2JLj+4g
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/1bVlACdvJoM_wZWOcsTy3XGPvEzej5sTFVYWtAqGcd6k)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/Ng_SOGE_p7BdgEbfCcwAgP39az4XLasklhqzMsD107ORuO94sq5qEKajOFjb8VQP.jBgqsTBMFQq3RFw7) | Passcode: CB!HH4c?
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1sICTF2SQPPGYiq0-IZ-DQ_qtdkL2x12eeP07WwSwyyQ)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://us02web.zoom.us/rec/share/hdMzoDQaiMjRHpsk_lNy2MEdSRzRGqRJMOkuqiTUR5EzGPIiB8ESriEEGATw5TFP.0jGCoTVt8nDaY3O9) | Passcode: E2JLj+4g
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/1bVlACdvJoM_wZWOcsTy3XGPvEzej5sTFVYWtAqGcd6k)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/Ng_SOGE_p7BdgEbfCcwAgP39az4XLasklhqzMsD107ORuO94sq5qEKajOFjb8VQP.jBgqsTBMFQq3RFw7) | Passcode: CB!HH4c?
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1sICTF2SQPPGYiq0-IZ-DQ_qtdkL2x12eeP07WwSwyyQ)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
 ### Suggested
-|Name|Version|
-|-|-|
-|Node|18|
-|NPM|8|
-|Postgres|15|
-|Elasticsearch<br/>OpenSearch|8.x<br/>v2.3.0|
-|Redis|7|
-|Livingdocs Server Docker Image|livingdocs/server-base:18|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:18|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
+
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 18                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 15                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 8.x<br/>v2.3.0                                                                           |
+| Redis                          | 7                                                                                        |
+| Livingdocs Server Docker Image | livingdocs/server-base:18                                                                |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:18                                                                |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ### Minimal
-|Name|Version|
-|-|-|
-|Node|14.17.0|
-|NPM|7|
-|Postgres|12|
-|Elasticsearch<br/>OpenSearch|7.x<br/>1|
-|Redis|5 (Deprecated)|
-|Livingdocs Server Docker Image|livingdocs/server-base:14.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:14.3|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
 
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 14.17.0                                                                                  |
+| NPM                            | 7                                                                                        |
+| Postgres                       | 12                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 7.x<br/>1                                                                                |
+| Redis                          | 5 (Deprecated)                                                                           |
+| Livingdocs Server Docker Image | livingdocs/server-base:14.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:14.3                                                              |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ## Highlights
 
@@ -56,8 +57,8 @@ header:
 
 Automatic crops are a great way to define multiple crops of an image, but automatic crops could cut off the important subject in the image. There is where focal point cropping comes into the game by letting users choose where in the image the main subject is and all automatic crops will make sure it is visible in the frame.
 
-* [Documentation]({{< ref "/guides/media-library/media-library-setup/#focal-point-cropping" >}})
-* [PR: Focal point selection for images](https://github.com/livingdocsIO/livingdocs-editor/pull/5916)
+- [Documentation]({{< ref "/guides/media-library/media-library-setup/#focal-point-cropping" >}})
+- [PR: Focal point selection for images](https://github.com/livingdocsIO/livingdocs-editor/pull/5916)
 
 ### Push Messages
 
@@ -82,34 +83,35 @@ Thanks to the [OpenAPI specification](https://swagger.io/specification/), it's p
 
 Livingdocs supports configurable metadata since a long time. In this release, we're introducing "System Metadata" properties, which have different versioning behavior and don't affect the draft state. This is useful for metadata properties that are not part of the content, but are used for internal purposes. Typically System Metadata Properties are used for behavioral extensions of the Livingdocs system, like Proofreading tasks or Push Notifications and other extensions. At the moment this is an internal feature and only specific properties use this functionality.
 
-* [PR: System Metadata Preparation](https://github.com/livingdocsIO/livingdocs-server/pull/4735)
-* [PR: System Metadata Preparation II](https://github.com/livingdocsIO/livingdocs-server/pull/4778)
-* [PR: System Metadata](https://github.com/livingdocsIO/livingdocs-server/pull/4807)
+- [PR: System Metadata Preparation](https://github.com/livingdocsIO/livingdocs-server/pull/4735)
+- [PR: System Metadata Preparation II](https://github.com/livingdocsIO/livingdocs-server/pull/4778)
+- [PR: System Metadata](https://github.com/livingdocsIO/livingdocs-server/pull/4807)
 
 ### Document Lists Sync (Autorefresh)
 
 Collaboratively managing Document Lists became much easier. Livingdocs now synchronises all changes so any user always sees the latest version of a Document List. Therefore, no more conflicting changes resulting in error messages and tedious reloads will occur.
 
-* [PR: List Sync](https://github.com/livingdocsIO/livingdocs-editor/pull/5853)
-* [PR: Sync Notification](https://github.com/livingdocsIO/livingdocs-editor/pull/5941)
+- [PR: List Sync](https://github.com/livingdocsIO/livingdocs-editor/pull/5853)
+- [PR: Sync Notification](https://github.com/livingdocsIO/livingdocs-editor/pull/5941)
 
 ### Cut and paste Components
 
 Cutting and pasting components makes reordering components within a long document much easier. Cutting components moves them into the Clipboard from where they can be dragged to their new position.
 
-* [PR: Cut and paste components](https://github.com/livingdocsIO/livingdocs-editor/pull/5824)
+- [PR: Cut and paste components](https://github.com/livingdocsIO/livingdocs-editor/pull/5824)
 
 ### Metadata Plugin li-document-references
 
 To replace the existing `li-reference-list` metadata plugin with it's more modern variant, `li-document-references` is introduced. It allows a more flexible configuration for the dashboard in use to search documents by the means of the `useDashboard` config as you know it from `li-document-reference`.
 
-* [Documentation]({{< ref "/reference/document/metadata/plugins/li-document-references" >}})
-* [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4871)
-* [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5873)
+- [Documentation]({{< ref "/reference/document/metadata/plugins/li-document-references" >}})
+- [PR: Server](https://github.com/livingdocsIO/livingdocs-server/pull/4871)
+- [PR: Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5873)
 
 ### Roles for Read and Write Instances
 
 We introduce `roles` to define the type of server
+
 - `read` (all server have read access by default)
 - `write` (stores data)
 - `worker` (executes jobs like indexing)
@@ -120,6 +122,7 @@ We introduce `roles` to define the type of server
 ### Reindexing CLI task improvements
 
 Elasticsearch Indexing CLI (`livingdocs-server elasticsearch-index`) got some improvements:
+
 - add `--ids=1,2,3,4` argument to index specific document id's
 - add `--ids-file=file-with-ids.txt` argument to index specific document id's passed by a file
 - add `--since=2022-10-11` argument to index changes since a specific iso date
@@ -166,6 +169,7 @@ release-2022-05 and release-2022-11: Keep `firstPublicationDate`
 Essentially the old behaviour and the new "fixed" behaviour is to set `firstPublicationDate` once and never modify it. This property will still exist even when the document is unpublished. For release-2022-07 and release-2022-09 the difference in behaviour was that the `firstPublicationDate` would be cleared on unpublish and set again at the next publish.
 
 If you would like to correct the `firstPublicationDate` property for all of your articles you can run:
+
 ```bash
 node ./node_modules/@livingdocs/server/db/manual-migrations/009-fix-first-publication-date.js
 ```
@@ -204,18 +208,20 @@ We introduce "System Metadata" for data which only needs to be stored per docume
   This has the effect that required metadata are always present in the preparePublish hooks, unlike before where they still could be missing.
 
 References:
-* [PR: System Metadata Preparation](https://github.com/livingdocsIO/livingdocs-server/pull/4735)
-* [PR: System Metadata Preparation II](https://github.com/livingdocsIO/livingdocs-server/pull/4778)
-* [PR: System Metadata](https://github.com/livingdocsIO/livingdocs-server/pull/4807)
+
+- [PR: System Metadata Preparation](https://github.com/livingdocsIO/livingdocs-server/pull/4735)
+- [PR: System Metadata Preparation II](https://github.com/livingdocsIO/livingdocs-server/pull/4778)
+- [PR: System Metadata](https://github.com/livingdocsIO/livingdocs-server/pull/4807)
 
 ### Break metadata plugin li-desknet-integration | li-transcoding-state :fire:
 
-* :fire: `ui.component` option for `li-transcoding-state` metadata plugin has been removed (it uses a default component)
-* :fire: `ui.component` option for `li-desknet-integration` metadata plugin has been removed (it uses a default component)
+- :fire: `ui.component` option for `li-transcoding-state` metadata plugin has been removed (it uses a default component)
+- :fire: `ui.component` option for `li-desknet-integration` metadata plugin has been removed (it uses a default component)
 
 References:
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4782)
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5813)
+
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4782)
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5813)
 
 ### IndexingApi background indexing job :fire:
 
@@ -234,14 +240,13 @@ Please use `indexIndexingApi.addBackgroundIndexingJobsByIds` that supports also 
 + })
 ```
 
-* [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4837)
+- [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4837)
 
 ### Remove Regex support in Delivery :fire:
 
 Remove any regular expressions from `pathPattern` configs and update them according to our [examples]({{< ref "/reference/project-config/deliveries/#pathpattern" >}}).
 
-* [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5908)
-
+- [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5908)
 
 ### Remove li-desknet-platforms metadata plugin :fire:
 
@@ -254,14 +259,16 @@ The metadata plugin `li-desknet-platforms` has been replaced by `li-desknet-sche
 If you have been using the `li-desknet-platforms` metadata plugin you will need to change to the `li-desknet-schedule` plugin and migrate the data to the new format. The metadata storage schema has changed from:
 
 ```js
-[
+;[
   {
     platformId: 1,
     categoryId: 2
   }
 ]
 ```
+
 to:
+
 ```js
 {
   platforms: [
@@ -277,7 +284,7 @@ If you would like to migrate the data from "li-desknet-platforms" to "li-desknet
 
 ```js
 module.exports = {
-  async migrateAsync ({metadata}) {
+  async migrateAsync({metadata}) {
     // skip the revision from being migrated when deskNetPlatforms is not set
     if (!metadata.desknetPlatforms) return
 
@@ -288,8 +295,8 @@ module.exports = {
 }
 ```
 
-* [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5779)
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4799)
+- [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5779)
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4799)
 
 ### Standardise the alt text and directive prefilling :fire:
 
@@ -300,8 +307,7 @@ If multiple prefill configs are provided for the same directive in `componentDir
 **Required Actions**
 If you have multiple prefill configs for a single directive in `componentDirectivesPrefilling` then you should change the order so that the highest priority configs are first in the array.
 
-* [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5821)
-
+- [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5821)
 
 ## Deprecations
 
@@ -352,19 +358,18 @@ httpServer: {
 
 ### Metadata Plugin Config Validation
 
-* Deprecate support for `metadataPluginsToIgnoreForConfigValidation`
+- Deprecate support for `metadataPluginsToIgnoreForConfigValidation`
 
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4898)
-
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4898)
 
 ## APIs :gift:
 
 ### Public API
 
-* [Allow to import video and file Media Library Entries via public API - Documentation]({{< ref "/reference/public-api/imports/media-library-entries/" >}})
-* [Allow to import video and file Media Library Entries via public API - PR](https://github.com/livingdocsIO/livingdocs-server/pull/4876)
-* [Allow translated assets for a MediaLibraryEntries import - Documentation]({{< ref "/reference/public-api/imports/media-library-entries/" >}})
-* [Allow translated assets for a MediaLibraryEntries import - PR](https://github.com/livingdocsIO/livingdocs-server/pull/4904)
+- [Allow to import video and file Media Library Entries via public API - Documentation]({{< ref "/reference/public-api/imports/media-library-entries/" >}})
+- [Allow to import video and file Media Library Entries via public API - PR](https://github.com/livingdocsIO/livingdocs-server/pull/4876)
+- [Allow translated assets for a MediaLibraryEntries import - Documentation]({{< ref "/reference/public-api/imports/media-library-entries/" >}})
+- [Allow translated assets for a MediaLibraryEntries import - PR](https://github.com/livingdocsIO/livingdocs-server/pull/4904)
 
 ## Other Changes
 
@@ -372,57 +377,57 @@ httpServer: {
 
 ### Design
 
-* [Fix/Document Search and Styleguide](https://github.com/livingdocsIO/livingdocs-editor/pull/5931)
+- [Fix/Document Search and Styleguide](https://github.com/livingdocsIO/livingdocs-editor/pull/5931)
 
 ### Features
 
-* [Specific asset loading per Content-Type](https://github.com/livingdocsIO/livingdocs-server/pull/4791)
-* [Limit alt text prefilling by component](https://github.com/livingdocsIO/livingdocs-editor/pull/5798)
+- [Specific asset loading per Content-Type](https://github.com/livingdocsIO/livingdocs-server/pull/4791)
+- [Limit alt text prefilling by component](https://github.com/livingdocsIO/livingdocs-editor/pull/5798)
 
 ### Improvements
 
-* [Improve placement of text formatting toolbar](https://github.com/livingdocsIO/livingdocs-editor/pull/5790)
-* [Log framework violations after initialization](https://github.com/livingdocsIO/livingdocs-editor/pull/5765)
-* [Table Dashboards: provide a documentLoader to dashboard cards](https://github.com/livingdocsIO/livingdocs-editor/pull/5805)
-* [Hide teaser format select when no transforms are available](https://github.com/livingdocsIO/livingdocs-editor/pull/5862)
-* [Configurable spellcheck styling](https://github.com/livingdocsIO/livingdocs-editor/pull/5943)
+- [Improve placement of text formatting toolbar](https://github.com/livingdocsIO/livingdocs-editor/pull/5790)
+- [Log framework violations after initialization](https://github.com/livingdocsIO/livingdocs-editor/pull/5765)
+- [Table Dashboards: provide a documentLoader to dashboard cards](https://github.com/livingdocsIO/livingdocs-editor/pull/5805)
+- [Hide teaser format select when no transforms are available](https://github.com/livingdocsIO/livingdocs-editor/pull/5862)
+- [Configurable spellcheck styling](https://github.com/livingdocsIO/livingdocs-editor/pull/5943)
 
 ### Bugfixes
 
-* [The insert panel/edit state persists when someone closes the copy button](https://github.com/livingdocsIO/livingdocs-editor/pull/5834)
-* [Fix transactions during project create and project config updates](https://github.com/livingdocsIO/livingdocs-server/pull/4818)
-* [Show warning for deleted project only in the first login](https://github.com/livingdocsIO/livingdocs-editor/pull/5796)
-* [User cannot change list inbox during publish and conflict notification is sticky](https://github.com/livingdocsIO/livingdocs-editor/pull/5763)
-* [Send correct options to setupProjects() function.](https://github.com/livingdocsIO/livingdocs-server/pull/4730)
-* [Fix crop button for named crops](https://github.com/livingdocsIO/livingdocs-editor/pull/5778)
-* [Close document copy popup when clicking on X or outside the popup](https://github.com/livingdocsIO/livingdocs-editor/pull/5755)
-* [Save open/closed state of metadata cards for each contentType separately](https://github.com/livingdocsIO/livingdocs-editor/pull/5761)
-* [Dashboards: when a documentCreationFlow button is shown, no default create button is shown next to it anymore](https://github.com/livingdocsIO/livingdocs-editor/pull/5776)
-* [Handle cases where no teaserComponents are configured](https://github.com/livingdocsIO/livingdocs-editor/pull/5788)
-* [Document Editing Toolbar: Enable toolbar buttons opening flyouts when they are grouped/hidden for narrow screens](https://github.com/livingdocsIO/livingdocs-editor/pull/5787)
-* [Prevent app from crashing when toggling history view](https://github.com/livingdocsIO/livingdocs-editor/pull/5785)
-* [Always emit an update event when extractor updates the metadataForm](https://github.com/livingdocsIO/livingdocs-editor/pull/5786)
-* [Pass the advanced formatting configuration from Editor to Editable config](https://github.com/livingdocsIO/livingdocs-editor/pull/5721)
-* [Archived documents are removed from multi-list inbox](https://github.com/livingdocsIO/livingdocs-editor/pull/5810)
-* [Fix prepare-publication endless loop](https://github.com/livingdocsIO/livingdocs-editor/pull/5871)
-* [Billing: Show existing users in detail month view](https://github.com/livingdocsIO/livingdocs-editor/pull/5854)
-* [Billing: Show user occupations correctly in the user list](https://github.com/livingdocsIO/livingdocs-server/pull/4864)
-* [PreparePublish: Validation visible for Angular plugins](https://github.com/livingdocsIO/livingdocs-editor/pull/5852)
-* [Do not mutate global metadata plugin objects](https://github.com/livingdocsIO/livingdocs-server/pull/4862)
-* [Component Link: Icon remounts with a selection change](https://github.com/livingdocsIO/livingdocs-editor/pull/5848)
-* [Component Link: Fix toggling with multiple links](https://github.com/livingdocsIO/livingdocs-editor/pull/5851)
-* [doc-link directive: target option for links get saved](https://github.com/livingdocsIO/livingdocs-editor/pull/5924)
-* [Use default language on document creation](https://github.com/livingdocsIO/livingdocs-editor/pull/5902)
-* [Comments are shown on the right position](https://github.com/livingdocsIO/livingdocs-editor/pull/5884)
-* [List inbox is reactiv again on publish](https://github.com/livingdocsIO/livingdocs-editor/pull/5911)
-* [Set height of iframe in editor correctly](https://github.com/livingdocsIO/livingdocs-editor/pull/5933)
-
+- [The insert panel/edit state persists when someone closes the copy button](https://github.com/livingdocsIO/livingdocs-editor/pull/5834)
+- [Fix transactions during project create and project config updates](https://github.com/livingdocsIO/livingdocs-server/pull/4818)
+- [Show warning for deleted project only in the first login](https://github.com/livingdocsIO/livingdocs-editor/pull/5796)
+- [User cannot change list inbox during publish and conflict notification is sticky](https://github.com/livingdocsIO/livingdocs-editor/pull/5763)
+- [Send correct options to setupProjects() function.](https://github.com/livingdocsIO/livingdocs-server/pull/4730)
+- [Fix crop button for named crops](https://github.com/livingdocsIO/livingdocs-editor/pull/5778)
+- [Close document copy popup when clicking on X or outside the popup](https://github.com/livingdocsIO/livingdocs-editor/pull/5755)
+- [Save open/closed state of metadata cards for each contentType separately](https://github.com/livingdocsIO/livingdocs-editor/pull/5761)
+- [Dashboards: when a documentCreationFlow button is shown, no default create button is shown next to it anymore](https://github.com/livingdocsIO/livingdocs-editor/pull/5776)
+- [Handle cases where no teaserComponents are configured](https://github.com/livingdocsIO/livingdocs-editor/pull/5788)
+- [Document Editing Toolbar: Enable toolbar buttons opening flyouts when they are grouped/hidden for narrow screens](https://github.com/livingdocsIO/livingdocs-editor/pull/5787)
+- [Prevent app from crashing when toggling history view](https://github.com/livingdocsIO/livingdocs-editor/pull/5785)
+- [Always emit an update event when extractor updates the metadataForm](https://github.com/livingdocsIO/livingdocs-editor/pull/5786)
+- [Pass the advanced formatting configuration from Editor to Editable config](https://github.com/livingdocsIO/livingdocs-editor/pull/5721)
+- [Archived documents are removed from multi-list inbox](https://github.com/livingdocsIO/livingdocs-editor/pull/5810)
+- [Fix prepare-publication endless loop](https://github.com/livingdocsIO/livingdocs-editor/pull/5871)
+- [Billing: Show existing users in detail month view](https://github.com/livingdocsIO/livingdocs-editor/pull/5854)
+- [Billing: Show user occupations correctly in the user list](https://github.com/livingdocsIO/livingdocs-server/pull/4864)
+- [PreparePublish: Validation visible for Angular plugins](https://github.com/livingdocsIO/livingdocs-editor/pull/5852)
+- [Do not mutate global metadata plugin objects](https://github.com/livingdocsIO/livingdocs-server/pull/4862)
+- [Component Link: Icon remounts with a selection change](https://github.com/livingdocsIO/livingdocs-editor/pull/5848)
+- [Component Link: Fix toggling with multiple links](https://github.com/livingdocsIO/livingdocs-editor/pull/5851)
+- [doc-link directive: target option for links get saved](https://github.com/livingdocsIO/livingdocs-editor/pull/5924)
+- [Use default language on document creation](https://github.com/livingdocsIO/livingdocs-editor/pull/5902)
+- [Comments are shown on the right position](https://github.com/livingdocsIO/livingdocs-editor/pull/5884)
+- [List inbox is reactiv again on publish](https://github.com/livingdocsIO/livingdocs-editor/pull/5911)
+- [Set height of iframe in editor correctly](https://github.com/livingdocsIO/livingdocs-editor/pull/5933)
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v200.3.53](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v200.3.53): fix(documents): Fix `metadataEntity` typo
 - [v200.3.52](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v200.3.52): fix(indexing): Fix `--ids=1,2,3` indexing for the drafts index
 - [v200.3.51](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v200.3.51): chore: Disable drone nzz tests, they are on a newer version
@@ -475,6 +480,7 @@ Here is a list of all patches after the release has been announced.
 - [v??.?.?](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v??.?.?): text
 
 ### Livingdocs Editor Patches
+
 - [v85.15.78](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v85.15.78): fix(menu): fix drag and drop handler - quick fix
 - [v85.15.77](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v85.15.77): fix(draft): Use remote metadata source when updating metadata
 - [v85.15.76](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v85.15.76): fix(vue): Fix default parameter of components that should fallback to an empty object
@@ -553,9 +559,10 @@ Here is a list of all patches after the release has been announced.
 - [v85.15.3](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v85.15.3): test(focal-point): add focal point in image metadata tests
 - [v??.?.?](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v??.?.?): text
 
-  ---
+  ***
+
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

@@ -85,57 +85,56 @@ An example:
 ```js
 // projectConfig.designSettings:
 components: [
-    {
-      name: 'title',
-      label: 'Title',
-      iconUrl: 'https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_header_simple.svg',
-      directives: [
-        {
-          type: 'editable',
-          name: 'title',
-          maxLength: 5
-        }
-      ],
-      html: '<h2 doc-editable="title">\n  Title\n</h2>'
-    },
-    {
-      name: "p",
-      label: "Paragraph",
-      iconUrl: 'https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_text.svg',
-      html: '<p class="text" doc-editable="text">\n  Paragraph\n</p>'
-    },
-    {
-      name: "image",
-      label: "Bild",
-      iconUrl: 'https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_image.svg',
-      directives: [
-        {
-          name: 'image',
-          type: 'image',
-          allowOriginalRatio: true,
-          imageRatios: [
-            '16:9',
-            '1:1',
-            '4:3',
-            '3:4'
-          ]
-        }
-      ],
-      html: '<div class="m-asset-image m-asset-image--numbered">\n  <div class="m-asset-image__image">\n    <img doc-image="image">\n  </div>\n  <div class="m-asset-image__options">\n    <div class="a-asset-input" doc-editable="caption">Caption</div>\n    <div class="a-asset-input" doc-editable="source">Source</div>\n  </div>\n</div>'
-    },
-    {
-      name: 'insta',
-      label: 'Instagram',
-      iconUrl: "https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_image.svg",
-      directives: [
-        {
-          name: 'insta',
-          type: 'include',
-          service: 'instagram'
-        }
-      ],
-      html: '<div doc-include="insta">\n  <div>Instagram Include</div>\n</div>'
-    }
+  {
+    name: 'title',
+    label: 'Title',
+    iconUrl:
+      'https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_header_simple.svg',
+    directives: [
+      {
+        type: 'editable',
+        name: 'title',
+        maxLength: 5
+      }
+    ],
+    html: '<h2 doc-editable="title">\n  Title\n</h2>'
+  },
+  {
+    name: 'p',
+    label: 'Paragraph',
+    iconUrl:
+      'https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_text.svg',
+    html: '<p class="text" doc-editable="text">\n  Paragraph\n</p>'
+  },
+  {
+    name: 'image',
+    label: 'Bild',
+    iconUrl:
+      'https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_image.svg',
+    directives: [
+      {
+        name: 'image',
+        type: 'image',
+        allowOriginalRatio: true,
+        imageRatios: ['16:9', '1:1', '4:3', '3:4']
+      }
+    ],
+    html: '<div class="m-asset-image m-asset-image--numbered">\n  <div class="m-asset-image__image">\n    <img doc-image="image">\n  </div>\n  <div class="m-asset-image__options">\n    <div class="a-asset-input" doc-editable="caption">Caption</div>\n    <div class="a-asset-input" doc-editable="source">Source</div>\n  </div>\n</div>'
+  },
+  {
+    name: 'insta',
+    label: 'Instagram',
+    iconUrl:
+      'https://livingdocs-assets.s3.amazonaws.com/magazine-design/assets/images/icons-components/icon_image.svg',
+    directives: [
+      {
+        name: 'insta',
+        type: 'include',
+        service: 'instagram'
+      }
+    ],
+    html: '<div doc-include="insta">\n  <div>Instagram Include</div>\n</div>'
+  }
 ]
 ```
 

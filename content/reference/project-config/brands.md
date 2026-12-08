@@ -14,7 +14,7 @@ Brands allow you to manage different variations of your product. For example:
 You can define your brands in the Project Config. Each brand requires an icon, which is displayed in the user interface.
 
 ```js
-[
+;[
   {
     handle: 'brand1',
     label: 'Example Brand 1',

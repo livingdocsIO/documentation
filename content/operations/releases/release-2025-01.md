@@ -658,6 +658,7 @@ We are aware of the following vulnerabilities in the Livingdocs Editor:
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v267.1.41](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v267.1.41): fix(deps): update dependency form-data from 4.0.1 to 4.0.4 [security]
 - [v267.1.40](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v267.1.40): fix(security): Patch `undici` vulnerability `CVE-2025-47279` to v6.21.3, `brace-expansion` vulnerability `CVE-2025-5889` to v1.1.12 and `@babel/runtime` vulnerability `CVE-2025-27789` to v7.27.6
 - [v267.1.39](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v267.1.39): fix(queue): Execute redis streams cleanup only on worker
@@ -702,6 +703,7 @@ Here is a list of all patches after the release has been announced.
 - [v267.1.1](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v267.1.1): fix(channels): Deprecate Multi-Channel Setups (LIDEP048)
 
 ### Livingdocs Editor Patches
+
 - [v114.13.70](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v114.13.70): fix(drop-handler): Support undefined params on include teaser drop
 - [v114.13.69](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v114.13.69): fix: solve eslint formatting errors after backport
 - [v114.13.68](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v114.13.68): fix: scroll focused component into view after iframe size has stabilized

@@ -46,12 +46,13 @@ Four files need updating. Make all changes precisely — only modify the metadat
 **File:** `content/operations/releases/<new-release>.md`
 
 In the YAML frontmatter at the top:
-| Field | Before | After |
-|-------|--------|-------|
-| `excludeFromSearch` | `true` | `false` |
-| `upcoming` | `true` | `false` |
-| `current` | `false` | `true` |
-| `maintained` | `false` | `true` |
+
+| Field               | Before  | After   |
+| ------------------- | ------- | ------- |
+| `excludeFromSearch` | `true`  | `false` |
+| `upcoming`          | `true`  | `false` |
+| `current`           | `false` | `true`  |
+| `maintained`        | `false` | `true`  |
 
 The `header:` block will look like this after the change:
 

@@ -147,7 +147,7 @@ openapi:
                 finished: false
                 state: started
                 id: 243kdc
-                startedAt: "2020-01-01 13:45:12"
+                startedAt: '2020-01-01 13:45:12'
             failed:
               value:
                 finished: true

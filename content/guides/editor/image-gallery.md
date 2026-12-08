@@ -42,7 +42,8 @@ module.exports = {
   name: 'asset-container-gallery',
   label: 'Gallery Container',
   description: '1 column to add images',
-  iconUrl: 'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_layout.svg',
+  iconUrl:
+    'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_layout.svg',
   html: dedent`
   <div class="m-asset-main-gallery">
     <h3 class= "a-asset-section-title">Images</h3>
@@ -69,7 +70,8 @@ module.exports = {
   name: 'asset-content',
   label: 'Asset Content',
   description: 'Main container for assets',
-  iconUrl: 'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_1_column.svg',
+  iconUrl:
+    'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_1_column.svg',
   directives: [
     {
       name: 'header',
@@ -87,6 +89,7 @@ module.exports = {
   `
 }
 ```
+
 ```js
 // your-project/components/asset-head-gallery.js
 /* eslint-disable */
@@ -95,7 +98,8 @@ module.exports = {
   name: 'asset-head-gallery',
   label: 'Asset Gallery Header',
   description: 'Header and Title Field',
-  iconUrl: 'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_header_full.svg',
+  iconUrl:
+    'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_header_full.svg',
   html: dedent`
   <div class="m-asset-head m-asset-head--gallery">
     <div class="m-asset-head__bar">
@@ -142,7 +146,8 @@ module.exports = {
   name: 'asset-image',
   label: 'Asset Image',
   description: 'Image with caption',
-  iconUrl: 'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_image.svg',
+  iconUrl:
+    'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_image.svg',
   directives: [
     {
       name: 'image',
@@ -346,7 +351,8 @@ liServer.registerInitializedHook(() => {
 module.exports = {
   name: 'gallery-teaser',
   label: 'Image Gallery Teaser',
-  iconUrl: 'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_slideshow.svg',
+  iconUrl:
+    'https://livingdocsio.github.io/livingdocs-design-assets/docs/icons/component-icons/icon_component_slideshow.svg',
   directives: [
     {
       name: 'gallery',

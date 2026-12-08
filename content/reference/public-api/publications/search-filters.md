@@ -10,9 +10,9 @@ Search filters can be used to filter documents using a custom query DSL.
 
 The same DSL is used in several places. The structure is identical everywhere, only the literal syntax differs:
 
-| Where                                                 | Context                                                                                               | Syntax            |
-| :---------------------------------------------------- | :---------------------------------------------------------------------------------------------------- | :---------------- |
-| `filters` query parameter                             | Public API                                                                                            | JSON string       |
+| Where                                                 | Context                                                                                                | Syntax            |
+| :---------------------------------------------------- | :----------------------------------------------------------------------------------------------------- | :---------------- |
+| `filters` query parameter                             | Public API                                                                                             | JSON string       |
 | `baseFilters`, `defaultQueries`, `emptySearchQueries` | [Base Filter]({{< ref "/customising/advanced/editor-configuration/base-filter" >}}) project config     | JavaScript object |
 | `filter` property of a display filter                 | [Display Filter]({{< ref "/customising/advanced/editor-configuration/display-filter" >}}) definition   | JavaScript object |
 | Expert Search input                                   | [Expert Search]({{< ref "/customising/advanced/editor-configuration/expert-search" >}}) display filter | JSON              |
@@ -182,13 +182,13 @@ This matches entries that have at least one usage log entry whose purpose is `pr
 
 The `nested` value accepts the following forms:
 
-| Value                   | Meaning                    |
-| :---------------------- | :------------------------- |
-| Array                   | Implicit AND               |
-| `{and: [...]}`          | All conditions must match  |
-| `{or: [...]}`           | Any condition may match    |
+| Value                   | Meaning                     |
+| :---------------------- | :-------------------------- |
+| Array                   | Implicit AND                |
+| `{and: [...]}`          | All conditions must match   |
+| `{or: [...]}`           | Any condition may match     |
 | `{not: {...}}`          | Negates the contained block |
-| `{key: ..., term: ...}` | A single condition         |
+| `{key: ..., term: ...}` | A single condition          |
 
 Because a nested block is an expression like any other, it combines with top-level conditions and can be negated.
 

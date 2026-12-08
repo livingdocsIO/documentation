@@ -25,7 +25,11 @@
                   {{ end }}
                   <div class="section-teaser__content">
                     <h3 class="section-teaser__title">
-                      {{ if .LinkTitle }}{{ .LinkTitle }}{{ else }}{{ .Title }}{{ end }}
+                      {{ if .LinkTitle }}
+                        {{ .LinkTitle }}
+                      {{ else }}
+                        {{ .Title }}
+                      {{ end }}
                     </h3>
                     {{ with .Description }}<p class="section-teaser__text">{{ . }}</p>{{ end }}
                   </div>

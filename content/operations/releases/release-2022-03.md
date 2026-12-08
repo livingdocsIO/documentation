@@ -10,53 +10,53 @@ header:
   legacy: true
   current: false
   maintained: false
-  branchHandle: "release-2022-03"
+  branchHandle: 'release-2022-03'
 ---
-
 
 **Attention:** If you skipped one or more releases, please also check the release-notes of the skipped ones.
 
 ## Webinar
 
-* [Feature Webinar Recording](https://vimeo.com/689700259)
-* [Feature Webinar Documentation](https://docs.google.com/document/d/1Q6q-oHw9pyizaSdhTd53wHqXO9SSI5P-tY1PONXm38M/edit)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/3PJ4JlYAfe7gHDVVjtkKjh406DY--4A3ff8e6za0zJoFHxJD8jTCp0-5Rlo4kqw.pg0eSiN_KP64BZDp) | PW: is21?#Z6
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1zVHReczCh04A9RgBqDlAA0_JxlQLpw5CzdK1-SrCpfE/edit?usp=sharing)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
-
+- [Feature Webinar Recording](https://vimeo.com/689700259)
+- [Feature Webinar Documentation](https://docs.google.com/document/d/1Q6q-oHw9pyizaSdhTd53wHqXO9SSI5P-tY1PONXm38M/edit)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/3PJ4JlYAfe7gHDVVjtkKjh406DY--4A3ff8e6za0zJoFHxJD8jTCp0-5Rlo4kqw.pg0eSiN_KP64BZDp) | PW: is21?#Z6
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1zVHReczCh04A9RgBqDlAA0_JxlQLpw5CzdK1-SrCpfE/edit?usp=sharing)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
 ### Suggested
-|Name|Version|
-|-|-|
-|Node|16|
-|NPM|7|
-|Postgres|14|
-|Elasticsearch|7|
-|Redis|6|
-|Livingdocs Server Docker Image|livingdocs/server-base:16|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:16|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
+
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 16                                                                                       |
+| NPM                            | 7                                                                                        |
+| Postgres                       | 14                                                                                       |
+| Elasticsearch                  | 7                                                                                        |
+| Redis                          | 6                                                                                        |
+| Livingdocs Server Docker Image | livingdocs/server-base:16                                                                |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:16                                                                |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ### Minimal
-|Name|Version|
-|-|-|
-|Node|14|
-|NPM|7|
-|Postgres|11 (Deprecated Postgres 11)|
-|Elasticsearch|6.x (Deprecated)|
-|Redis|5|
-|Livingdocs Server Docker Image|livingdocs/server-base:14.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:14.3|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
 
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 14                                                                                       |
+| NPM                            | 7                                                                                        |
+| Postgres                       | 11 (Deprecated Postgres 11)                                                              |
+| Elasticsearch                  | 6.x (Deprecated)                                                                         |
+| Redis                          | 5                                                                                        |
+| Livingdocs Server Docker Image | livingdocs/server-base:14.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:14.3                                                              |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ## Highlights
 
 ### Editing improvements
 
 With this release we improved some behavior during editing a document:
+
 - Support insert on ENTER on last editable of a multi-editable component
 - Support container look-ahead for insert
 - Support split / merge on ENTER / DEL on last editable of a multi-editable component
@@ -67,6 +67,7 @@ With this release we improved some behavior during editing a document:
 - Support dragging multiple components from clipboard
 
 References:
+
 - [PR 1](https://github.com/livingdocsIO/livingdocs-editor/pull/4919)
 - [PR 2](https://github.com/livingdocsIO/livingdocs-editor/pull/4638)
 - [PR 3](https://github.com/livingdocsIO/livingdocs-editor/pull/4956)
@@ -76,9 +77,10 @@ References:
 A much requested feature was adding metadata plugins with a custom Vue component. Finally we have it!
 
 References:
-* [Guide - Slug example implementation]({{< ref "/guides/documents/metadata/metadata-examples/" >}})
-* [Documentation - List of available metadata plugins]({{< ref "/reference/document/metadata/plugins" >}})
-* [Documentation - Register a metadata plugin via Vue component registry]({{< ref "/customising/advanced/editor/vue-component-registry" >}})
+
+- [Guide - Slug example implementation]({{< ref "/guides/documents/metadata/metadata-examples/" >}})
+- [Documentation - List of available metadata plugins]({{< ref "/reference/document/metadata/plugins" >}})
+- [Documentation - Register a metadata plugin via Vue component registry]({{< ref "/customising/advanced/editor/vue-component-registry" >}})
 
 ### Table Dashboards
 
@@ -86,44 +88,48 @@ Table dashboards are a new flexible type of dashboards where individual columns 
 This release contains a first iteration, the full functionality will be provided with the next release.
 
 The following functionality is available in this release:
-* Basic configuration of table dashboards (main menu entry, filters, column layout)
-* Display and inline editing for these metadata properties: `li-text`, `li-boolean`, `li-category`, `li-document-reference`
-* Default column component that displays document thumbnail and title
-* Custom components can be configured to render the content of a table cell
+
+- Basic configuration of table dashboards (main menu entry, filters, column layout)
+- Display and inline editing for these metadata properties: `li-text`, `li-boolean`, `li-category`, `li-document-reference`
+- Default column component that displays document thumbnail and title
+- Custom components can be configured to render the content of a table cell
 
 The following functionality will be added in the next release:
-* Table dashboard used as default for articles, pages, and data records
-* Document creation from a table dashboard
-* New filter configuration
-* Inline editing of more metadata properties
+
+- Table dashboard used as default for articles, pages, and data records
+- Document creation from a table dashboard
+- New filter configuration
+- Inline editing of more metadata properties
 
 References:
-* [Documentation]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}})
-* [Config PR](https://github.com/livingdocsIO/livingdocs-server/pull/4145)
-* [Component PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4934)
-* [Metadata editing PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5022)
-* [Support for li-category / li-document-reference](https://github.com/livingdocsIO/livingdocs-editor/pull/5043)
+
+- [Documentation]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}})
+- [Config PR](https://github.com/livingdocsIO/livingdocs-server/pull/4145)
+- [Component PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4934)
+- [Metadata editing PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5022)
+- [Support for li-category / li-document-reference](https://github.com/livingdocsIO/livingdocs-editor/pull/5043)
 
 ### Retresco integration
 
 We integrated `Retresco` tagging system to automatically add tags to a document with a nice UI. The supported functionality is:
+
 - automated adding of tags (via Retresco) to a Livingdocs document
 - ability to change tags via Editor
 
 * References
-  * [Documentation]({{< ref "/reference/project-config/settings/" >}})
-  * [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5013)
-  * [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4215)
+  - [Documentation]({{< ref "/reference/project-config/settings/" >}})
+  - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5013)
+  - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4215)
 
 ### Video Includes
 
 Video includes provide a more flexible approach to embedding videos within a document than using the standard media library entry directly. The media library approach does not have an integrated solution for video transcoding, so it would only be possible to render the original video file to HTML. On the other hand, using an include service allows you to hook into an external service or data store which could provide the transcoded assets you require.
 
-* References
-  * [Documentation]({{< ref "/guides/media-library/video-includes" >}})
-  * [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4796)
-  * [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4054)
-  * [Video reference form upload](https://github.com/livingdocsIO/livingdocs-editor/pull/4823)
+- References
+  - [Documentation]({{< ref "/guides/media-library/video-includes" >}})
+  - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4796)
+  - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4054)
+  - [Video reference form upload](https://github.com/livingdocsIO/livingdocs-editor/pull/4823)
 
 ### oEmbed Include
 
@@ -131,10 +137,9 @@ The oEmbed include service allows users to embed content (such as photos, videos
 
 References:
 
-* [Guide]({{< ref "/guides/documents/includes/oembed/" >}})
-* [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4942)
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4156)
-
+- [Guide]({{< ref "/guides/documents/includes/oembed/" >}})
+- [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4942)
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4156)
 
 ## Breaking Changes :fire:
 
@@ -158,7 +163,7 @@ livingdocs-server migrate up
 
 ### Migrate knex transactions to pg :fire:
 
-💣  The knex instance on `liServer.db.connection` is deprecated
+💣 The knex instance on `liServer.db.connection` is deprecated
 :fire: Knex transactions aren't compatible with Livingdocs anymore. Please use `db.begin` instead:
 
 ```js
@@ -181,7 +186,6 @@ Those changes shouldn't affect any downstream, but in case there are direct sql 
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4165)
 
-
 ### Remove support for callbacks in multiple server API's :fire:
 
 We removed Callback support in several server API's as we noticed many bugs originating from mixing callbacks and promises. So we continue to phase out callbacks in all APIs. In the next releases we will continue with the removal of callbacks in server API's. All server API's already support Promises, therefore you can prepare the downstream migration from Callbacks to Promises.
@@ -195,18 +199,16 @@ An example how to migrate the APIs you will find in [September 2021 Release]({{<
 - 🔥 remove callback support of `pusherApi` (`server.features.api('li-pusher-authentication')`) functions. Only promise based calls are supported
 - 🔥 remove callback support of `hugoApi` (`server.features.api('li-hugo')`) functions. Only promise based calls are supported
 
-
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4194)
-* [Server PR2](https://github.com/livingdocsIO/livingdocs-server/pull/3938)
 
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4194)
+- [Server PR2](https://github.com/livingdocsIO/livingdocs-server/pull/3938)
 
 ### Reject registering unknown publication hooks :fire:
 
 Until now, you were able to register a publication hook with any name, even when the hook had no effect.
 
 🔥 Only support the registration of well-known [Publication Hooks]({{< ref "/customising/server/server-hooks/#publication-hooks" >}})
-
 
 ### Remove prepublishHook :fire:
 
@@ -230,7 +232,6 @@ async preparePublishHookAsync ({documentVersion}) {
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4257)
 
-
 ### Remove publishHook :fire:
 
 🔥 removed `publishHook` (throws an error on server startup)
@@ -238,6 +239,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4
 If you want to keep the functionality of the `publishHook`, you can use the `preparePublishHook` (modify the document) or `postPublishHook` (notify other systems). For more explanations check the [Server Hooks documentation]({{< ref "/customising/server/server-hooks/#publication-hooks" >}})
 
 **Example 1 - migration from publishHook to preparePublishHook**
+
 ```js
 // migrate from
 async publishHookAsync ({documentVersion}) {
@@ -252,6 +254,7 @@ async preparePublishHookAsync ({documentVersion}) {
 ```
 
 **Example 2 - migration from publishHook to postPublishHook**
+
 ```js
 // migrate from
 async publishHookAsync ({documentVersion}) {
@@ -266,6 +269,7 @@ async postPublishHookAsync ({documentVersion}) {
 ```
 
 **Example 3 - migrate document rendering**
+
 ```js
 // if you have used the document rendering in the publication hook, you can still use the functionality
 // but you have to go over the publicationApi
@@ -295,10 +299,12 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4
 ### unpublishHook parameter change :fire:
 
 :fire: Change the parameters in `unpublishHook`.
+
 - `params.payload.documentVersion` moved to `params.documentVersion`.
 - Access of `params.payload` now throws an error
 
 **Migration example**
+
 ```js
 async unpublishHookAsync ({documentVersion}) {
   // params.payload.documentVersion moved to params.documentVersion
@@ -335,6 +341,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4
 Tasks v1 is deprecated since 2 years. We removed it, because no customers use it to our knowledge.
 
 **Steps to do for downstreams**
+
 - delete editor config `app.taskTypes`
 - delete metadata plugin projectConfig with type `li-tasks`
 - delete Elasticsearch document mapping for li-tasks (see [example](https://github.com/livingdocsIO/livingdocs-server/pull/3625/files))
@@ -398,12 +405,12 @@ add `hideFromForm: true` to the metadata config for any metadata property you wa
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5041)
 
-
 ### Use Vue based form rendering by default :fire:
 
 🔥 editor config `app.metadata.useVueBasedFormRendering` has no effect anymore (remove the config)
 
 Any downstream AngularJS based custom UI component should work as expected. If you have any problems, please do this:
+
 - Tell your contact at Livingdocs about the problem you see. We will make sure to fix the issue.
 - Set editor config `app.metadata.useAngularBasedFormRendering: true` in your editor config to temporarily switch back to the Angular based form rendering. This will be possible for `release-2022-03` only and removed in `release-2022-05`.
 
@@ -576,30 +583,31 @@ editorSettings: {
 }
 ```
 
-
 ### Button group improvement :fire:
 
 If you have any custom UI in your downstream that makes use of any of the following you want to read this:
 
 No longer existing classes:
+
 - `.ld-btn-group`, `.ld-btn-group__item`, `.ld-btn-group__item-v2`, `.ld-btn-group--right`, `.ld-btn-group--full`, `.ld-btn-group--toggle`, `.ld-btn-group--arrow`, `.ld-btn-group--cardchange`, `.ld-btn-group--selection`, `.ld-btn-group--center`, `.ld-btn-group--extension`
 
 You are highly encouraged to refactor your markup / custom stylesheets to not use these things anymore. In order to ease that process, there is a file you can `@import` in your custom SCSS to get support for the mentioned classes and variables:
 In the SCSS file you have configured as `CUSTOM_STYLE_PATH_BEFORE` or `CUSTOM_STYLE_PATH_AFTER` add this line at the top:
+
 ```sass
 @import "~styles/backwards-compatibiliy/release-2022-02.scss";
 ```
+
 This will define the removed classes within your SCSS file tree. Your custom UI will most probably look just fine. From there on you can refactor your code and remove the `@import "~styles/backwards-compatibiliy/release-2022-02.scss";` after you are done. We will keep this file around for some time, but it will eventually get removed. If you have any questions about this, don't hesitate to contact us.
 
 **Required Actions for Refactoring**
 In case you're making use of the above mentioned classes in your downstream:
+
 - Replace any .li-btn-group or .li-button-group element with the new `<li-button-group>` Vue or Angular components
 - Buttons should be placed directly within the component
 - See the **style guide screenshot below** for examples
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4825)
-
-
 
 ## Deprecations
 
@@ -634,13 +642,15 @@ livingdocs-server key-generate convert-hs256 'some-secret-for-hmac256-token-sign
 ```
 
 References:
-* [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4062)
+
+- [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4062)
 
 ### Config ui.component in metadata plugin config
 
 Configuring `ui.component` with the default component name for a type is now deprecated. Please consult the [documentation]({{< ref "/reference/document/metadata/plugins" >}}) to learn about the default components per type. If you have the default component configured, please remove the `ui.component` configuration.
 
 An example:
+
 ```js
 // contentType config
 {
@@ -667,9 +677,9 @@ An example:
 ```
 
 References:
+
 - [Documentation]({{< ref "/reference/document/metadata/plugins" >}})
 - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5041)
-
 
 ### Deprecate documentWriteModel.metadataContent
 
@@ -686,6 +696,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4
 🎁 Add `replaceAsset` operation at `PATCH api/v1/mediaLibrary/:id`
 
 References:
+
 - [Documentation]({{< ref "/reference/public-api/media-library" >}})
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4109)
 
@@ -694,6 +705,7 @@ References:
 🎁 Added new publicApi endpoint `GET /api/beta/documents/:documentId/latestDraft` to get the latest draft of a document
 
 References:
+
 - [Documentation]({{< ref "/reference/public-api/drafts/latest-draft" >}}?version=beta)
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4224)
 
@@ -708,6 +720,7 @@ References:
 🎁 Added `liServer.features.api('li-public-api').getLatestDraftBeta({projectId, documentId, renditionHandles})` to get the latest draft of a document via server Api
 
 References:
+
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4224)
 
 #### hooksApi
@@ -716,8 +729,9 @@ References:
 🎁 Add `postPublishHookAsync` to the instant publishing process
 
 References:
-* [Documentation]({{< ref "/customising/server/server-hooks" >}})
-* [Server Pull Request](https://github.com/livingdocsIO/livingdocs-server/pull/4146)
+
+- [Documentation]({{< ref "/customising/server/server-hooks" >}})
+- [Server Pull Request](https://github.com/livingdocsIO/livingdocs-server/pull/4146)
 
 #### documentApi
 
@@ -730,99 +744,100 @@ remove `renderInProcess` option in `renderPipeline.renderDocumentVersion({docume
 ## Other Changes
 
 ### Security
-* Throw error on invalid offsets [livingdocs-server #4261 v165.6.6](https://github.com/livingdocsIO/livingdocs-server/pull/4261)
+
+- Throw error on invalid offsets [livingdocs-server #4261 v165.6.6](https://github.com/livingdocsIO/livingdocs-server/pull/4261)
 
 ### Features
 
-* Editor
-  * Navigation: Collapsible groups [livingdocs-editor #4935 v74.17.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4935)
-  * Indexing: Support queue deletion in the indexing dashboard [livingdocs-editor #4947 v74.20.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4947)
-  * MediaLibrary: Allow opening Image/Video in MediaLibrary from Properties Panel [livingdocs-editor #4846 v74.13.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4846)
-* Project Config: add valueBefore to patches for diffing [livingdocs-server #4164 v161.1.0](https://github.com/livingdocsIO/livingdocs-server/pull/4164)
-* Allow to delete documents with a missing contentType config [livingdocs-server #4169 v161.2.0](https://github.com/livingdocsIO/livingdocs-server/pull/4169)
-* Data Source: Set default value in metadata of a data source [livingdocs-editor #4854 v74.13.8](https://github.com/livingdocsIO/livingdocs-editor/pull/4854)
-* Print: Extend print metadata [livingdocs-server #4078 v157.5.6](https://github.com/livingdocsIO/livingdocs-server/pull/4078)
-* Includes: Service switch for schema form [livingdocs-editor #4853 v74.13.17](https://github.com/livingdocsIO/livingdocs-editor/pull/4853)
-* Queue metrics for Redis [livingdocs-server #4203 v164.3.0](https://github.com/livingdocsIO/livingdocs-server/pull/4203)
-* Navigation: Add main navigation group config [livingdocs-server #4152 v161.3.0](https://github.com/livingdocsIO/livingdocs-server/pull/4152)
-* Document Search: Show tooltip for document id match [livingdocs-editor #4941 v74.25.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4941)
-* Load media sources in parallel [livingdocs-editor #5001 v75.1.1](https://github.com/livingdocsIO/livingdocs-editor/pull/5001)
-* Metadata Plugin: New plugin char counter `li-target-length` introduced [livingdocs-editor #5009 v75.2.0](https://github.com/livingdocsIO/livingdocs-editor/pull/5009)
-* Text editing: Allow trim config [livingdocs-editor #5021 v75.2.2](https://github.com/livingdocsIO/livingdocs-editor/pull/5021)
-* Add `transformWebhookRequest` to transform the webhook request [livingdocs-server #4218 v164.7.0](https://github.com/livingdocsIO/livingdocs-server/pull/4218)
-* Project seeding: Allow secrets to be seeded [livingdocs-server #4230 v165.2.0](https://github.com/livingdocsIO/livingdocs-server/pull/4230)
+- Editor
+  - Navigation: Collapsible groups [livingdocs-editor #4935 v74.17.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4935)
+  - Indexing: Support queue deletion in the indexing dashboard [livingdocs-editor #4947 v74.20.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4947)
+  - MediaLibrary: Allow opening Image/Video in MediaLibrary from Properties Panel [livingdocs-editor #4846 v74.13.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4846)
+- Project Config: add valueBefore to patches for diffing [livingdocs-server #4164 v161.1.0](https://github.com/livingdocsIO/livingdocs-server/pull/4164)
+- Allow to delete documents with a missing contentType config [livingdocs-server #4169 v161.2.0](https://github.com/livingdocsIO/livingdocs-server/pull/4169)
+- Data Source: Set default value in metadata of a data source [livingdocs-editor #4854 v74.13.8](https://github.com/livingdocsIO/livingdocs-editor/pull/4854)
+- Print: Extend print metadata [livingdocs-server #4078 v157.5.6](https://github.com/livingdocsIO/livingdocs-server/pull/4078)
+- Includes: Service switch for schema form [livingdocs-editor #4853 v74.13.17](https://github.com/livingdocsIO/livingdocs-editor/pull/4853)
+- Queue metrics for Redis [livingdocs-server #4203 v164.3.0](https://github.com/livingdocsIO/livingdocs-server/pull/4203)
+- Navigation: Add main navigation group config [livingdocs-server #4152 v161.3.0](https://github.com/livingdocsIO/livingdocs-server/pull/4152)
+- Document Search: Show tooltip for document id match [livingdocs-editor #4941 v74.25.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4941)
+- Load media sources in parallel [livingdocs-editor #5001 v75.1.1](https://github.com/livingdocsIO/livingdocs-editor/pull/5001)
+- Metadata Plugin: New plugin char counter `li-target-length` introduced [livingdocs-editor #5009 v75.2.0](https://github.com/livingdocsIO/livingdocs-editor/pull/5009)
+- Text editing: Allow trim config [livingdocs-editor #5021 v75.2.2](https://github.com/livingdocsIO/livingdocs-editor/pull/5021)
+- Add `transformWebhookRequest` to transform the webhook request [livingdocs-server #4218 v164.7.0](https://github.com/livingdocsIO/livingdocs-server/pull/4218)
+- Project seeding: Allow secrets to be seeded [livingdocs-server #4230 v165.2.0](https://github.com/livingdocsIO/livingdocs-server/pull/4230)
 
 ### Design
 
-* Normalize language labels [livingdocs-editor #4897 v74.14.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4897)
-* Use System Fonts instead of Roboto [livingdocs-editor #4659 v74.18.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4659)
-* Improvement/buttons and small visual improvements [livingdocs-editor #4985 v74.26.3](https://github.com/livingdocsIO/livingdocs-editor/pull/4985)
-* doc-link UI: fix button look [livingdocs-editor #4993 v75.0.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4993)
-* design update of li-mails-update [livingdocs-server #4211 v164.4.1](https://github.com/livingdocsIO/livingdocs-server/pull/4211)
-* Improvement Vue select [livingdocs-editor #5035 v75.7.1](https://github.com/livingdocsIO/livingdocs-editor/pull/5035)
+- Normalize language labels [livingdocs-editor #4897 v74.14.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4897)
+- Use System Fonts instead of Roboto [livingdocs-editor #4659 v74.18.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4659)
+- Improvement/buttons and small visual improvements [livingdocs-editor #4985 v74.26.3](https://github.com/livingdocsIO/livingdocs-editor/pull/4985)
+- doc-link UI: fix button look [livingdocs-editor #4993 v75.0.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4993)
+- design update of li-mails-update [livingdocs-server #4211 v164.4.1](https://github.com/livingdocsIO/livingdocs-server/pull/4211)
+- Improvement Vue select [livingdocs-editor #5035 v75.7.1](https://github.com/livingdocsIO/livingdocs-editor/pull/5035)
 
 ### Improvements
 
-* Support modules in metadataPlugins config [livingdocs-server #4148 v159.1.5](https://github.com/livingdocsIO/livingdocs-server/pull/4148)
-* Migrate knex queries to db.sql / prep for non-transactional query pool [livingdocs-server #4157 v159.4.0](https://github.com/livingdocsIO/livingdocs-server/pull/4157)
-* Project Config: Support breaking project config changes [livingdocs-editor #4957 v74.23.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4957)
-* DB: Configure a maximum connection lifetime in Postgres [livingdocs-server #4220 v164.6.0](https://github.com/livingdocsIO/livingdocs-server/pull/4220)
-* Server Hooks: Throw if a publication hook does not exist [livingdocs-server #4255 v165.6.3](https://github.com/livingdocsIO/livingdocs-server/pull/4255)
-* Includes: Show error messages when include service is not registered [livingdocs-editor #5056 v77.0.10](https://github.com/livingdocsIO/livingdocs-editor/pull/5056)
+- Support modules in metadataPlugins config [livingdocs-server #4148 v159.1.5](https://github.com/livingdocsIO/livingdocs-server/pull/4148)
+- Migrate knex queries to db.sql / prep for non-transactional query pool [livingdocs-server #4157 v159.4.0](https://github.com/livingdocsIO/livingdocs-server/pull/4157)
+- Project Config: Support breaking project config changes [livingdocs-editor #4957 v74.23.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4957)
+- DB: Configure a maximum connection lifetime in Postgres [livingdocs-server #4220 v164.6.0](https://github.com/livingdocsIO/livingdocs-server/pull/4220)
+- Server Hooks: Throw if a publication hook does not exist [livingdocs-server #4255 v165.6.3](https://github.com/livingdocsIO/livingdocs-server/pull/4255)
+- Includes: Show error messages when include service is not registered [livingdocs-editor #5056 v77.0.10](https://github.com/livingdocsIO/livingdocs-editor/pull/5056)
 
 ### Bugfixes
 
-* Editor
-  * Translations: Show all related translations [livingdocs-editor #4816 v74.9.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4816)
-  * Filter: Remove support to delete filter sets in other projects [livingdocs-editor #4933 v74.16.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4933)
-  * Kanban Boards: fix race condition from user and metadata update event triggered searches  [livingdocs-editor #4877 v74.13.9](https://github.com/livingdocsIO/livingdocs-editor/pull/4877)
-  * Character Counter: The character counter now works correctly after a component got transformed [livingdocs-editor #4886 v74.13.12](https://github.com/livingdocsIO/livingdocs-editor/pull/4886)
-  * Prevent transformation of pinned components [livingdocs-editor #4926 v74.16.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4926)
-  * Undo doesn't work if you delete a bullet point list [livingdocs-editor #5012 v75.1.5](https://github.com/livingdocsIO/livingdocs-editor/pull/5012)
-  * Prevent editing of deleted documents [livingdocs-editor #4974 v75.0.5](https://github.com/livingdocsIO/livingdocs-editor/pull/4974)
-  * History: Show year in edit history when it's not the current year [livingdocs-editor #4964 v74.22.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4964)
-  * Scroll to an editable only when scroll is manually triggered [livingdocs-editor #5044 v77.2.4](https://github.com/livingdocsIO/livingdocs-editor/pull/5044)
-  * Named Crops: Take into account server config 'maxDimension' for automatic cropping [livingdocs-editor #4981 v74.27.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4981)
-  * Prevent editing of deleted documents [livingdocs-server #4178 v164.10.1](https://github.com/livingdocsIO/livingdocs-server/pull/4178)
-* UI
-  * Stops notifications covering each other up [livingdocs-editor #4948 v74.20.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4948)
-  * Fix «click outside» handling [livingdocs-editor #4925 v74.18.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4925)
-  * Prevent double click on migration accept button [livingdocs-editor #5049 v77.0.5](https://github.com/livingdocsIO/livingdocs-editor/pull/5049)
-* Print
-  * Only load/require the print feature if it's configured [livingdocs-server #4088 v157.5.5](https://github.com/livingdocsIO/livingdocs-server/pull/4088)
-* Performance
-  * Fix potential event loop blocking by logging circular references [livingdocs-server #4068 v157.5.2](https://github.com/livingdocsIO/livingdocs-server/pull/4068)
-  * Fix endless redirect after login with custom startpage [livingdocs-editor #4856 v74.13.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4856)
-  * Ensure script execution from angular templates when renderered in Vue [livingdocs-editor #4899 v74.13.19](https://github.com/livingdocsIO/livingdocs-editor/pull/4899)
-* Storage
-  * Fix date after remote update [livingdocs-editor #4844 v74.12.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4844)
-  * Postgres: Fix Postgres replica compatiblity [livingdocs-server #4130 v158.0.1](https://github.com/livingdocsIO/livingdocs-server/pull/4130)
-  * Fix metadata autofill when drag and drop a Hugo image [livingdocs-editor #4954 v74.21.4](https://github.com/livingdocsIO/livingdocs-editor/pull/4954)
-  * Handle files on drop from hugo for images [livingdocs-editor #4866 v74.13.5](https://github.com/livingdocsIO/livingdocs-editor/pull/4866)
-  * Fix update concept for imatrics [livingdocs-editor #4873 v74.13.7](https://github.com/livingdocsIO/livingdocs-editor/pull/4873)
-* Authorization
-  * Send email after force resetting a user [livingdocs-server #4170 v161.2.1](https://github.com/livingdocsIO/livingdocs-server/pull/4170)
-* Server
-  * Video: fix 'unsupported architecture' error on server start [livingdocs-server #4173 v161.2.2](https://github.com/livingdocsIO/livingdocs-server/pull/4173)
-  * Webhooks: fire webhook event on 'document.unpublished' event [livingdocs-server #4174 v161.2.4](https://github.com/livingdocsIO/livingdocs-server/pull/4174)
-  * Fix WoodWing assets integration [livingdocs-server #4216 v164.4.4](https://github.com/livingdocsIO/livingdocs-server/pull/4216)
-  * Search: Use correct Elasticsearch client for 'indexingApi.search' and 'indexingApi.get'  [livingdocs-server #4189 v162.0.2](https://github.com/livingdocsIO/livingdocs-server/pull/4189)
-  * Desk-Net: Make Desk-Net category optional [livingdocs-server #4176 v161.2.3](https://github.com/livingdocsIO/livingdocs-server/pull/4176)
-  * Migration: do not run prepareMigration.start for version bumps [livingdocs-server #4258 v165.6.4](https://github.com/livingdocsIO/livingdocs-server/pull/4258)
-  * ProjectSecrets: Tolerate missing `projectConfigs` config [livingdocs-server #4272 v170.1.1](https://github.com/livingdocsIO/livingdocs-server/pull/4272)
-* Comments
-  * Update comments flyout correctly [livingdocs-editor #4962 v74.25.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4962)
-  * Card buttons realigned [livingdocs-editor #5014 v75.1.2](https://github.com/livingdocsIO/livingdocs-editor/pull/5014)
-* Includes
-  * Pass paramsSchemaExtension to includes core api getter [livingdocs-editor #4994 v75.0.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4994)
-  * Set reference in video include drop handler [livingdocs-editor #4999 v75.0.8](https://github.com/livingdocsIO/livingdocs-editor/pull/4999)
-
+- Editor
+  - Translations: Show all related translations [livingdocs-editor #4816 v74.9.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4816)
+  - Filter: Remove support to delete filter sets in other projects [livingdocs-editor #4933 v74.16.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4933)
+  - Kanban Boards: fix race condition from user and metadata update event triggered searches [livingdocs-editor #4877 v74.13.9](https://github.com/livingdocsIO/livingdocs-editor/pull/4877)
+  - Character Counter: The character counter now works correctly after a component got transformed [livingdocs-editor #4886 v74.13.12](https://github.com/livingdocsIO/livingdocs-editor/pull/4886)
+  - Prevent transformation of pinned components [livingdocs-editor #4926 v74.16.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4926)
+  - Undo doesn't work if you delete a bullet point list [livingdocs-editor #5012 v75.1.5](https://github.com/livingdocsIO/livingdocs-editor/pull/5012)
+  - Prevent editing of deleted documents [livingdocs-editor #4974 v75.0.5](https://github.com/livingdocsIO/livingdocs-editor/pull/4974)
+  - History: Show year in edit history when it's not the current year [livingdocs-editor #4964 v74.22.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4964)
+  - Scroll to an editable only when scroll is manually triggered [livingdocs-editor #5044 v77.2.4](https://github.com/livingdocsIO/livingdocs-editor/pull/5044)
+  - Named Crops: Take into account server config 'maxDimension' for automatic cropping [livingdocs-editor #4981 v74.27.0](https://github.com/livingdocsIO/livingdocs-editor/pull/4981)
+  - Prevent editing of deleted documents [livingdocs-server #4178 v164.10.1](https://github.com/livingdocsIO/livingdocs-server/pull/4178)
+- UI
+  - Stops notifications covering each other up [livingdocs-editor #4948 v74.20.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4948)
+  - Fix «click outside» handling [livingdocs-editor #4925 v74.18.1](https://github.com/livingdocsIO/livingdocs-editor/pull/4925)
+  - Prevent double click on migration accept button [livingdocs-editor #5049 v77.0.5](https://github.com/livingdocsIO/livingdocs-editor/pull/5049)
+- Print
+  - Only load/require the print feature if it's configured [livingdocs-server #4088 v157.5.5](https://github.com/livingdocsIO/livingdocs-server/pull/4088)
+- Performance
+  - Fix potential event loop blocking by logging circular references [livingdocs-server #4068 v157.5.2](https://github.com/livingdocsIO/livingdocs-server/pull/4068)
+  - Fix endless redirect after login with custom startpage [livingdocs-editor #4856 v74.13.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4856)
+  - Ensure script execution from angular templates when renderered in Vue [livingdocs-editor #4899 v74.13.19](https://github.com/livingdocsIO/livingdocs-editor/pull/4899)
+- Storage
+  - Fix date after remote update [livingdocs-editor #4844 v74.12.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4844)
+  - Postgres: Fix Postgres replica compatiblity [livingdocs-server #4130 v158.0.1](https://github.com/livingdocsIO/livingdocs-server/pull/4130)
+  - Fix metadata autofill when drag and drop a Hugo image [livingdocs-editor #4954 v74.21.4](https://github.com/livingdocsIO/livingdocs-editor/pull/4954)
+  - Handle files on drop from hugo for images [livingdocs-editor #4866 v74.13.5](https://github.com/livingdocsIO/livingdocs-editor/pull/4866)
+  - Fix update concept for imatrics [livingdocs-editor #4873 v74.13.7](https://github.com/livingdocsIO/livingdocs-editor/pull/4873)
+- Authorization
+  - Send email after force resetting a user [livingdocs-server #4170 v161.2.1](https://github.com/livingdocsIO/livingdocs-server/pull/4170)
+- Server
+  - Video: fix 'unsupported architecture' error on server start [livingdocs-server #4173 v161.2.2](https://github.com/livingdocsIO/livingdocs-server/pull/4173)
+  - Webhooks: fire webhook event on 'document.unpublished' event [livingdocs-server #4174 v161.2.4](https://github.com/livingdocsIO/livingdocs-server/pull/4174)
+  - Fix WoodWing assets integration [livingdocs-server #4216 v164.4.4](https://github.com/livingdocsIO/livingdocs-server/pull/4216)
+  - Search: Use correct Elasticsearch client for 'indexingApi.search' and 'indexingApi.get' [livingdocs-server #4189 v162.0.2](https://github.com/livingdocsIO/livingdocs-server/pull/4189)
+  - Desk-Net: Make Desk-Net category optional [livingdocs-server #4176 v161.2.3](https://github.com/livingdocsIO/livingdocs-server/pull/4176)
+  - Migration: do not run prepareMigration.start for version bumps [livingdocs-server #4258 v165.6.4](https://github.com/livingdocsIO/livingdocs-server/pull/4258)
+  - ProjectSecrets: Tolerate missing `projectConfigs` config [livingdocs-server #4272 v170.1.1](https://github.com/livingdocsIO/livingdocs-server/pull/4272)
+- Comments
+  - Update comments flyout correctly [livingdocs-editor #4962 v74.25.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4962)
+  - Card buttons realigned [livingdocs-editor #5014 v75.1.2](https://github.com/livingdocsIO/livingdocs-editor/pull/5014)
+- Includes
+  - Pass paramsSchemaExtension to includes core api getter [livingdocs-editor #4994 v75.0.2](https://github.com/livingdocsIO/livingdocs-editor/pull/4994)
+  - Set reference in video include drop handler [livingdocs-editor #4999 v75.0.8](https://github.com/livingdocsIO/livingdocs-editor/pull/4999)
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v171.1.55](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v171.1.55): fix: avoid loading content when retrieving lists
 - [v171.1.54](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v171.1.54): fix(image-processing): Add format to GIF metadata extraction
 - [v171.1.53](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v171.1.53): fix(print): Use previously hardcoded fields as fallback
@@ -853,6 +868,7 @@ Here is a list of all patches after the release has been announced.
 - [v171.1.28](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v171.1.28): fix(retresco): Load entities from any metadata handle
 
 ### Livingdocs Editor Patches
+
 - [v77.2.83](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v77.2.83): fix(findIdfromUrl): Updated regex finder
 - [v77.2.82](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v77.2.82): fix(lists): fix document state deprecations
 - [v77.2.81](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v77.2.81): fix(hugo): Fallback field for hugo image import
@@ -910,9 +926,10 @@ Here is a list of all patches after the release has been announced.
 - [v77.2.29](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v77.2.29): fix(metadata): Enable multiple default values
 - [v77.2.28](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v77.2.28): fix: remove 'href' dependency of linked documents on formating toolbar
 
-  ---
+  ***
+
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

@@ -20,37 +20,39 @@ To learn about the necessary actions to update Livingdocs to `release-2023-05`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://us02web.zoom.us/rec/share/WsqHBAHeEQ5cmML-lDSWmAeu6QwPvLCHipmeRBePlmOUg2jm21XRutBao2VABIM6.1CQInj-BTkNxyavG) | Passcode: U$be7e2I
-* [Feature Webinar Slides](https://docs.google.com/presentation/d/1DoAMnTDoUgl6GK_-hbZ_4YspO-djODbhnLV5T0rDO9c/)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/yqrguq9zPzO8D9RZ5MNZKTt3aNH924rLENVP9q8pv70GbLQXOsu1cqD8I4x2Fb4.PQx3ByT9Q2hmMxQC) | Passcode: e^pc8zU.
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1OgkPwW3G1cuYZhhGDfwH67LSEnlQN7STq3XF6M9W8Zg/)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://us02web.zoom.us/rec/share/WsqHBAHeEQ5cmML-lDSWmAeu6QwPvLCHipmeRBePlmOUg2jm21XRutBao2VABIM6.1CQInj-BTkNxyavG) | Passcode: U$be7e2I
+- [Feature Webinar Slides](https://docs.google.com/presentation/d/1DoAMnTDoUgl6GK_-hbZ_4YspO-djODbhnLV5T0rDO9c/)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/yqrguq9zPzO8D9RZ5MNZKTt3aNH924rLENVP9q8pv70GbLQXOsu1cqD8I4x2Fb4.PQx3ByT9Q2hmMxQC) | Passcode: e^pc8zU.
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1OgkPwW3G1cuYZhhGDfwH67LSEnlQN7STq3XF6M9W8Zg/)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
 ### Suggested
-|Name|Version|
-|-|-|
-|Node|18|
-|NPM|8|
-|Postgres|15|
-|Elasticsearch<br/>OpenSearch|8.x<br/>v2.3.0|
-|Redis|7|
-|Livingdocs Server Docker Image|livingdocs/server-base:18.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:18.5|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
+
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 18                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 15                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 8.x<br/>v2.3.0                                                                           |
+| Redis                          | 7                                                                                        |
+| Livingdocs Server Docker Image | livingdocs/server-base:18.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:18.5                                                              |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ### Minimal
-|Name|Version|
-|-|-|
-|Node|16|
-|NPM|8|
-|Postgres|12|
-|Elasticsearch<br/>OpenSearch|7.x<br/>1|
-|Redis|6.2|
-|Livingdocs Server Docker Image|livingdocs/server-base:16.3|
-|Livingdocs Editor Docker Image|livingdocs/editor-base:16.3|
-|Browser Support|Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67|
+
+| Name                           | Version                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Node                           | 16                                                                                       |
+| NPM                            | 8                                                                                        |
+| Postgres                       | 12                                                                                       |
+| Elasticsearch<br/>OpenSearch   | 7.x<br/>1                                                                                |
+| Redis                          | 6.2                                                                                      |
+| Livingdocs Server Docker Image | livingdocs/server-base:16.3                                                              |
+| Livingdocs Editor Docker Image | livingdocs/editor-base:16.3                                                              |
+| Browser Support                | Edge >= 80, Firefox >= 74, Chrome >= 80, Safari >= 13.1, iOS Safari >= 13.4, Opera >= 67 |
 
 ## Features
 
@@ -64,6 +66,7 @@ To learn about the necessary actions to update Livingdocs to `release-2023-05`, 
 ### German UI
 
 To enable the German UI in the Editor, you have to set `locale` in the Editor config.
+
 ```js
 app: {
   locale: 'de'
@@ -174,7 +177,6 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5427)
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5490)
 
-
 ### Set allowQuickPublish: true to show publish button on Dashboard :fire:
 
 ```js
@@ -200,12 +202,12 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5480)
 
 ### Remove functions from projectConfigApi :fire:
 
-* :fire: Remove `projectSettings.draftAssets`. There is no replacement.
-* :fire: Remove `projectConfigApi.getDraft({projectId, channelId, draftName})`. There is no replacement.
-* :fire: Remove `projectConfigApi.createDraft({projectId, channelId, draftName})`. There is no replacement.
-* :fire: Remove `projectConfigApi.updateDraft({projectId, channelId, draftName, channelConfig, ignore})`. There is no replacement.
-* :fire: Remove `projectConfigApi.deleteDraft({projectId, channelId, draftName})`. There is no replacement.
-* :fire: Remove `projectConfigApi.publishDraft({projectId, channelId, draftName, userId})`. There is no replacement.
+- :fire: Remove `projectSettings.draftAssets`. There is no replacement.
+- :fire: Remove `projectConfigApi.getDraft({projectId, channelId, draftName})`. There is no replacement.
+- :fire: Remove `projectConfigApi.createDraft({projectId, channelId, draftName})`. There is no replacement.
+- :fire: Remove `projectConfigApi.updateDraft({projectId, channelId, draftName, channelConfig, ignore})`. There is no replacement.
+- :fire: Remove `projectConfigApi.deleteDraft({projectId, channelId, draftName})`. There is no replacement.
+- :fire: Remove `projectConfigApi.publishDraft({projectId, channelId, draftName, userId})`. There is no replacement.
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5480)
 
@@ -237,6 +239,7 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5505)
 :fire: `elasticsearchClient.get()` needs to pass `the projectId`
 
 Example:
+
 ```js
 liServer.features.api('li-indexing').get({
   handle: 'your-handle',
@@ -318,13 +321,13 @@ livingdocs-server elasticsearch-index --handle=li-documents -y
 ## Deprecations
 
 ### Porting `useAsTitle` to `displayTitlePattern`
+
 The `useAsTitle` option has been deprecated and **will be removed in `release-2023-07`**.
 If you are currently using an `li-text` plugin with `useAsTitle: true`, please migrate to [displayTitlePattern]({{< ref "/reference/project-config/content-types#displaytitlepattern" >}}). You will want to remove the `useAsTitle` from the metadata and introduce `displayTitlePattern: '{{metadata.title}}'` to maintain the functionality, where `title` is handle for an `li-text` plugin. Please bear in mind that Editor toolbar behaviour will change, and it will no longer be possible to change the title of the article from the toolbar. The title will be editable in the `li-text` plugin. Please also make sure that `document.title` is no longer accessed in custom code, e.g. in Includes since this would leak the internal Working Title to the public.
 
 ### Rename mediaIndex to indexing
 
 Rename `your-metadata-plugin.mediaIndex` to `your-metadata-plugin.indexing`
-
 
 ```js
 // migrate your metadata plugins from
@@ -344,7 +347,6 @@ Breaking Change: `release-2023-07`
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5365)
 
-
 ### behaveAsLiImage
 
 Deprecate `behaveAsLiImage` for custom metadata plugins. Replace your custom image metadata plugins with `li-image`
@@ -359,78 +361,87 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6695)
 
 Introduce `livingdocs-server secret-show` CLI task to display the currently defined `secretRefs` of a project
 
-
 ## Other Changes
 
 ### Design
-* [Design/Color Update](https://github.com/livingdocsIO/livingdocs-editor/pull/6610)
-* [Bundle-Thumbs](https://github.com/livingdocsIO/livingdocs-editor/pull/6580)
-* [Toolbar](https://github.com/livingdocsIO/livingdocs-editor/pull/6041)
-* [Scrollbar](https://github.com/livingdocsIO/livingdocs-editor/pull/6522)
-* [Distribution Flyouts](https://github.com/livingdocsIO/livingdocs-editor/pull/6439)
-* [Icons V2](https://github.com/livingdocsIO/livingdocs-server/pull/5177)
-* [Icons V2](https://github.com/livingdocsIO/livingdocs-editor/pull/6402)
+
+- [Design/Color Update](https://github.com/livingdocsIO/livingdocs-editor/pull/6610)
+- [Bundle-Thumbs](https://github.com/livingdocsIO/livingdocs-editor/pull/6580)
+- [Toolbar](https://github.com/livingdocsIO/livingdocs-editor/pull/6041)
+- [Scrollbar](https://github.com/livingdocsIO/livingdocs-editor/pull/6522)
+- [Distribution Flyouts](https://github.com/livingdocsIO/livingdocs-editor/pull/6439)
+- [Icons V2](https://github.com/livingdocsIO/livingdocs-server/pull/5177)
+- [Icons V2](https://github.com/livingdocsIO/livingdocs-editor/pull/6402)
 
 ### Features
-* [Draft Delivery Builds](https://github.com/livingdocsIO/livingdocs-server/pull/5550)
-* [Display Filter: li-team](https://github.com/livingdocsIO/livingdocs-editor/pull/6577)
+
+- [Draft Delivery Builds](https://github.com/livingdocsIO/livingdocs-server/pull/5550)
+- [Display Filter: li-team](https://github.com/livingdocsIO/livingdocs-editor/pull/6577)
 
 ### Improvements
-* [Redis: Make the Job Queue waitNext more reliable](https://github.com/livingdocsIO/livingdocs-server/pull/5447)
-* [Postgres: Improve transaction error handling](https://github.com/livingdocsIO/livingdocs-server/pull/5467)
-* [Postgres: Do not close pool clients on query errors](https://github.com/livingdocsIO/livingdocs-server/pull/5438)
-* [Postgres: Fix query performance with big tables](https://github.com/livingdocsIO/livingdocs-server/pull/5303)
-* [Postgres: Restrict maximum query parameters (65000 max)](https://github.com/livingdocsIO/livingdocs-server/pull/5327)
-* [Archive unused Content- and Media-Types](https://github.com/livingdocsIO/livingdocs-server/pull/5475)
-* [Publish Control: allow manual publication date override before first publish](https://github.com/livingdocsIO/livingdocs-editor/pull/6643)
-* [Statistics: Record last time a user did a request to the server](https://github.com/livingdocsIO/livingdocs-server/pull/5533)
+
+- [Redis: Make the Job Queue waitNext more reliable](https://github.com/livingdocsIO/livingdocs-server/pull/5447)
+- [Postgres: Improve transaction error handling](https://github.com/livingdocsIO/livingdocs-server/pull/5467)
+- [Postgres: Do not close pool clients on query errors](https://github.com/livingdocsIO/livingdocs-server/pull/5438)
+- [Postgres: Fix query performance with big tables](https://github.com/livingdocsIO/livingdocs-server/pull/5303)
+- [Postgres: Restrict maximum query parameters (65000 max)](https://github.com/livingdocsIO/livingdocs-server/pull/5327)
+- [Archive unused Content- and Media-Types](https://github.com/livingdocsIO/livingdocs-server/pull/5475)
+- [Publish Control: allow manual publication date override before first publish](https://github.com/livingdocsIO/livingdocs-editor/pull/6643)
+- [Statistics: Record last time a user did a request to the server](https://github.com/livingdocsIO/livingdocs-server/pull/5533)
 
 ### Bugfixes
-* [Files: Add x-compressed-zip extension support](https://github.com/livingdocsIO/livingdocs-server/pull/5604)
-* [Images: Image crops can't have negative coordinates](https://github.com/livingdocsIO/livingdocs-editor/pull/6734)
-* [Document Search: Fix query cache behavior for li-document-reference and li-document-references search](https://github.com/livingdocsIO/livingdocs-editor/pull/6725)
-* [Search: Only query configured Content Types](https://github.com/livingdocsIO/livingdocs-server/pull/5454)
-* [Search: Fix support for arrays in draft query sort option](https://github.com/livingdocsIO/livingdocs-server/pull/5468)
-* [Dashboards: Don't hide table dashboard flyouts on mouseleave](https://github.com/livingdocsIO/livingdocs-editor/pull/6515)
-* [Dashboards: correctly apply stored display filter states on initial search](https://github.com/livingdocsIO/livingdocs-editor/pull/6440)
-* [Dashboards: show quick publish on dashboards only when reasonable](https://github.com/livingdocsIO/livingdocs-editor/pull/6585)
-* [Document Teasers: Allow document drop with any param handle for the reference](https://github.com/livingdocsIO/livingdocs-editor/pull/6595)
-* [ImgIX: properly compute URL when server option stripPathPrefix is set](https://github.com/livingdocsIO/livingdocs-editor/pull/6428)
-* [Includes: apply defaultParams correctly when having multiple services](https://github.com/livingdocsIO/livingdocs-editor/pull/6372)
-* [Metadata Plugin: li-integer - correctly treat 0 value](https://github.com/livingdocsIO/livingdocs-editor/pull/6587)
-* [Editable Teasers: Fix "Has local changes" behavior](https://github.com/livingdocsIO/livingdocs-editor/pull/6627)
-* [Data Migration: Fix memory leak in the report after a data migration](https://github.com/livingdocsIO/livingdocs-server/pull/5636)
 
+- [Files: Add x-compressed-zip extension support](https://github.com/livingdocsIO/livingdocs-server/pull/5604)
+- [Images: Image crops can't have negative coordinates](https://github.com/livingdocsIO/livingdocs-editor/pull/6734)
+- [Document Search: Fix query cache behavior for li-document-reference and li-document-references search](https://github.com/livingdocsIO/livingdocs-editor/pull/6725)
+- [Search: Only query configured Content Types](https://github.com/livingdocsIO/livingdocs-server/pull/5454)
+- [Search: Fix support for arrays in draft query sort option](https://github.com/livingdocsIO/livingdocs-server/pull/5468)
+- [Dashboards: Don't hide table dashboard flyouts on mouseleave](https://github.com/livingdocsIO/livingdocs-editor/pull/6515)
+- [Dashboards: correctly apply stored display filter states on initial search](https://github.com/livingdocsIO/livingdocs-editor/pull/6440)
+- [Dashboards: show quick publish on dashboards only when reasonable](https://github.com/livingdocsIO/livingdocs-editor/pull/6585)
+- [Document Teasers: Allow document drop with any param handle for the reference](https://github.com/livingdocsIO/livingdocs-editor/pull/6595)
+- [ImgIX: properly compute URL when server option stripPathPrefix is set](https://github.com/livingdocsIO/livingdocs-editor/pull/6428)
+- [Includes: apply defaultParams correctly when having multiple services](https://github.com/livingdocsIO/livingdocs-editor/pull/6372)
+- [Metadata Plugin: li-integer - correctly treat 0 value](https://github.com/livingdocsIO/livingdocs-editor/pull/6587)
+- [Editable Teasers: Fix "Has local changes" behavior](https://github.com/livingdocsIO/livingdocs-editor/pull/6627)
+- [Data Migration: Fix memory leak in the report after a data migration](https://github.com/livingdocsIO/livingdocs-server/pull/5636)
 
 ## Vulnerability Patches
 
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.
 
 ### Livingdocs Server
+
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [CVE-2023-29017](https://github.com/advisories/GHSA-7jxr-cg7f-gpgv) patched in `vm2` v3.9.16
-* [CVE-2023-0842](https://nvd.nist.gov/vuln/detail/CVE-2023-0842) patched in `xml2js` v0.5.0
-* [CVE-2023-30547](https://github.com/advisories/GHSA-ch3r-j5x3-6q2m) patched in `vm2` v3.9.17
+
+- [CVE-2023-29017](https://github.com/advisories/GHSA-7jxr-cg7f-gpgv) patched in `vm2` v3.9.16
+- [CVE-2023-0842](https://nvd.nist.gov/vuln/detail/CVE-2023-0842) patched in `xml2js` v0.5.0
+- [CVE-2023-30547](https://github.com/advisories/GHSA-ch3r-j5x3-6q2m) patched in `vm2` v3.9.17
 
 We are aware of the following vulnerabilities in the Livingdocs Server:
-* [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
+
+- [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
   This vulnerability is not exploitable in the Livingdocs Server.
 
 ### Livingdocs Editor
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2023-0842](https://nvd.nist.gov/vuln/detail/CVE-2023-0842) patched in `xml2js` v0.5.0
-* [CVE-2022-37603](https://github.com/advisories/GHSA-3rfm-jhwj-7488) patched in `webpack` v5.76.0
+
+- [CVE-2023-0842](https://nvd.nist.gov/vuln/detail/CVE-2023-0842) patched in `xml2js` v0.5.0
+- [CVE-2022-37603](https://github.com/advisories/GHSA-3rfm-jhwj-7488) patched in `webpack` v5.76.0
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
+
+- [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
   This vulnerability is not exploitable in the Livingdocs Editor because `rangy` module is scoped in the `livingdocs-framework` and not exposed to the users.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v226.3.47](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v226.3.47): fix(exif-extraction): Normalize the `Date Created` exif field to a full iso timestamp supported everywhere
 - [v226.3.46](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v226.3.46): fix(http): agent updated to only support https
 - [v226.3.45](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v226.3.45): fix(indexing): Increase events to fetch if no group existed
@@ -469,6 +480,7 @@ Here is a list of all patches after the release has been announced.
 - [v226.3.12](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v226.3.12): fix(logging): Make dev string formatter more reliable with custom input
 
 ### Livingdocs Editor Patches
+
 - [v94.10.85](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v94.10.85): fix(tasks): Use correct steps within task value
 - [v94.10.84](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v94.10.84): test: fix media library cypress test for image storage size
 - [v94.10.83](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v94.10.83): code(comments): always use the context from editable data
@@ -532,10 +544,10 @@ Here is a list of all patches after the release has been announced.
 - [v94.10.25](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v94.10.25): fix(home screen): load tasks only if feature enabled
 - [v94.10.24](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v94.10.24): fix(distribution-planning): Clear metadata value using null
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

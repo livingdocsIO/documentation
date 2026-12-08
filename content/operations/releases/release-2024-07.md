@@ -20,11 +20,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-07`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://vimeo.com/1231284800) | Passcode: D8y%8now
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/1Yktf7SP-BGc0gWYSiJJXk84mL_bar50ygEdg4iBKtD4)
-* [Dev Webinar Recording](https://vimeo.com/1231284795) | Passcode: 5X$j0aNY
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/17wBA60msrWsraJBXJCMljGh3aoV5eM8b0-u_T7S7Hco/)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://vimeo.com/1231284800) | Passcode: D8y%8now
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/1Yktf7SP-BGc0gWYSiJJXk84mL_bar50ygEdg4iBKtD4)
+- [Dev Webinar Recording](https://vimeo.com/1231284795) | Passcode: 5X$j0aNY
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/17wBA60msrWsraJBXJCMljGh3aoV5eM8b0-u_T7S7Hco/)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
@@ -68,6 +68,7 @@ No preparations are required after rolling out this release.
 
 {{< feature-info "Release" "server" >}}
 ### Migrate the Postgres Database :fire:
+
 No upstream migrations were added this release.
 
 {{< feature-info "API" "server" >}}
@@ -92,16 +93,22 @@ Server PR: [Remove importApi.getImageBatchLog')](https://github.com/livingdocsIO
 - Require userId to be passed to Desk-Net platform integration API functions
 
 Before:
+
 ```js
 liServer.features.api('li-desknet-integration').createFromDesknet(projectId, element)
-liServer.features.api('li-desknet-integration').updateFromDesknet(projectId, documentId, element, opts)
+liServer.features
+  .api('li-desknet-integration')
+  .updateFromDesknet(projectId, documentId, element, opts)
 liServer.features.api('li-desknet-integration').unlinkFromDesknet(projectId, documentId)
 ```
 
 After:
+
 ```js
 liServer.features.api('li-desknet-integration').createFromDesknet({projectId, userId, element})
-liServer.features.api('li-desknet-integration').updateFromDesknet({projectId, documentId, userId, element, linkPublication})
+liServer.features
+  .api('li-desknet-integration')
+  .updateFromDesknet({projectId, documentId, userId, element, linkPublication})
 liServer.features.api('li-desknet-integration').unlinkFromDesknet({projectId, documentId, userId})
 ```
 
@@ -118,7 +125,7 @@ For more information check the [Comyan metadata mapping feature](#comyan-metadat
 {{< feature-info "Integrations" "server" >}}
 ### Comyan reporting from upstream :warning:
 
-The automatic registration for the comyan reporting hooks is deprecated and support is removed with `release-2025-01`. 
+The automatic registration for the comyan reporting hooks is deprecated and support is removed with `release-2025-01`.
 Please migrate to the new config and hook described [here](#comyan-usage-reporting-).
 
 ## Features
@@ -155,7 +162,7 @@ liServer.registerAssistant({
 
 In the first iteration of Livingdocs Assistants, all assistants registered for a project have been shown in the K-Menu and the context had to be validated in the `assist` function.
 With this release, it's possible to specify context conditions for an assistant, so it will only show up if the context in the editor matches those conditions.
-It's no longer necessary to validate the same conditions in the `assist` function. 
+It's no longer necessary to validate the same conditions in the `assist` function.
 
 ```js
 liServer.registerAssistant({
@@ -209,10 +216,12 @@ For instructions on how to implement user choices, please refer to our [guide]({
 - _Modified_ [`/api/v1/documents/:documentId/addDeliveryStatus`]({{< ref "/reference/public-api/add-delivery-status" >}}). It now supports an optional `userChoices` property with which actions can be provided to the user. The status must be set to "in-progress" for `userChoices` to be accepted.
 
   ```js
-  userChoices: ms.arrayOf(ms.strictObj({
-    value: ms.required.string(),
-    label: ms.required.string()
-  }))
+  userChoices: ms.arrayOf(
+    ms.strictObj({
+      value: ms.required.string(),
+      label: ms.required.string()
+    })
+  )
   ```
 
 - _Added_ [`document.build.userChoice`]({{< ref "/reference/webhooks/#documentbuilduserchoice" >}}) and [`document.build.draft.userChoice`]({{< ref "/reference/webhooks/#documentbuilddraftuserchoice" >}}) events. They contain a `selectedUserChoice` property. Together with webhooks, these should be used to inform delivery systems about selected user choices.
@@ -245,6 +254,7 @@ By default, Livingdocs reports comyan usage for every image. We're adding a conf
 Please note that the built-in `postPublishHookAsync` used for reporting in Livingdocs is [deprecated](#comyan-reporting-from-upstream-warning) and will be removed at a later point.
 
 To disable the reporting from Livingdocs add the following to the configuration:
+
 ```js
 integrations: {
   comyan: {
@@ -270,7 +280,7 @@ liServer.registerInitializedHook(() => {
   const {reportDocumentVersion} = liServer.features.api('li-comyan')
   liServer.registerPublicationHooks({
     projectHandle: 'myproject',
-    postPublishHookAsync ({documentVersion}) {
+    postPublishHookAsync({documentVersion}) {
       if (documentVersion.contentType !== 'article') return
       return reportDocumentVersion({documentVersion})
     }
@@ -335,46 +345,51 @@ We have enhanced and extended the capabilities of the [Document Command API]({{<
 - Added `unpublish`
 - Improved error handling: a `commandIndex` property is exposed in `error_details` to better understand which exact command has failed
 
-Please note that `publish` and `unpublish` commands are not supported by assistants. 
+Please note that `publish` and `unpublish` commands are not supported by assistants.
 
 ## Vulnerability Patches
 
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.
 
 ### Livingdocs Server
+
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
-* [CVE-2024-43799](https://nvd.nist.gov/vuln/detail/CVE-2024-43799) patched in `send` v0.19.0
-* [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
-* [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
+
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2024-37168](https://github.com/advisories/GHSA-7v5v-9h63-cj86) patched in `@grpc/grpc-js` v1.9.15
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+- [CVE-2024-43799](https://nvd.nist.gov/vuln/detail/CVE-2024-43799) patched in `send` v0.19.0
+- [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
+- [CVE-2024-47764](https://nvd.nist.gov/vuln/detail/CVE-2024-47764) patched in `cookie` v0.7.0
 
 No known vulnerabilities. :tada:
 
 ### Livingdocs Editor
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
-* [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
-* [CVE-2024-4367](https://github.com/advisories/GHSA-wgrm-67xf-hhpq) patched in `pdfjs-dist` v4.3.136
-* [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
-* [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
-* [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
-* [CVE-2024-45590](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `body-parser` v1.20.3
-* [CVE-2024-45813](https://nvd.nist.gov/vuln/detail/CVE-2024-45813) patched in `find-my-way` v8.2.2
+
+- [CVE-2024-4067](https://nvd.nist.gov/vuln/detail/CVE-2024-4067) patched in `micromatch` v4.0.8
+- [CVE-2024-4068](https://github.com/advisories/GHSA-grv7-fg5c-xmjg) patched in `braces` v3.0.3
+- [CVE-2024-4367](https://github.com/advisories/GHSA-wgrm-67xf-hhpq) patched in `pdfjs-dist` v4.3.136
+- [CVE-2024-37890](https://github.com/advisories/GHSA-3h5v-q93c-6h6q) patched in `ws` v8.17.1
+- [CVE-2024-42459](https://nvd.nist.gov/vuln/detail/CVE-2024-42459) patched in `elliptic` v6.5.7
+- [CVE-2024-45296](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `path-to-regexp` v6.3.0
+- [CVE-2024-45590](https://nvd.nist.gov/vuln/detail/CVE-2024-45296) patched in `body-parser` v1.20.3
+- [CVE-2024-45813](https://nvd.nist.gov/vuln/detail/CVE-2024-45813) patched in `find-my-way` v8.2.2
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
 
-* [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
-* [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution.
+- [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2024-6783](https://github.com/advisories/GHSA-g3ch-rx76-35fx) vulnerability in `vue-template-compiler` it allows malicious users to perform XSS via prototype pollution.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v254.0.50](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v254.0.50): fix(deps): update dependency axios from 1.7.4 to 1.8.2 [security]
 - [v254.0.49](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v254.0.49): chore(drone): Fix todos check
 - [v254.0.48](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v254.0.48): fix(documents): Increase maximum pagination limit of /documents endpoint to 1000
@@ -419,6 +434,7 @@ Here is a list of all patches after the release has been announced.
 - [v254.0.9](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v254.0.9): fix(release-2024-07): Update framework to v29.4.9 (release-2024-07 tag)
 
 ### Livingdocs Editor Patches
+
 - [v110.21.73](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.21.73): chore: fix cypress test
 - [v110.21.72](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.21.72): fix(document-proxy): Only add numbers to userIds
 - [v110.21.71](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.21.71): chore(drone): Disable nzz tests
@@ -482,10 +498,10 @@ Here is a list of all patches after the release has been announced.
 - [v110.21.13](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.21.13): fix: active translation not highlighted
 - [v110.21.12](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v110.21.12): fix(dashboard): Enable sync url params for dashboards
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

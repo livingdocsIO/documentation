@@ -20,11 +20,11 @@ To learn about the necessary actions to update Livingdocs to `release-2023-11`, 
 
 ## Webinar
 
-* [Feature Webinar Recording](https://us02web.zoom.us/rec/share/Itybn2qYQy8T4k4P4_JStpeOsz6pKfDZr2NZLefQWxqZoZ3DyuoR_Weja7AZYi40.aHaypmIkMkhB20YN) | Passcode: .9nrZ6&E
-* [Feature Webinar Documentation](https://docs.google.com/presentation/d/1upho7HMTD5o299quylTpuaepHoqxhxkfvtDp1lCYbj8/edit?usp=sharing)
-* [Dev Webinar Recording](https://us02web.zoom.us/rec/share/0fcDceS2xS_USakTITa9o3APdY3OV3-TEmXk8NJxB022zFLiFDWEyY1l3WxejQ-J.3d0kEkKXVKi15Nom) | Passcode: QbEfU+6t
-* [Dev Webinar Slides](https://docs.google.com/presentation/d/1Q5KMPQVOlheVf5D4Zk1QgQN44BhVGIVtwTmtohwcpIY/edit#slide=id.g29a941935ef_0_36)
-* [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
+- [Feature Webinar Recording](https://us02web.zoom.us/rec/share/Itybn2qYQy8T4k4P4_JStpeOsz6pKfDZr2NZLefQWxqZoZ3DyuoR_Weja7AZYi40.aHaypmIkMkhB20YN) | Passcode: .9nrZ6&E
+- [Feature Webinar Documentation](https://docs.google.com/presentation/d/1upho7HMTD5o299quylTpuaepHoqxhxkfvtDp1lCYbj8/edit?usp=sharing)
+- [Dev Webinar Recording](https://us02web.zoom.us/rec/share/0fcDceS2xS_USakTITa9o3APdY3OV3-TEmXk8NJxB022zFLiFDWEyY1l3WxejQ-J.3d0kEkKXVKi15Nom) | Passcode: QbEfU+6t
+- [Dev Webinar Slides](https://docs.google.com/presentation/d/1Q5KMPQVOlheVf5D4Zk1QgQN44BhVGIVtwTmtohwcpIY/edit#slide=id.g29a941935ef_0_36)
+- [Release Newsletter Subscription](https://confirmsubscription.com/h/j/61B064416E79453D)
 
 ## System Requirements
 
@@ -69,7 +69,7 @@ Before upgrading to November release, please upgrade to the latest `release-2023
 
 The next step, you should run `livingdocs-server migrate up` from November release instance to apply the new User/Actors schema. New release instances will not work until the migrations above are applied.
 
-Previous release instances will continue to work with the new database schema after running the migrations. Finally, you can deploy the new release instances. 
+Previous release instances will continue to work with the new database schema after running the migrations. Finally, you can deploy the new release instances.
 
 Note: After running the migration `userApi.findById()` using the import user id doesn't work anymore, but `projectApi.getImportUser(projectId)` still returns the same id as before.
 
@@ -81,7 +81,7 @@ If you rely on its return value to be a Promise (e.g. when accessing `.then`), y
 
 But with this release it is recommended to use `liServer.registerIncludeServices()` directly.
 
-* [Server PR: Add new downstream extension API methods](https://github.com/livingdocsIO/livingdocs-server/pull/6169)
+- [Server PR: Add new downstream extension API methods](https://github.com/livingdocsIO/livingdocs-server/pull/6169)
 
 {{< feature-info "Metadata plugins" "server" >}}
 ### `li-reference` and `li-reference-list` metadata plugins support has been removed :fire:
@@ -90,13 +90,14 @@ Please replace `li-reference` with `li-document-reference` and `li-reference-lis
 No data migration is required, but you will need to remove `referenceType` from the metadata plugin config.
 If you were using `ui.config.searchOnlyPublished` on `li-reference` definitions, you should migrate to `config.published`.
 
-* [Server PR: Remove legacy li-reference and li-reference-list metadata plugins](https://github.com/livingdocsIO/livingdocs-server/pull/6186)
-* [Editor PR: Remove legacy li-reference and li-reference-list metadata plugins](https://github.com/livingdocsIO/livingdocs-editor/pull/7569)
+- [Server PR: Remove legacy li-reference and li-reference-list metadata plugins](https://github.com/livingdocsIO/livingdocs-server/pull/6186)
+- [Editor PR: Remove legacy li-reference and li-reference-list metadata plugins](https://github.com/livingdocsIO/livingdocs-editor/pull/7569)
 
 {{< feature-info "DocumentVersion" "server" >}}
 ### Remove old getter functions on DocumentVersion class :fire:
 
 Remove getter functions which have a replacement on the `DocumentVersion` class:
+
 - Remove `documentVersion.getContentType()`, please use `documentVersion.contentType`
 - Remove `documentVersion.getDocumentType()`, please use `documentVersion.documentType`
 - Remove `documentVersion.getProjectId()`, please use `documentVersion.projectId`
@@ -117,7 +118,7 @@ Remove getter functions which have a replacement on the `DocumentVersion` class:
 Editor configuration parameter `document.customPublicationDateField` support has been removed. With this change metadata based scheduling is no longer supported.
 Please migrate to `contentType.publishControl.publishSchedule` within [Publish Control feature]({{< ref "/guides/editor/publish-control/publish-control-migration/" >}}).
 
-* [Editor PR: Remove support for configuration `document.customPublicationDateField`](https://github.com/livingdocsIO/livingdocs-editor/pull/7622)
+- [Editor PR: Remove support for configuration `document.customPublicationDateField`](https://github.com/livingdocsIO/livingdocs-editor/pull/7622)
 
 {{< feature-info "Project configuration" "server" >}}
 ### Remove `label` config of `li-language` metadata plugin :fire:
@@ -126,7 +127,7 @@ The deprecated `label` configuration for metadata properties of type `li-languag
 
 The language labels are now supported natively in the Livingdocs Editor.
 
-* [Editor PR: Remove li-language's label property from the UI](https://github.com/livingdocsIO/livingdocs-editor/pull/7619)
+- [Editor PR: Remove li-language's label property from the UI](https://github.com/livingdocsIO/livingdocs-editor/pull/7619)
 
 ## Deprecations 🚧
 
@@ -142,18 +143,21 @@ Document patch API `document.patch` has been deprecated, and will be removed in 
 
 {{< feature-info "Editor configuration" "editor" >}}
 ### iFramely default extractor added by default :warning:
+
 `initializeOembedMetadataExtractor()` is deprecated and will be removed in `release-2024-03`.
 
 The following code should be removed from the editor configuration:
+
 ```js
 // app/editor.js
 const Iframely = require('@livingdocs/editor/app/scripts/modules/iframely')
 const defaultExtractor = require('@livingdocs/editor/app/scripts/modules/iframely/default_metadata_extractor')
 Iframely.initializeOembedMetadataExtractor(defaultExtractor)
 ```
+
 If initializeOembedMetadataExtractor() is called with a custom extractor please get in touch.
 
-* [Editor PR: iframely - always add default oembedExtractor](https://github.com/livingdocsIO/livingdocs-editor/pull/7564)
+- [Editor PR: iframely - always add default oembedExtractor](https://github.com/livingdocsIO/livingdocs-editor/pull/7564)
 
 {{< feature-info "Editing api" "server" >}}
 ### Endpoint `PATCH /document/:id` :warning:
@@ -175,7 +179,7 @@ If a downstream plugin is being used in an include service or creation flow para
 ```js
 supportedPluginContexts: [
   'documentMetadata',
-  'mediaLibraryEntryMetadata', 
+  'mediaLibraryEntryMetadata',
   'includeParams',
   'creationFlowParams'
 ]
@@ -193,7 +197,6 @@ The option `serverConfig.documents.realtimeUpdates.enabled` has been deprecated.
 Please remove the `enabled` property and use `pollingEnabled` and/or `websocketsEnabled` instead. The `enabled` value will be transferred to `pollingEnabled` if `pollingEnabled` does not have a value defined.
 
 This deprecation is related to the [Teaser includes reload]({{< relref "#real-time-teaser-includes-" >}}) feature. Please read the feature documentation for more information.
-
 
 ## Features 🎁
 
@@ -227,7 +230,6 @@ Please run the migrations for this release to add the new `actors` table to your
 `userApi.findById()` using the import user id doesn't work anymore, but `projectApi.getImportUser(projectId)` still returns the same id as before.
 Every user has an `actorId` which is equal to `userId`.
 
-
 {{< feature-info "Search bar" "Editor" >}}
 ### Enhanced search syntax 'simple search' :gift:
 
@@ -235,6 +237,7 @@ Users in the Editor can now use new syntax in the Media Library search bar
 and also in document dashboards that use the new config option `search` described below.
 
 This release we have improved query syntax to allow users to use special operator to improve text based search results. The new search query syntax supports the following operators:
+
 - `+` signifies AND operator
 - `|` signifies OR operator
 - `-` negates a single token
@@ -252,15 +255,16 @@ This behaviour is enabled in the Media Library search, and it can be enabled per
 
 ```js
 editorSettings: {
-  dashboards: [{
-    // ...
-    search: {
-      strategy: "simple"
+  dashboards: [
+    {
+      // ...
+      search: {
+        strategy: 'simple'
+      }
     }
-  }]
+  ]
 }
 ```
-
 
 {{< feature-info "liServer methods" "server" >}}
 ### Add `liServer.register...()` methods :gift:
@@ -299,19 +303,18 @@ IDE autocomplete support.
 - Register Custom Routes
   - `liServer.registerEditorRoutes({method, path, auth, action, ...})`
   - `liServer.registerServerRoutes({method, path, auth, action, ...})`
-The params for both `registerEditorRoutes` and `registerServerRoutes` are the same.
-The difference is only in what values are accepted in the `auth` param. The editor routes accept user token scopes and the server routes accept no auth or api token scopes.
+    The params for both `registerEditorRoutes` and `registerServerRoutes` are the same.
+    The difference is only in what values are accepted in the `auth` param. The editor routes accept user token scopes and the server routes accept no auth or api token scopes.
 
 By convention these methods would be called in a single file that starts the downstream server.
 
 `server/app/server.js`
+
 ```js
 const liServer = require('@livigdocs/server')()
 
 liServer.registerInitializedHook(() => {
-  liServer.registerCreateFunctions([
-    require('./create-functions/article')
-  ])
+  liServer.registerCreateFunctions([require('./create-functions/article')])
 
   // ...
 })
@@ -321,7 +324,6 @@ liServer.registerInitializedHook(() => {
 ### Add `liEditor.registerIframePlugin()` :gift:
 
 Expose IframePlugin register function via `liEditor`: `liEditor.registerIframePlugin({IframePlugin})`.
-
 
 {{< feature-info "Project configuration" "server" >}}
 ### Push Notifications within articles :gift:
@@ -354,58 +356,60 @@ Note: Setting `websocketsEnabled: true` will also use the websocket events to up
 
 We have added support for `tel:` and `mailto:` URL links in the editor. This feature is enabled by default and doesn't require any configuration.
 
-
 ## Vulnerability Patches :shield:
 
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.
 
-
 ### Livingdocs Server :shield:
 
 This release we have patched the following vulnerabilities in the Livingdocs Server:
-* [CVE-2023-43646](https://github.com/advisories/GHSA-4q6p-r6v2-jvc5) patched in `get-func-name` v2.0.2
-* [CVE-2023-45143](https://github.com/advisories/GHSA-wqq4-5wpv-mx2g) patched in `undici` v5.26.2
-* [CVE-2023-4863](https://nvd.nist.gov/vuln/detail/CVE-2023-4863) patched in `sharp` v0.32.6
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
-* [CVE-2023-36665](https://github.com/advisories/GHSA-h755-8qp9-cq85) patched in `protobufjs` v7.2.5
-* [CVE-2024-28176](https://github.com/advisories/GHSA-hhhv-q57g-882q) patched in `jose` v4.15.5
-* [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-29041](https://github.com/advisories/GHSA-rv95-896h-c2vc) patched in `express` v4.19.2
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+
+- [CVE-2023-43646](https://github.com/advisories/GHSA-4q6p-r6v2-jvc5) patched in `get-func-name` v2.0.2
+- [CVE-2023-45143](https://github.com/advisories/GHSA-wqq4-5wpv-mx2g) patched in `undici` v5.26.2
+- [CVE-2023-4863](https://nvd.nist.gov/vuln/detail/CVE-2023-4863) patched in `sharp` v0.32.6
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
+- [CVE-2023-36665](https://github.com/advisories/GHSA-h755-8qp9-cq85) patched in `protobufjs` v7.2.5
+- [CVE-2024-28176](https://github.com/advisories/GHSA-hhhv-q57g-882q) patched in `jose` v4.15.5
+- [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-29041](https://github.com/advisories/GHSA-rv95-896h-c2vc) patched in `express` v4.19.2
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
 
 We are aware of the following vulnerabilities in the Livingdocs Server:
 
-* [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
+- [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
   This vulnerability is not exploitable in the Livingdocs Editor because `rangy` module is scoped in the `livingdocs-framework` and not exposed to the users.
 
 ### Livingdocs Editor :shield:
+
 This release we have patched the following vulnerabilities in the Livingdocs Editor:
-* [CVE-2023-43646](https://github.com/advisories/GHSA-4q6p-r6v2-jvc5) patched in `get-func-name` v2.0.2
-* [CVE-2023-45143](https://github.com/advisories/GHSA-wqq4-5wpv-mx2g) patched in `undici` v5.26.2
-* [CVE-2023-45133](https://github.com/advisories/GHSA-67hx-6x53-jw92) patched in `@babel/traverse`  v7.23.2
-* [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
-* [CVE-2023-51701](https://github.com/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.7.0
-* [CVE-2024-21501](https://github.com/advisories/GHSA-rm97-x556-q36h) patched in `sanitize-html` v2.12.1
-* [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
-* [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
-* [CVE-2024-29180](https://github.com/advisories/GHSA-wr3j-pwj9-hqq6) patched in `webpack-dev-middleware` v6.1.2
-* [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
-* [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
+
+- [CVE-2023-43646](https://github.com/advisories/GHSA-4q6p-r6v2-jvc5) patched in `get-func-name` v2.0.2
+- [CVE-2023-45143](https://github.com/advisories/GHSA-wqq4-5wpv-mx2g) patched in `undici` v5.26.2
+- [CVE-2023-45133](https://github.com/advisories/GHSA-67hx-6x53-jw92) patched in `@babel/traverse` v7.23.2
+- [CVE-2023-26159](https://github.com/advisories/GHSA-jchw-25xp-jwwc) patched in `follow-redirects` v1.15.5
+- [CVE-2023-51701](https://github.com/advisories/GHSA-v2v2-hph8-q5xp) patched in `@fastify/reply-from` v9.7.0
+- [CVE-2024-21501](https://github.com/advisories/GHSA-rm97-x556-q36h) patched in `sanitize-html` v2.12.1
+- [CVE-2024-28849](https://github.com/advisories/GHSA-cxjh-pqwp-8mfp) patched in `follow-redirects` v1.15.6
+- [CVE-2024-28863](https://github.com/advisories/GHSA-f5x3-32g6-xq36) patched in `tar` v6.2.1
+- [CVE-2024-29180](https://github.com/advisories/GHSA-wr3j-pwj9-hqq6) patched in `webpack-dev-middleware` v6.1.2
+- [CVE-2024-30260](https://github.com/advisories/GHSA-m4v8-wqvr-p9f7) patched in `undici` v5.28.4
+- [CVE-2024-30261](https://github.com/advisories/GHSA-9qxr-qj54-h672) patched in `undici` v5.28.4
 
 We are aware of the following vulnerabilities in the Livingdocs Editor:
 
-* [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
+- [CVE-2023-26102](https://cwe.mitre.org/data/definitions/1321.html) has yet to be patched by `rangy` but we have proposed a fix in [this PR](https://github.com/timdown/rangy/pull/482)
   This vulnerability is not exploitable in the Livingdocs Editor because `rangy` module is scoped in the `livingdocs-framework` and not exposed to the users.
-* [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
-* [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
+- [CVE-2023-44270](https://github.com/advisories/GHSA-7fh5-64p2-3v2j) vulnerability in `postcss`, it affects linters using PostCSS to parse external Cascading Style Sheets (CSS). It is not exploitable in the editor as we don't load untrusted external CSS at build time.
+- [CVE-2023-26116](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26118](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2023-26117](https://cwe.mitre.org/data/definitions/1333.html), [CVE-2022-25869](https://cwe.mitre.org/data/definitions/79.html), [CVE-2022-25844](https://cwe.mitre.org/data/definitions/770.html) are all AngularJS vulnerabilities that don't have a patch available. We are working on removing all AngularJS from our code and vulnerabilities will go away when we complete the transition to Vue.js.
 
 ## Patches
 
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v241.0.54](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v241.0.54): fix(deps): update dependency @livingdocs/framework from 27.1.9 to v27.1.10
 - [v241.0.53](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v241.0.53): fix(azure-blob-storage): Correctly handle processing errors by propagating to all the streams
 - [v241.0.52](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v241.0.52): fix(security): Patch security vulnerabilities CVE-2024-30260 and CVE-2024-30261 in `undici`, CVE-2024-29041 in `express`, CVE-2024-28863 in `tar`, CVE-2024-28849 in `follow-redirects`, CVE-2024-28176 in `jose`, and CVE-2023-36665 in `protobufjs`
@@ -458,6 +462,7 @@ Here is a list of all patches after the release has been announced.
 - [v241.0.5](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v241.0.5): fix(includes): Remove breaking change introduced by schema changes
 
 ### Livingdocs Editor Patches
+
 - [v102.1.111](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v102.1.111): fix(workspace): Prevent infinite refetch loop while on conflict screen
 - [v102.1.110](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v102.1.110): fix(draft-storage): Fix function context in backported fix
 - [v102.1.109](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v102.1.109): fix: update framework to fix safari 17.5 bug
@@ -562,11 +567,11 @@ Here is a list of all patches after the release has been announced.
 - [v102.1.10](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v102.1.10): fix: don't prevent click events in li-link-edit
 - [v102.1.9](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v102.1.9): fix: only support getDocument
 
+  ***
 
-  ---
   **Icon Legend**
-  * Breaking changes: :fire:
-  * Feature: :gift:
-  * Security: :shield:
-  * Bugfix: :beetle:
-  * Chore: :wrench:
+  - Breaking changes: :fire:
+  - Feature: :gift:
+  - Security: :shield:
+  - Bugfix: :beetle:
+  - Chore: :wrench:

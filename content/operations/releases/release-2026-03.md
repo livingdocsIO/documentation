@@ -351,6 +351,7 @@ No known vulnerabilities. :tada:
 Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
+
 - [v296.2.62](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v296.2.62): fix(media-library): Preserve updateAt when modifying usage logs
 
 - [v296.2.61](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v296.2.61): fix(deps): automatically patch Node.js vulnerabilities
@@ -416,6 +417,7 @@ Here is a list of all patches after the release has been announced.
 - [v296.2.1](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v296.2.1): fix(deps): update dependency @livingdocs/framework from 32.12.6 to v32.12.7
 
 ### Livingdocs Editor Patches
+
 - [v123.10.75](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v123.10.75): fix(webpack): Prevent dart-sass BOM from breaking scoped styles
 - [v123.10.74](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v123.10.74): fix(properties): correct German word order in char-limit labels
 

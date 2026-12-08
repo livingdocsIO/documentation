@@ -43,6 +43,7 @@ The editor supports some material design icons by default ([list of supported ic
 If you want to use the `rocket-launch-outline` icon for a menu item, follow these steps:
 
 1. **Register the icon** in your editor config:
+
    ```js
    // editor/config/environments/all.js
    {
@@ -59,7 +60,7 @@ If you want to use the `rocket-launch-outline` icon for a menu item, follow thes
          handle: 'article',
          label: 'Article',
          dashboard: 'article',
-         icon: 'rocket-launch-outline'  // Now available
+         icon: 'rocket-launch-outline' // Now available
        }
      ]
    }
