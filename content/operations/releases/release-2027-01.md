@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [chore(deps): update dependency eslint-plugin-jsdoc from 65.6.3 to v65.7.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10647)
 - [chore(deps): update dependency prettier from 3.10.1 to v3.10.2 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12053)
 - [fix(documents): answer invalid ids with 404 in by-ids batches](https://github.com/livingdocsIO/livingdocs-server/pull/10569)
 - [Place the cursor where an editable title is clicked](https://github.com/livingdocsIO/livingdocs-editor/pull/12003)
