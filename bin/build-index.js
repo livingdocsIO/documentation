@@ -1,7 +1,10 @@
 import fs from 'fs'
 import {Parser} from 'htmlparser2'
 import {DomHandler} from 'domhandler'
-import {getText, hasAttrib, getAttributeValue, textContent} from 'domutils'
+import {hasAttrib, getAttributeValue, findOne} from 'domutils'
+
+// These layouts render their content from front matter or data files, so `.Content` doesn't contain it
+const RENDERED_PAGE_TYPES = new Set(['api-reference-section', 'metadata-plugins'])
 
 buildIndex('./public/search.json')
 
@@ -15,24 +18,29 @@ function buildIndex(file) {
 }
 
 function parseDocument(index, data) {
-  const dom = getDom(data.body)
   let current = prepareDataForIndex(data)
   index.push(current)
 
-  for (const elem of dom) {
-    if (elem.type === 'text') {
-      if (!elem.data.trim()) continue
-      current.body += `\n${elem.data.trim()}`
-    } else if (elem.type === 'tag') {
-      if (elem.name.startsWith('h')) {
-        current = prepareDataForIndex(data, elem)
-        index.push(current)
-      } else {
-        current.body += `\n${getText(elem)}`
+  function walk(nodes) {
+    for (const elem of nodes) {
+      if (elem.type === 'text') {
+        if (!elem.data.trim()) continue
+        current.body += `\n${elem.data.trim()}`
+      } else if (elem.type === 'tag') {
+        if (hasAttrib(elem, 'data-search-ignore')) continue
+        if (isAnchoredHeading(elem)) {
+          current = prepareDataForIndex(data, elem)
+          index.push(current)
+        } else if (findOne(isAnchoredHeading, elem.children)) {
+          walk(elem.children)
+        } else {
+          current.body += `\n${getSearchableText(elem)}`
+        }
       }
     }
   }
 
+  walk(getContentDom(data))
   console.log('Processed document %s: %s', data.title, data.url)
 }
 
@@ -55,16 +63,42 @@ function prepareDataForIndex(data, elem) {
 
   // Customisation for page sections
   if (elem) {
-    if (hasAttrib(elem, 'id')) dataForIndex.url = `${data.url}#${getAttributeValue(elem, 'id')}`
+    dataForIndex.url = `${data.url}#${getAttributeValue(elem, 'id')}`
     dataForIndex.title = ''
-    dataForIndex.subtitle = textContent(elem).trim()
+    dataForIndex.subtitle = getSearchableText(elem).replace(/\s+/g, ' ').trim()
     dataForIndex.description = ''
   }
 
   return dataForIndex
 }
 
-function getDom(body) {
+function isAnchoredHeading(elem) {
+  return (
+    elem.type === 'tag' &&
+    /^h[1-6]$/.test(elem.name) &&
+    hasAttrib(elem, 'id') &&
+    !hasAttrib(elem, 'data-search-ignore')
+  )
+}
+
+function getSearchableText(node) {
+  if (Array.isArray(node)) return node.map(getSearchableText).join('')
+  if (node.type === 'text') return node.data
+  if (node.type !== 'tag' || hasAttrib(node, 'data-search-ignore')) return ''
+  if (node.name === 'br') return '\n'
+  return getSearchableText(node.children)
+}
+
+function getContentDom(data) {
+  if (!RENDERED_PAGE_TYPES.has(data.type)) return parseHtml(JSON.parse(data.body))
+
+  const html = fs.readFileSync(`./public${data.url}index.html`, 'utf8')
+  const isArticleContent = (elem) =>
+    (getAttributeValue(elem, 'class') || '').split(/\s+/).includes('article__content')
+  return findOne(isArticleContent, parseHtml(html))?.children || []
+}
+
+function parseHtml(html) {
   let dom
   const parser = new Parser(
     new DomHandler(function (err, _dom) {
@@ -72,7 +106,7 @@ function getDom(body) {
       dom = _dom
     })
   )
-  parser.write(JSON.parse(body))
+  parser.write(html)
   parser.end()
   return dom
 }

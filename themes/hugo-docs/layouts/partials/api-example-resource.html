@@ -36,6 +36,7 @@
   class="{{ $apiExampleClass }}"
   {{ with $channel }}data-channel="{{ . }}"{{ end }}
   data-endpoint="{{ $endpointAttr | jsonify }}"
+  {{ if $hasNewerApiVersion }}data-search-ignore{{ end }}
 >
   {{- if $endpoint.title -}}
     <div class="api-example__title">
