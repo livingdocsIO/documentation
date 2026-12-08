@@ -57,6 +57,9 @@ jobs:
       - uses: livingdocsIO/actions/setup-node@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
         with: {node-version: 24}
 
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
       # A push that lost against another one starts over on the new tip.
       - name: Add the release to the release notes
         env:
@@ -73,6 +76,7 @@ jobs:
           for attempt in 1 2 3; do
             node bin/release-notes.js
             if git diff --quiet; then echo "Nothing to change"; exit 0; fi
+            git diff --name-only -z | xargs -0 npx prettier --write
             git commit -qam "fix($BRANCH): add $REPO $TAG to the release notes"
             git push -q origin "HEAD:$GITHUB_REF_NAME" && { git show --stat --format='%h %s' HEAD; exit 0; }
             sync
