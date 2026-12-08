@@ -21,6 +21,9 @@ function parseDocument(index, data) {
   let current = prepareDataForIndex(data)
   index.push(current)
 
+  // A changelog entry is listed as a single result, so its headings don't start new results
+  const isSectionHeading = (elem) => data.type !== 'changelog-entry' && isAnchoredHeading(elem)
+
   function walk(nodes) {
     for (const elem of nodes) {
       if (elem.type === 'text') {
@@ -28,10 +31,10 @@ function parseDocument(index, data) {
         current.body += `\n${elem.data.trim()}`
       } else if (elem.type === 'tag') {
         if (hasAttrib(elem, 'data-search-ignore')) continue
-        if (isAnchoredHeading(elem)) {
+        if (isSectionHeading(elem)) {
           current = prepareDataForIndex(data, elem)
           index.push(current)
-        } else if (findOne(isAnchoredHeading, elem.children)) {
+        } else if (findOne(isSectionHeading, elem.children)) {
           walk(elem.children)
         } else {
           current.body += `\n${getSearchableText(elem)}`
@@ -63,7 +66,7 @@ function prepareDataForIndex(data, elem) {
 
   // Customisation for page sections
   if (elem) {
-    dataForIndex.url = `${data.url.replace(/#.*/, '')}#${getAttributeValue(elem, 'id')}`
+    dataForIndex.url = `${data.url}#${getAttributeValue(elem, 'id')}`
     dataForIndex.title = ''
     dataForIndex.subtitle = getSearchableText(elem).replace(/\s+/g, ' ').trim()
     dataForIndex.description = ''
