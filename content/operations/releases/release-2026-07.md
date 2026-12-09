@@ -563,6 +563,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
 
+- [v308.1.71](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.71): fix(deps): automatically patch Node.js vulnerabilities
 - [v308.1.70](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.70): fix(registration): remove the public route POST /register/editor
 - [v308.1.69](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.69): fix(documents): check scheduled unpublishing as document.unpublish
 - [v308.1.68](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.68): fix(deps): update dependency cross-spawn from 7.0.6 to 7.1.2 [security]
