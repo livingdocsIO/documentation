@@ -452,6 +452,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
 
+- [v276.3.66](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.66): fix(groups): split stored scopes on any whitespace
 - [v276.3.65](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.65): fix(deps): update dependency nodemailer from 10.0.13 to 10.1.4 [security]
 - [v276.3.64](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.64): fix(authentication): keep account confirmation and password reset codes apart
 - [v276.3.63](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.63): fix(deps): update dependency @fastify/busboy from 3.1.1 to 3.2.2 [security]
