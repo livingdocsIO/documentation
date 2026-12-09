@@ -17,8 +17,8 @@ jobs:
     runs-on: self-hosted
     timeout-minutes: 10
     steps:
-      - uses: livingdocsIO/actions/checkout@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
-      - uses: livingdocsIO/actions/setup-node@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
+      - uses: livingdocsIO/actions/checkout@a1f1914c28a41eff6ac716e134b57efd6510d60e
+      - uses: livingdocsIO/actions/setup-node@a1f1914c28a41eff6ac716e134b57efd6510d60e
         with: {node-version: 24}
 
       - name: Install dependencies

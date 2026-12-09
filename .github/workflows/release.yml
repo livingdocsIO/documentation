@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: self-hosted
+    timeout-minutes: 45
+    concurrency:
+      group: release
+      queue: max
+      cancel-in-progress: false
+    steps:
+      - uses: livingdocsIO/actions/wait-for-workflow@a1f1914c28a41eff6ac716e134b57efd6510d60e
+        timeout-minutes: 35
+        with:
+          workflow: build.yml
+          job: Build
+
+      - uses: livingdocsIO/actions/checkout@a1f1914c28a41eff6ac716e134b57efd6510d60e
+      - uses: livingdocsIO/actions/relcut@a1f1914c28a41eff6ac716e134b57efd6510d60e
+        with:
+          branches: main
