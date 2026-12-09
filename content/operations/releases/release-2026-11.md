@@ -721,6 +721,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v317.0.22](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.22): fix(groups): split stored scopes on any whitespace
 - [v317.0.21](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.21): fix(deps): automatically patch Node.js vulnerabilities
 - [v317.0.20](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.20): chore(registration): update the comment of createUser after the route removal
 - [v317.0.19](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.19): fix(documents): check scheduled unpublishing as document.unpublish
