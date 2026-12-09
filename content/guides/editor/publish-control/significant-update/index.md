@@ -42,3 +42,15 @@ If you like to reset the visible publication when a significant update is made, 
   }
 }
 ```
+
+## Best Date
+
+With significant updates enabled, the [best date]({{< ref "/guides/editor/planning-calendar#best-date" >}}) of a published document is the date of the last significant update, or of the first publish if no update was significant. A publish that is not significant does not move the document to a new day on the Planning Board or the Planning Calendar ({{< added-in "release-2027-01" >}}).
+
+{{< info >}}
+If you enable or disable significant updates on an existing content type, the best date of its published documents changes. Reindex the documents of that content type, so that filters and sorting use the new best date:
+
+```sh
+livingdocs-server elasticsearch-index --handle=li-documents --content-type=<handle>
+```
+{{< /info >}}

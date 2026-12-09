@@ -180,10 +180,12 @@ No migrations are required for this release.
 
 #### Reindex the Documents
 
-If you use significant publications, reindex the `li-documents` index. With [Best Date Based on Significant Publications]({{< ref "#best-date-based-on-significant-publications" >}}), the best date of these documents changes. The indexed best date only changes when a document is saved again. Until then, filters and sorting use the old date. The reindex updates all documents at once.
+If a content type has `publishControl.significantPublicationDate` enabled, reindex its documents in the `li-documents` index. With [Best Date Based on Significant Publications]({{< ref "#best-date-based-on-significant-publications" >}}), the best date of every published document of these content types changes, even without a significant publish. The indexed best date only changes when a document is saved again. Until then, filters and sorting use the old date, while the editor already shows the new one. So a document can show up on a day that does not match its best date, or not show up at all.
+
+Run the reindex once per content type:
 
 ```sh
-livingdocs-server elasticsearch-index --handle=li-documents
+livingdocs-server elasticsearch-index --handle=li-documents --content-type=<handle>
 ```
 
 ### Rollback
@@ -291,7 +293,9 @@ For more information, see the [li-distribution-dates]({{< ref "/reference/docume
 
 ### Best Date Based on Significant Publications
 
-For content types with `publishControl.significantPublicationDate` enabled, the best date of a published document now only changes with a significant publish. Other content types are not affected. Before, every publish moved it to the date of that publish. For example, fixing a typo in yesterday's article and publishing it again moved the article to today on the Planning Board. Now it stays on yesterday. To move a document to a new date, editors mark the publish as significant.
+For content types with [`publishControl.significantPublicationDate`]({{< ref "/guides/editor/publish-control/significant-update" >}}) enabled, the best date of a published document now only changes with a significant publish. Other content types are not affected. Before, every publish moved it to the date of that publish. For example, fixing a typo in yesterday's article and publishing it again moved the article to today on the Planning Board. Now it stays on yesterday. To move a document to a new date, editors mark the publish as significant.
+
+Publishing an unpublished document again now counts as significant. It sets `publishControl.significantPublicationDate` and, with `resetVisiblePublicationDateOverrideOnSignificantUpdate` enabled, resets the visible publication date override. Otherwise the best date would stay at the last significant publish before the unpublish.
 
 The best date is stored in `systemdata.expectedOrActualPublicationDate`. Everything that uses it changes the same way:
 
@@ -303,8 +307,10 @@ The best date is stored in `systemdata.expectedOrActualPublicationDate`. Everyth
 - The `expectedOrActualPublicationDate` filter and sort of the documents API
 
 {{< info >}}
-The indexed best date only changes when a document is saved again. Until then, filters and sorting use the old date, while the editor already shows the new one. So a document can show up on a day that does not match its best date. See [After the deployment]({{< ref "#after-the-deployment" >}}) to update all documents at once.
+Reindex the affected documents after the deployment. See [After the deployment]({{< ref "#after-the-deployment" >}}).
 {{< /info >}}
+
+For more information, see the [Planning Calendar]({{< ref "/guides/editor/planning-calendar#best-date" >}}) documentation.
 
 ## Vulnerability Patches
 
