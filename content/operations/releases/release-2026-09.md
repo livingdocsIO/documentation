@@ -635,6 +635,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Editor Patches
 
+- [v128.1.51](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.51): fix(deps): automatically patch Node.js vulnerabilities
 - [v128.1.50](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.50): fix(deps): update @livingdocs/fastify-webpack from 5.1.1 to 5.1.3
 - [v128.1.49](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.49): test(media-library): Drop the Vue error assertion, the helper is missing on this release
 - [v128.1.48](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.48): fix(draft-storage): Remove control characters before saving and merging
