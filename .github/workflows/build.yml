@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Drone pushed the image as livingdocs/docs:sha-<commit> and copied it to
+  # livingdocs/docs:<tag> on a tag; both wait for a Docker Hub connection.
+  build:
+    name: Build
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - uses: livingdocsIO/actions/checkout@a1f1914c28a41eff6ac716e134b57efd6510d60e
+      - uses: livingdocsIO/actions/build@a1f1914c28a41eff6ac716e134b57efd6510d60e
+        with:
+          tags: livingdocs/docs:sha-${{ github.sha }}
+          load: true
+
+      - name: Smoke test
+        run: ./bin/smoke-test.sh "livingdocs/docs:sha-$GITHUB_SHA"

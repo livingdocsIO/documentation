@@ -31,13 +31,6 @@
     "url": "https://github.com/upfrontIO/livingdocs/issues"
   },
   "homepage": "https://github.com/livingdocsIO/documentation#readme",
-  "release": {
-    "npmPublish": false,
-    "extends": "@livingdocs/semantic-release-presets/github-verify",
-    "branches": [
-      "main"
-    ]
-  },
   "devDependencies": {
     "prettier": "3.10.2",
     "prettier-plugin-go-template": "0.0.15"

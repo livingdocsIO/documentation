@@ -43,18 +43,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - id: token
-        uses: livingdocsIO/actions/token@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
+        uses: livingdocsIO/actions/token@a1f1914c28a41eff6ac716e134b57efd6510d60e
         with: {repositories: livingdocsIO/documentation, permissions: 'contents: write'}
 
       # The branch the run is on as it is when the run starts, not when it
       # was queued: main, or a branch to try the workflow on.
-      - uses: livingdocsIO/actions/checkout@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
+      - uses: livingdocsIO/actions/checkout@a1f1914c28a41eff6ac716e134b57efd6510d60e
         with:
           ref: ${{ github.ref_name }}
           token: ${{ steps.token.outputs.token }}
           persist-credentials: true
 
-      - uses: livingdocsIO/actions/setup-node@0bc5eab38b93cf312e0c0fb4b11227a29ddadc35
+      - uses: livingdocsIO/actions/setup-node@a1f1914c28a41eff6ac716e134b57efd6510d60e
         with: {node-version: 24}
 
       - name: Install dependencies
