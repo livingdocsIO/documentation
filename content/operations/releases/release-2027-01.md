@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Only the user admin flag grants the admin scope](https://github.com/livingdocsIO/livingdocs-server/pull/10653)
 - [Patch vulnerabilities [main]](https://github.com/livingdocsIO/livingdocs-editor/pull/12047)
 - [Remove the signup by email](https://github.com/livingdocsIO/livingdocs-editor/pull/12055)
 - [Remove the public route POST /register/editor](https://github.com/livingdocsIO/livingdocs-server/pull/10643)
