@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Patch vulnerabilities [main]](https://github.com/livingdocsIO/livingdocs-editor/pull/12047)
 - [Remove the signup by email](https://github.com/livingdocsIO/livingdocs-editor/pull/12055)
 - [Remove the public route POST /register/editor](https://github.com/livingdocsIO/livingdocs-server/pull/10643)
 - [Limit customer features to closed user groups for the spellcheck pilot](https://github.com/livingdocsIO/livingdocs-server/pull/10605)
