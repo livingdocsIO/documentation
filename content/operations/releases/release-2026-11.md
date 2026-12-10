@@ -745,6 +745,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Editor Patches
 
+- [v131.0.22](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.22): fix(deps): update dependency @livingdocs/framework from 34.3.20 to v34.3.21
 - [v131.0.21](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.21): fix(deps): automatically patch Node.js vulnerabilities
 - [v131.0.20](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.20): fix(deps): update @livingdocs/fastify-webpack from 5.1.1 to 5.1.3
 - [v131.0.19](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.19): fix(deps): update cross-spawn from 7.0.6 to 7.1.2
