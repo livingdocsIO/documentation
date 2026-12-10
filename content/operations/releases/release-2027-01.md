@@ -189,6 +189,22 @@ Run the reindex once per content type:
 livingdocs-server elasticsearch-index --handle=li-documents --content-type=<handle>
 ```
 
+#### Fix Media Library Validity States
+
+Media library entries created invalid, for example with a validity start date in the future, could get a wrong state when saved again: active although invalid, or still invalid after their validity started. Entries whose validity started or ended while they were revoked also kept their old state when unrevoked. Run the following one-time script to repair them:
+
+```sh
+livingdocs-server release-2027-01-fix-media-library-validity-states
+```
+
+The script lists the affected entries and asks for confirmation before repairing them. Run it with `--dry-run` first to only list them and see how long it takes. In non-interactive environments, such as a Kubernetes job, pass `--yes`, otherwise the script aborts after listing the entries. It also removes validity schedules from archived and revoked entries.
+
+Entries whose state changes get a new `updatedAt`, are reindexed and emit the `mediaLibraryEntry.update` and `mediaLibraryEntry.active` or `mediaLibraryEntry.invalid` [webhook]({{< ref "/reference/webhooks" >}}) events. Other entries emit no events.
+
+If entries fail, the script exits with an error; run it again to retry them. It doesn't retry failed reindexing; reindex those entries with `livingdocs-server elasticsearch-index --handle li-media --ids <mediaIds> --yes`.
+
+The script scans the whole media library table once, roughly a minute per 10 million entries, longer on slower storage. Repairing takes longer than the dry run when many entries are affected. The scan doesn't block reads or writes but adds read load. Each entry is repaired in its own short transaction, so editing isn't blocked.
+
 ### Rollback
 
 No rollback steps are required for this release.
