@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [fix(deps): update dependency @livingdocs/framework from 34.4.7 to v34.4.8 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12070)
 - [Only the user admin flag grants the admin scope](https://github.com/livingdocsIO/livingdocs-server/pull/10653)
 - [Patch vulnerabilities [main]](https://github.com/livingdocsIO/livingdocs-editor/pull/12047)
 - [Remove the signup by email](https://github.com/livingdocsIO/livingdocs-editor/pull/12055)
