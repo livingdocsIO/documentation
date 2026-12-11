@@ -34,7 +34,7 @@ documentApi.registerPreviewFunction({
       return {
         iframe: {
           src: `https://example.com/my-preview/${documentId}`,
-          sandbox: 'allow-same-origin' // make sure this is set if you want to preserve scroll position
+          sandbox: 'allow-scripts allow-same-origin' // make sure this is set if you want to preserve scroll position
         }
       }
     }
@@ -101,7 +101,7 @@ Within your iframe, add this script block:
         {
           action: 'saveScrollPosition',
           position: {
-            top: document.querySelector('body').scrollTop
+            top: document.scrollingElement.scrollTop
           }
         },
         parentOrigin
@@ -114,7 +114,7 @@ Within your iframe, add this script block:
     if (event.data?.action === 'setScrollPosition') {
       // event.data.position contains the data you sent with
       // the saveScrollPosition message
-      document.querySelector('body').scrollTop = event.data.position.top
+      document.scrollingElement.scrollTop = event.data.position.top
     }
   })
 </script>
