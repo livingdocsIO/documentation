@@ -46,7 +46,7 @@ Putting the icon on the entry heading is wrong and creates noise. The section he
 ## Breaking Change entry shape
 
 ```markdown
-### Title in Sentence Case
+### Title in Title Case
 
 **Code:** `LIBREAKING000`
 
@@ -66,7 +66,7 @@ Mechanical instructions when possible. Use a table for property-rename mappings.
 
 ### Rules
 
-- Title is plain text, no icon, sentence case. Name the affected thing concretely (`Removal of li-target-length UI Config Properties`, not `UI Improvements`).
+- Title is plain text, no icon, title case. Name the affected thing concretely (`Removal of li-target-length UI Config Properties`, not `UI Improvements`).
 - Two `####` sub-headings only: `Detect` and `Fix`. No `Applies to` or other fields — the location lives in the Detect line.
 - Both Detect and Fix are required for every entry.
 - **Detect must be greppable, terse, and specific.** Name the literal token that actually appears in the config (usually the leaf key as written) plus the minimal location needed to disambiguate it — a dot-path like `mediaTypes[].editor.dashboard` describes structure, not a search string, and searching `.dashboard` won't find the `dashboard:` key. A terse, specific token is the most reliable match; when the token is generic, add the surrounding context (a parent key, or a ready-to-run grep/ripgrep regex) so it doesn't also match unrelated code. Don't narrate the different ways it could be written.
@@ -84,7 +84,7 @@ Mechanical instructions when possible. Use a table for property-rename mappings.
 A deprecation is a breaking change announced ahead of time: identical `Detect` / `Fix` structure, with one addition — the prose intro names the **planned removal release** (e.g. "will be removed in `release-2026-11`") so the reader can act before it breaks.
 
 ```markdown
-### Title in Sentence Case
+### Title in Title Case
 
 **Code:** `LIDEP000`
 
@@ -123,7 +123,7 @@ For features with several distinct parts or steps, use `####` sub-sections. Incl
 
 ### Rules
 
-- Title is plain text, sentence case, no icon.
+- Title is plain text, title case, no icon.
 - Lead with user value; keep the intro high-level and link to docs rather than repeating them.
 - Always state activation status (auto-available vs requires config) — getting this wrong misleads readers. Show only the config diff when activation is needed.
 - Use screenshots for UI-facing features (`{{< img >}}` with meaningful alt text). Include a before/after when the feature changes existing behaviour.

@@ -21,3 +21,5 @@ release notes then link to them rather than restating the detail.
 
 Documentation prose is user-facing: be clear and concise, match the tone of the
 surrounding page, and prefer linking to reference docs over repeating them.
+
+Write page titles and all headings in title case.
