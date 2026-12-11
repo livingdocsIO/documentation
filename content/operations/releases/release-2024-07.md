@@ -117,7 +117,7 @@ Server PR: [Drop support for separate Desk-Net platform integration API function
 ## Deprecations
 
 {{< feature-info "Integrations" "server" >}}
-### Comyan drag&drop Without Metadata Mapping Configuration :warning:
+### Comyan Drag and Drop Without Metadata Mapping Configuration :warning:
 
 With the introduction of the new metadata mapping configuration for Comyan, using Comyan drag&drop without providing those configurations is deprecated and support will be removed with `release-2025-01`.
 For more information check the [Comyan metadata mapping feature](#comyan-metadata-mapping-).

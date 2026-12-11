@@ -22,7 +22,7 @@ Subscribe to the release newsletter to get notified with a rundown of the latest
 
 {{< release-notes-overview >}}
 
-## How to Install a Livingdocs release/patch
+## How to Install a Livingdocs Release or Patch
 
 Every release gets a `label` ([dist-tag](https://docs.npmjs.com/cli/v7/commands/npm-dist-tag#purpose)) as soon as it's out. If you want to update your editor to the September 2021 release, you have to update your package.json like that:
 

@@ -783,7 +783,7 @@ module.exports = {
 }
 ```
 
-### Translatable Assets (image/video/file)
+### Translatable Assets (Images, Videos and Files)
 
 If you want to allow users to define different assets per language on a Media Library entry, you have to specifically allow this per `mediaType` like this:
 

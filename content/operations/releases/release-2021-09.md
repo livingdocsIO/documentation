@@ -372,7 +372,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4476)
 
-### Show Insert Component Filter if There Are More Than 8 Components :fire:
+### Show Insert Component Filter If There Are More Than 8 Components :fire:
 
 🔥 Remove editor config `app.editor.insertPanel.useAdvancedComponentGroups`. The setting has no effect anymore. The filter on the insert panel is always shown if there are more than 8 components.
 
