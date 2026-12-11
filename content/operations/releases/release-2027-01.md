@@ -220,13 +220,32 @@ In the project config, dashboards with `type: 'planningBoard'` and `additionalMe
 
 Remove the unknown handles from `additionalMetadataProperties`.
 
+### Removal of Self-Service Registration
+
+**Codes:** `LIBREAKING089-createUser`, `LIBREAKING089-createUserWithProject`, `LIBREAKING089-createSSOUserWithProject`
+
+Self-service registration, which let anyone create an account with a new project, has been removed. It only worked when the server config `registration.projectConfig` was set, and its endpoint `POST /register/editor` was already removed in patch releases. This release removes the editor signup page `/signup`, the **Sign up** link on the login page and the single sign-on signup endpoint `GET /auth/:connectionId/signup`. Inviting users to a project and creating users on their first single sign-on login (`autoRegistrationEnabled`) are not affected. The leftover server config is covered by a [deprecation](#deprecation-of-the-registration-and-registrationenabled-server-configs).
+
+#### Detect
+
+Any of:
+
+- In server project source code, `createUser`, `createUserWithProject` or `createSSOUserWithProject` called on the `li-registration` API. Search for `li-registration` and check the methods called on it.
+- Links to the editor `/signup` page or to `/auth/<connectionId>/signup`. Search for `/signup`.
+
+#### Fix
+
+Replace calls to `createUser` and `createUserWithProject` by inviting users to an existing project with `registrationApi.createUserWithMembership()`. Replace calls to `createSSOUserWithProject` with the auto-registration of the OpenID Connect connection: unless the connection sets `autoRegistrationEnabled: false`, it creates the user on their first login and adds them to the project from `defaultProjectHandle`, `defaultProjectId` or `extractProjects` (see [Single Sign-On]({{< ref "/customising/server-configuration/single-sign-on" >}})).
+
+Replace links to the editor `/signup` page with `/login`, and links to `/auth/<connectionId>/signup` with `/auth/<connectionId>/login`.
+
 ## Deprecations :warning:
 
-### Deprecation of Self-Service Registration
+### Deprecation of the `registration` and `registrationEnabled` Server Configs
 
-**Codes:** `LIDEP095-registration`, `LIDEP095-registrationEnabled`, `LIDEP095-createUser`, `LIDEP095-createUserWithProject`, `LIDEP095-createSSOUserWithProject`, `LIDEP095-authSignup`
+**Codes:** `LIDEP095-registration`, `LIDEP095-registrationEnabled`
 
-Self-service registration is deprecated and will be removed in `release-2027-07`. It lets anyone create an account with a new project through the **Sign up** link on the editor login page (`/signup` and `POST /register/editor`). Since {{< release "release-2026-11" >}}, it only works when the server config `registration.projectConfig` is set. The removal takes out the signup page, the **Sign up** link, `POST /register/editor` and the single sign-on signup endpoint `GET /auth/:connectionId/signup`. Inviting users to a project and creating users on their first single sign-on login (`autoRegistrationEnabled`) are not affected.
+With this release, the server config `registration` and the property `registrationEnabled` on `auth.connections` have no effect, because self-service registration has been removed (see [Removal of Self-Service Registration](#removal-of-self-service-registration)). A leftover config logs a deprecation warning. From `release-2027-07`, it stops the server from starting. Most server configs set `registrationEnabled`, often copied from earlier examples in the documentation.
 
 #### Detect
 
@@ -234,16 +253,10 @@ Any of:
 
 - In the server config, the top-level key `registration`. Search for `\bregistration\b`, which doesn't match `registrationEnabled`, and confirm the hit is the top-level key.
 - In the server config, `registrationEnabled` on any connection under `auth.connections`. Search case-sensitively for `\bregistrationEnabled`, which doesn't match `autoRegistrationEnabled`.
-- In server project source code, `createUser`, `createUserWithProject` or `createSSOUserWithProject` called on the `li-registration` API. Search for `li-registration` and check the methods called on it.
-- In editor customisations, links to `/auth/<connectionId>/signup`. Search for `/signup`.
 
 #### Fix
 
-Remove the `registration` server config. Remove `registrationEnabled` from every connection in `auth.connections`. Removing `registrationEnabled: false` changes nothing, because `false` is the default. Removing `registrationEnabled: true` hides the **Sign up** link, which leads to a signup that fails without `registration.projectConfig`. Keep `autoRegistrationEnabled`.
-
-Replace calls to `createUser` and `createUserWithProject` by inviting users to an existing project with `registrationApi.createUserWithMembership()`. Replace calls to `createSSOUserWithProject` with the auto-registration of the OpenID Connect connection: unless the connection sets `autoRegistrationEnabled: false`, it creates the user on their first login and adds them to the project from `defaultProjectHandle`, `defaultProjectId` or `extractProjects` (see [Single Sign-On]({{< ref "/customising/server-configuration/single-sign-on" >}})).
-
-Replace links to `/auth/<connectionId>/signup` with `/auth/<connectionId>/login`. Both create the user on their first login, unless the connection sets `autoRegistrationEnabled: false`.
+Remove the `registration` server config. Remove `registrationEnabled` from every connection in `auth.connections`. Keep `autoRegistrationEnabled`.
 
 ## Features :gift:
 
