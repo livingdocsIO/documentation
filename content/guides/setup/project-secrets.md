@@ -1,5 +1,5 @@
 ---
-title: Managing project secrets
+title: Managing Project Secrets
 description: Project secrets management guide
 weight: 6
 ---
@@ -61,7 +61,7 @@ $ livingdocs-server key-generate enc --alg dir --enc A256GCM
 # Execute `livingdocs-server key-generate enc -h` to list all the encryption options
 ```
 
-### Key rotation
+### Key Rotation
 
 If you want to rotate secrets, you can create a new encryption key and add it to the front of the `projectConfigs.secretEncryptionKeys` array.
 

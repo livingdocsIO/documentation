@@ -99,7 +99,7 @@ This are all available `queryTypes` which can be used to form a filter query.
 ]}
 ```
 
-### Example - Filter by metadata with key/value
+### Example - Filter by Metadata with key/value
 
 ```js
 baseFilters: [{key: 'metadata.foo', term: 'bar'}]
@@ -107,7 +107,7 @@ baseFilters: [{key: 'metadata.foo', term: 'bar'}]
 
 This would filter for only documents that have the value `bar` in the metadata field `foo`. You have to make sure that `foo` is an indexed metadata field.
 
-### Example - Filter by metadata with objects
+### Example - Filter by Metadata with Objects
 
 ```js
 defaultQueries: [{key: 'metadata.author.reference.id', term: 42}]
@@ -130,7 +130,7 @@ More complex metadata fields are indexed as an object (instead of key/value). In
 
 This example would filter documents that have the value `42` in the metadata field `author` with properties `reference.id`. You have to make sure that `author` is an indexed metadata field.
 
-### Example - Filter by task
+### Example - Filter by Task
 
 ```js
 defaultQueries: [{key: 'metadata.proofreading.state', term: 'requested'}]
@@ -138,7 +138,7 @@ defaultQueries: [{key: 'metadata.proofreading.state', term: 'requested'}]
 
 This would filter for only documents that have had a successful proofreading. The core only exposes the `proofreading` task, but you can define your own custom tasks. The values are `todo`, `doing`, `done` for the 3 states that a task can have.
 
-### Example - Filter by metadata with dataType keyword for mediaIndex
+### Example - Filter by Metadata with dataType Keyword for mediaIndex
 
 ```js
 baseFilters: [{key: 'metadata.transformed', term: true}]
@@ -146,7 +146,7 @@ baseFilters: [{key: 'metadata.transformed', term: true}]
 
 This would filter for only transformed assets.
 
-### Example - Filter by document statistics
+### Example - Filter by Document Statistics
 
 ```js
 baseFilters: [

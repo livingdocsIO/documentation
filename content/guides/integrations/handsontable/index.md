@@ -19,7 +19,7 @@ And save it to Livingdocs, a simple table render is seen below:
 
 {{< img src="Rendered-Handsontable.png" alt="Rendered handsontable" >}}
 
-## Setting up the Include function on the Server
+## Setting Up the Include Function on the Server
 
 For in-depth documentation on Include functions, check out the documentation here: [Includes Overview]({{< ref "/reference/document/includes" >}})
 
@@ -72,7 +72,7 @@ module.exports = {
 
 Once these two files are created, you must register the Handsontable in the includesAPI in `runtime_config.js`. You must also list the component in `design_settings.js` and require it in the `index.js` file.
 
-## Rendering the returned table in Livingdocs
+## Rendering the Returned Table in Livingdocs
 
 At the moment, the include expects a JSON array of table data. If you want to configure your own rendering from the contents of the table, you can use `params.innerData` on the server and configure the iframe render function.
 
@@ -109,7 +109,7 @@ function renderArray(array) {
 }
 ```
 
-## Sending and receiving data with Livingdocs
+## Sending and Receiving Data with Livingdocs
 
 The function for the iframe modal to send messages is already written in the Editor, it waits for a config request before sending configs with a postMessage back to the iframe.
 
@@ -220,7 +220,7 @@ A useful starter dataArray is `[['false', 'A header', 'Another Header', 'A third
 
 This will configure your table with a row of headers and a row of data, to add rows simply use right click "insert row below".
 
-### An example set up in Vue.js
+### An Example Set Up in Vue.js
 
 An example set up in vue is found in the Handsontable demo sandbox here: [Handsontable Sandbox](https://codesandbox.io/s/handsontable-vue-data-grid-hello-world-app-5qgo7?from-embed=&file=/src/App.vue)
 

@@ -15,7 +15,7 @@ Each project has its own project config which defines `contentTypes`, integratio
 
 The project config is stored in the database and has a history. It can be updated at runtime.
 
-## Top-Level properties
+## Top-Level Properties
 
 The project config is a JSON file with many top-level properties to organize the configuration. Some top-level properties are an object like e.g. `editorSettings` while others are arrays like e.g. the `contentTypes`.
 

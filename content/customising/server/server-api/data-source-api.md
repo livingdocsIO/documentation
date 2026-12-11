@@ -11,7 +11,7 @@ The DataSource API (or Data Source API) provides a simple way to fetch/transform
 
 The current version supports binding a DataSource to a metadata field, which will be described in more detail in the example section.
 
-## Metadata plugins with DataSource support
+## Metadata Plugins with DataSource Support
 
 - li-text
 - li-string-list

@@ -79,17 +79,17 @@ To learn about the necessary actions to update Livingdocs to `release-2025-05`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
 No migrations are required for this release.
 
-### After the deployment
+### After the Deployment
 
 No post-deployment steps are required after rolling out this release.
 
@@ -108,7 +108,7 @@ This version allows us to require esm modules within commonjs.
 
 {{< feature-info "Integrations" "server" >}}
 
-### Removal of Desk-Net in favor of Kordiam :fire:
+### Removal of Desk-Net in Favor of Kordiam :fire:
 
 Desk-Net rebranded as Kordiam.
 To align Livingdocs with this change, we previously introduced corresponding Kordiam properties, features, and plugins.
@@ -352,7 +352,7 @@ liServer.registerPeiqFunction({
 
 {{< feature-info "Media Center" "editor" >}}
 
-### Media Center - Delete language metadata set :gift:
+### Media Center - Delete Language Metadata Set :gift:
 
 When using the multi-language metadata feature for media types, users can now not only add new translation languages but also remove existing translations if they are no longer needed. To support this, we've added a new button to a translated metadata set that allows users to delete a language from a media library entry.
 

@@ -79,7 +79,7 @@ To learn about the necessary actions to update Livingdocs to `release-2025-03`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 {{< warning >}}
 Please make sure the [manual migration from November Release]({{< ref "/operations/releases/release-2024-11#after-the-deployment" >}}) has been run. It can be checked running the database query:
@@ -91,7 +91,7 @@ SELECT FROM document_metadata LIMIT 1;
 If this query returns a row, the migration has not been run.
 {{< /warning >}}
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
@@ -119,7 +119,7 @@ Once you deploy new release instances, you have to run the migrations below. Mig
 livingdocs-server migrate up
 ```
 
-### After the deployment
+### After the Deployment
 
 No post-deployment steps are required after rolling out this release.
 
@@ -135,7 +135,7 @@ livingdocs-server migrate down
 
 {{< feature-info "Design" "Server" >}}
 
-### Improved design version handling :fire:
+### Improved Design Version Handling :fire:
 
 All documents are now automatically bumped to the latest design version, including those passed to functions and hooks, returned by the Public API, or rendered in the Livingdocs Editor. Ensure your downstream functions, hooks, and API clients are compatible with documents delivered with the newest design version.
 
@@ -181,19 +181,19 @@ In that case, documents should be migrated using CLI `data-migration-run` before
 
 {{< feature-info "Server Config" "Server" >}}
 
-### Server configs `projectConfigs.showMigrationUi` and `projectConfigs.autoDesignMigrations` :fire:
+### Server Configs `projectConfigs.showMigrationUi` and `projectConfigs.autoDesignMigrations` :fire:
 
 Server config properties `projectConfigs.showMigrationUi` and `projectConfigs.autoDesignMigrations` are no longer supported due to the improved design version handling. As part of this change, the design migration page has been removed from the Editor. Please remove these properties from your server config.
 
 {{< feature-info "Data Migrations" "CLI" >}}
 
-### CLI `data-migration-run` no longer supports options `--design-version-to` and `--filter-by-design-version` :fire:
+### CLI `data-migration-run` No Longer Supports Options `--design-version-to` and `--filter-by-design-version` :fire:
 
 The CLI `data-migration-run` no longer supports options `--design-version-to` and `--filter-by-design-version` due to the improved design version handling.
 
 {{< feature-info "Migration API" "Server" >}}
 
-### Migration APIs replaced with `migrationApi.run()` :fire:
+### Migration APIs Replaced with `migrationApi.run()` :fire:
 
 The following Server APIs have been removed:
 
@@ -213,7 +213,7 @@ Please use server API `migrationsApi.run` instead.
 
 {{< feature-info "Document URLs" "Editor" >}}
 
-### Removal of deprecated document URLs `/p/{projectHandle}/document/{documentId}` :fire:
+### Removal of Deprecated Document URLs `/p/{projectHandle}/document/{documentId}` :fire:
 
 All deprecated editor routes are removed and will redirect to the new base editor URL: `/p/{projectHandle}/document/{documentId}`. They include:
 
@@ -229,11 +229,11 @@ All deprecated editor routes are removed and will redirect to the new base edito
 
 {{< feature-info "Angular Service" "Editor" >}}
 
-### Removal of Angular services `ldEditApi` and `serverApi`
+### Removal of Angular Services `ldEditApi` and `serverApi`
 
 Angular services `ldEditApi` and `serverApi` have been removed. Please use Angular service `storage` instead.
 
-### Removal of video and file support from document inbox
+### Removal of Video and File Support from Document Inbox
 
 Support for media types `mediaVideo` and `mediaFile` has been removed from the document inbox.
 We don't expect this to break any customer setup and this change does not delete any data.
@@ -257,7 +257,7 @@ The internal `li-images` and `li-videos` feature APIs are deprecated and will be
 
 {{< feature-info "API Versioning" "Server" >}}
 
-### API versioning :gift:
+### API Versioning :gift:
 
 We're introducing a new [API Versioning Strategy]({{< ref "/reference/public-api/versioning" >}}) that allows us to iterate on the API without breaking existing integrations.
 
@@ -265,7 +265,7 @@ With the introduction of a new versioning strategy, the `v1` and `beta` versions
 
 {{< feature-info "Design" "Server" >}}
 
-### Improved design version handling :gift:
+### Improved Design Version Handling :gift:
 
 All documents are now automatically bumped to the latest design version, including those passed to functions and hooks, returned by the Public API, or rendered in the Livingdocs Editor. To ensure compatibility with the newest design version, you need to define the necessary [On-Read Migrations]({{< ref "/reference/document/migration/on-read-migration" >}}).
 
@@ -327,7 +327,7 @@ On-Read Migrations are applied whenever a document is read from the database. Th
 
 {{< feature-info "Data Migrations" "CLI" >}}
 
-### Data migration improvements :gift:
+### Data Migration Improvements :gift:
 
 [Data Migrations]({{< ref "/reference/document/migration/data-migration" >}}), usually executed using the `data-migration-run` CLI, have received several improvements:
 
@@ -336,7 +336,7 @@ On-Read Migrations are applied whenever a document is read from the database. Th
 - After data migrations are executed, statistics and references are re-extracted.
 - The CLI command `data-migration-run` now includes two new options: `--filter-by-id-from` and `--filter-by-id-to`, allowing migrations to be applied to a specific range of documents.
 
-### Media Center: Image variant Storage / Delivery :gift:
+### Media Center: Image Variant Storage / Delivery :gift:
 
 {{< feature-info "Media Library" "server/editor" >}}
 This release introduces significant enhancements to how images are stored and served within the Media Center. With the new approach, the system now retains the original image upon upload and automatically generates cropped and width-based resized variants for use within the editor.
@@ -402,7 +402,7 @@ Please read the information about [Media Center: Image variant Storage / Deliver
 
 {{< feature-info "Text Formatting" "editor" >}}
 
-### Smart quotes :gift:
+### Smart Quotes :gift:
 
 Typography plays a crucial role in journalism, ensuring that text maintains a professional and polished appearance. However, most standard keyboards do not provide an easy way to input typographically correct quotation marks.
 

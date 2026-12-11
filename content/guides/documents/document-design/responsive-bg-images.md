@@ -4,13 +4,13 @@ description: Set up responsive background images in your documents
 weight: 4
 ---
 
-## The problem
+## The Problem
 
 For any given image spot in a document a user will upload an image. When readers look at the document they will do so on different devices, e.g. a mobile phone or a desktop browser. Each of these devices will have different widths. Depending on the width you might want to show optimized versions of the image. An example: A user uploads a 5000px wide image (the original). When a reader looks at this image on a desktop browser of width 1000px then you would want to only load a 1000px variant of this image. If a reader looks at the image on a mobile phone with width 320px and a retina screen (2x) then you want to load a 640px variant of the image. The on-the-fly variants of an image are usually done with an image service such as resrc.it or Imgix.
 
 For inline images (`img` tag) we have implemented a `srcset` approach (https://css-tricks.com/responsive-images-youre-just-changing-resolutions-use-srcset/). `srcset` is by now widely supported and it does not require us to write any additional Javascript. For background images the world is a bit more complicated
 
-## Responsive background images
+## Responsive Background Images
 
 There are basically 3 ways to render responsive background images:
 
@@ -84,7 +84,7 @@ We also looked into the `attr` method of CSS which could allow us to do it a bit
 
 Unfortunately, this does not work since `attr` currently only works to fill the `content` attribute of a pseudo element. Broader support is wished for for 2 years now, but there seems nothing on the horizon.
 
-## Take away
+## Take Away
 
 From all this we decided not to do responsive background images, but simply provide a configuration on an image directive that allows a user to set a max-width for a background image.
 

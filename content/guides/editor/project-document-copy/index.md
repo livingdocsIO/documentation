@@ -10,7 +10,7 @@ This feature allows you to drag-and-drop a document from one project to another.
 
 ## Configuration
 
-### Server config
+### Server Config
 
 The `customerId` property is required in the server config to help identify the source and destination servers. The value is a string which will typically be the same across all of your environments. However, if you use multiple Livingdocs servers for different projects you should give them different `customerId` values.
 
@@ -21,13 +21,13 @@ The `customerId` property is required in the server config to help identify the 
 }
 ```
 
-### Project config
+### Project Config
 
 The project config requires two new properties, one which allows documents to be exported to specific projects, and another which configures how to import documents from other projects.
 
 [Import & Export in the Project config]({{< ref "/reference/project-config/import-export" >}})
 
-#### Source project
+#### Source Project
 
 The `export` property is an object which contains an `allowedProjects` property. The `allowedProjects` property is an array of objects containing a `handle` property, which indicates the projects you would like to export to.
 
@@ -45,7 +45,7 @@ The `export` property is an object which contains an `allowedProjects` property.
 }
 ```
 
-#### Destination project
+#### Destination Project
 
 The `import` property is very similar to the `export` property above, but the objects inside the `allowedProjects` array now contain additional information on how to map the source content and media types to the destination. Within `contentTypeMapping` and `mediaTypeMapping` the object keys are the source types (i.e. the type handles which belong to the document and media being copied), and the values are the destination types (i.e. the type handles used by the project you're adding the `import` config to). If the handles used by the two projects match, as shown below, then they become optional, because if a source type is not defined it will try to use the same value in the destination project.
 
@@ -76,7 +76,7 @@ The `import` property is very similar to the `export` property above, but the ob
 
 This feature can be used with a simple drag-and-drop in the editor, or programatically by using the `li-import` feature API.
 
-### Drag-and-drop
+### Drag-and-Drop
 
 Once the server and projects have been configured it is possible to open two browser windows, one for the source project (with the export config) and one for the destination project (with the import config), and drag an article from the source article dashboard to the destination article dashboard. When you drop the article it will be copied to the destination project, and any directly referenced media will have media library entries created in the destination project. An import summary is shown to the user which contains a link to the new document and a list of any issues/errors encountered.
 
@@ -200,7 +200,7 @@ The response contains the new `documentId` if it was created successfully, a lis
 }
 ```
 
-## Known issues and limitations
+## Known Issues and Limitations
 
 Currently the feature aims to copy documents between projects which are using the same design. If there are differences between the designs it will still attempt to copy what it can, and then provide feedback in the import report such as an image being reset, or a metadata property removed.
 

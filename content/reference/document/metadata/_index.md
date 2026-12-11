@@ -65,7 +65,7 @@ Livingdocs offers metadata [plugins]({{< ref "/reference/document/metadata/plugi
 
 :information_source: A combination of metadata `type` (plugin) and configuration defines how the UI in the editor looks and in what format data are stored.
 
-## Create your own Plugins
+## Create Your Own Plugins
 
 If the provided plugins do not fulfill your needs, you can create your own metadata plugin. Check this [guide]({{< ref "/guides/documents/metadata/metadata-examples" >}}) for an example.
 

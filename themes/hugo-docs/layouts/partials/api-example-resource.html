@@ -177,7 +177,7 @@
 
   {{- if $endpoint.responses -}}
     <div class="api-example__response">
-      <h4>Response{{ if (eq $endpoint.responseBlurry true) }}(may differ in details){{ end }}</h4>
+      <h4>Response {{ if (eq $endpoint.responseBlurry true) }}(May Differ in Details){{ end }}</h4>
 
       {{- range $endpoint.responses -}}
         <div class="api-example__response-entry">

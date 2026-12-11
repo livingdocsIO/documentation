@@ -1,5 +1,5 @@
 ---
-title: Link local dependencies
+title: Link Local Dependencies
 draft: true
 ---
 

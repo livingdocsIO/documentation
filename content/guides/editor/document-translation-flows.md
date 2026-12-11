@@ -12,7 +12,7 @@ Document Translation Flows let a project control how a document is translated in
 
 Translations require the translation workflow of the multi-language setup. See the [Enable Multi-Language Content]({{< ref "/guides/editor/multi-language-content" >}}) guide for the language configuration and the `li-language` metadata property.
 
-## Register a server function
+## Register a Server Function
 
 You can register translate functions using the `liServer.registerTranslateFunctions` method, which accepts an array of objects containing a unique `handle` and a `translate` function.
 
@@ -57,7 +57,7 @@ The `context` of a translation flow is part of `editorSettings`, which the edito
 
 The source document's inbox is copied to the translation when it is created. Inbox entries that the content type's inbox config does not permit are skipped.
 
-## Add document translation flow to `projectConfig`
+## Add Document Translation Flow to `projectConfig`
 
 A translation flow needs a unique `handle` and a reference to the `handle` of the translate function. An optional `context` object is passed to the translate function, which is useful when the same function serves several flows.
 
@@ -79,7 +79,7 @@ A translation flow needs a unique `handle` and a reference to the `handle` of th
 
 A translation flow has no labels, dialog or `paramsSchema`, because the translation card only asks for the target language.
 
-## Enable translation flow in `contentTypeConfig`
+## Enable Translation Flow in `contentTypeConfig`
 
 Finally, you need to enable the translation flow for each content type that should use it. To do this you provide a reference to the translation flow you defined in the project config by using the `handle` as the value for the `useDocumentTranslationFlow` property.
 

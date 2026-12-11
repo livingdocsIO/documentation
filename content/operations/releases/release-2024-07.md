@@ -56,11 +56,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-07`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No prior preparations are required before rolling for this release.
 
-### After the deployment
+### After the Deployment
 
 No preparations are required after rolling out this release.
 
@@ -72,7 +72,7 @@ No preparations are required after rolling out this release.
 No upstream migrations were added this release.
 
 {{< feature-info "API" "server" >}}
-### Remove support for require('@livingdocs/server/exports') :fire:
+### Remove Support for require('@livingdocs/server/exports') :fire:
 
 `require('@livingdocs/server/exports')` is no longer useful and was removed.
 
@@ -87,7 +87,7 @@ Please use `publicApi.getMediaLibraryImportStatus({projectId, id, type: 'image'}
 Server PR: [Remove importApi.getImageBatchLog')](https://github.com/livingdocsIO/livingdocs-server/pull/7037)
 
 {{< feature-info "Desk-net API" "server" >}}
-### Desk-net API function parameters :fire:
+### Desk-Net API Function Parameters :fire:
 
 - Drop support for separate Desk-Net platform integration API function arguments
 - Require userId to be passed to Desk-Net platform integration API functions
@@ -117,13 +117,13 @@ Server PR: [Drop support for separate Desk-Net platform integration API function
 ## Deprecations
 
 {{< feature-info "Integrations" "server" >}}
-### Comyan drag&drop without metadata mapping configuration :warning:
+### Comyan drag&drop Without Metadata Mapping Configuration :warning:
 
 With the introduction of the new metadata mapping configuration for Comyan, using Comyan drag&drop without providing those configurations is deprecated and support will be removed with `release-2025-01`.
 For more information check the [Comyan metadata mapping feature](#comyan-metadata-mapping-).
 
 {{< feature-info "Integrations" "server" >}}
-### Comyan reporting from upstream :warning:
+### Comyan Reporting from Upstream :warning:
 
 The automatic registration for the comyan reporting hooks is deprecated and support is removed with `release-2025-01`.
 Please migrate to the new config and hook described [here](#comyan-usage-reporting-).
@@ -158,7 +158,7 @@ liServer.registerAssistant({
 ```
 
 {{< feature-info "Livingdocs Assistants" "server" >}}
-### Livingdocs Assistants: Context conditions :gift:
+### Livingdocs Assistants: Context Conditions :gift:
 
 In the first iteration of Livingdocs Assistants, all assistants registered for a project have been shown in the K-Menu and the context had to be validated in the `assist` function.
 With this release, it's possible to specify context conditions for an assistant, so it will only show up if the context in the editor matches those conditions.
@@ -179,7 +179,7 @@ liServer.registerAssistant({
 ```
 
 {{< feature-info "Livingdocs Assistants" "server" >}}
-### Livingdocs Assistants: Metadata properties :gift:
+### Livingdocs Assistants: Metadata Properties :gift:
 
 All assistants available in the context can be accessed through the K-Menu. With this release, it's also possible to display an assistant button next to metadata form fields.
 The button has no logical connection that metadata property though. It is not part of the context and an assistant can only be shown for a single metadata form field.
@@ -248,7 +248,7 @@ By default, Livingdocs adds an abort option to user choices. You can change this
 - _Added_ [`document.build.abort`]({{< ref "/reference/webhooks/#documentbuildabort" >}}) and [`document.build.draft.abort`]({{< ref "/reference/webhooks/#documentbuilddraftabort" >}}) events. These are triggered when a build is aborted by a user.
 
 {{< feature-info "Integrations" "server" >}}
-### Comyan: Usage reporting :gift:
+### Comyan: Usage Reporting :gift:
 
 By default, Livingdocs reports comyan usage for every image. We're adding a config option to disable this and customize the behavior in the downstream.
 Please note that the built-in `postPublishHookAsync` used for reporting in Livingdocs is [deprecated](#comyan-reporting-from-upstream-warning) and will be removed at a later point.
@@ -289,7 +289,7 @@ liServer.registerInitializedHook(() => {
 ```
 
 {{< feature-info "Integrations" "server" >}}
-### Comyan: Metadata mapping :gift:
+### Comyan: Metadata Mapping :gift:
 
 Prior `release-2024-07`, the mapping of Comyan data fields and media type metadata was hardcoded in the upstream codebase and the media type had to have metadata properties with a certain handle.
 With this release, the mapping can be configured in the media type.
@@ -336,7 +336,7 @@ integrations: {
 ```
 
 {{< feature-info "Command API" "server" >}}
-### Command API enhancements :gift:
+### Command API Enhancements :gift:
 
 We have enhanced and extended the capabilities of the [Document Command API]({{< ref "/reference/public-api/document-command-api" >}}) in the following ways:
 

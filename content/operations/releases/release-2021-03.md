@@ -191,7 +191,7 @@ References:
 
 - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4171)
 
-### Admin UI - Extend Indexing UI to Support all Configured Indexes :tada:
+### Admin UI - Extend Indexing UI to Support All Configured Indexes :tada:
 
 A server admin can now reindex every existing index.
 
@@ -225,7 +225,7 @@ This time we have a rather high amount of breaking changes, therefore we grouped
 :fire: **Attention**, in this release we clean up some data structures to have better options for the future.
 This section contains tasks you have to do **after** the deployment was successful and the new version is running properly.
 
-#### Revision Migration (post deployment) :fire:
+#### Revision Migration (Post Deployment) :fire:
 
 We changed the `doc-link` and `doc-html` directives to be objects instead of strings (see [here](#changed-doc-link-and-doc-html-directive-to-objects-post-deployment-fire) to compare the :fire: old/new format).
 
@@ -252,7 +252,7 @@ References:
 - [doc-link and doc-html Migration](https://github.com/livingdocsIO/livingdocs-server/pull/3398)
 - [Set sane defaults for the Revision Migration](https://github.com/livingdocsIO/livingdocs-server/pull/3478)
 
-#### Migrate References (post deployment) :fire:
+#### Migrate References (Post Deployment) :fire:
 
 As described in the [APIs](#apis-gift) section, we extend some endpoints (public API + server API) with reference information of a document. Old document references need to be converted into the new format with a manual db migration.
 
@@ -266,7 +266,7 @@ These are the key changes/issues
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3341)
 
-#### CLI Script to Fix Group Memberships (post deployment) :fire:
+#### CLI Script to Fix Group Memberships (Post Deployment) :fire:
 
 We're having some customers running an old state of the groups tables which got partially corrupted by some old user merge logic that we've fixed about a year ago. The new `release-2021-03-fix-group-memberships` command fixes those tables completely.
 
@@ -288,7 +288,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3
 
 ### Breaking Changes - Server + Editor :fire:
 
-#### Changed doc-link and doc-html directive to objects :fire:
+#### Changed doc-link and doc-html Directive to Objects :fire:
 
 - :fire: Update [Framework](https://github.com/livingdocsIO/livingdocs-framework/pull/509) to v18 - New documents will store link and html directives as objects. Old documents will still store them as strings until you run the [manual migration](#revision-migration-post-deployment-fire).
 - :fire: Public API: `GET /latestPublication` and `GET /latestPublications` return the JSON as stored in the database. Thus after the update you will receive the old and new format until you run the [manual migration](#revision-migration-post-deployment-fire).
@@ -407,7 +407,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3475)
 
-#### Migrate the database :fire:
+#### Migrate the Database :fire:
 
 It's a simple/fast migration with no expected data losses.
 
@@ -520,19 +520,19 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3361)
 
-#### Changed format of 'document.update' event :fire:
+#### Changed Format of 'document.update' Event :fire:
 
 The `document.update` event will only receive `user: {id: userId}`. Previously the user object could have more params on it (like admin or project_id) depending on what user object was passed into documentApi.updateV2(). Note that currently it is also possible that `user: {id: undefined}` is passed as the user.id is not required in documentApi.updateV2().
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3352)
 
-#### Removed 'li-netlify-publish-hooks' feature :fire:
+#### Removed 'li-netlify-publish-hooks' Feature :fire:
 
 🔥 Removes the `li-netlify-publish-hooks` feature (which seems not to be used by anyone) as the more generic webhooks feature already offers the same behavior. The [webhook]({{< ref "/reference/webhooks/" >}}) documentation can help to migrate the feature.
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3362)
 
-#### Add property 'isAutomatic' to Metadata plugin 'li-image' :fire:
+#### Add Property 'isAutomatic' to Metadata Plugin 'li-image' :fire:
 
 A metadata field of type `li-image` has a new property `isAutomatic`, e.g. `teaserImage.crops[{..., isAutomatic: true}].`
 :fire: Add the field `isAutomatic` to the Elasticsearch metadata mapping:
@@ -564,7 +564,7 @@ A metadata field of type `li-image` has a new property `isAutomatic`, e.g. `teas
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4051)
 
-#### Upload Media Assets via Streams instead of a Buffer :fire:
+#### Upload Media Assets via Streams Instead of a Buffer :fire:
 
 - :fire: removed `mediaLibraryApi.addImageCb`, use `mediaLibraryApi.addImage` (promise) instead
 - :fire: changed `mediaLibraryApi.addImages({..., tempBase64})` to `mediaLibraryApi.addImages({..., stream})` (pass an image stream for an exif extraction)
@@ -573,20 +573,20 @@ References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3396)
 
-#### Include Api Refactoring :fire:
+#### Include API Refactoring :fire:
 
 - 🔥 `includeApi.registerService()` We're sunsetting of the old service config format which used ui and server properties instead of the new format with uiComponents and rendering. This format has been deprecated with a logged warning for a few years now. If the server starts successfully you don't use the old format.
 - 🔥 Removed `includeApi.resolveChannelOutputs()` (but this function should only have been used internally)
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3405)
 
-#### Group Api - Optimistic Locking :fire:
+#### Group API - Optimistic Locking :fire:
 
 :fire: `groupApi.updateGroup({..., version})` - version changed the optimistic locking behavior. Previously when doing an update against a group, the version must have been +1 of the state on the server. When doing requests from now on, the version in the request must match the version on the server.
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3449)
 
-#### Woodwing Asset Api :fire:
+#### Woodwing Asset API :fire:
 
 :fire: removed url from `woodwingAssetsApi.uploadImageToWoodwingAssets({..., url})` and added stream (readStream) `woodwingAssetsApi.uploadImageToWoodwingAssets({..., stream})`
 
@@ -616,7 +616,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3
 
 ### Breaking Changes - Editor :fire:
 
-#### Fix close tags in Angular templates :fire:
+#### Fix Close Tags in Angular Templates :fire:
 
 :fire: If you have downstream **Angular** templates, change all XHTML like closing tags `<some-tag/>` to valid HTML5 `<some-tag></some-tag>`.
 
@@ -651,7 +651,7 @@ If you want to keep the filters, you need to move the config to the `mediaType` 
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4106)
 
-#### Prefix all app Routes with a Project Handle :fire:
+#### Prefix All App Routes with a Project Handle :fire:
 
 ##### Rename UI Router Application States 'app' -> 'project'
 
@@ -727,7 +727,7 @@ projectConfig.editorSettings.dashboards: [{handle: 'kanban-proofreading'}]`
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4166)
 
-#### liDateTimeRange Filter config :fire:
+#### liDateTimeRange Filter Config :fire:
 
 - :fire: `metadataPropertyName` in the liDateTimeRange Filter config can only be used for metadata. To filter for `documentPropertyName` created_at or updated_at (default) you should use in the config `{filterName: 'liDateTimeRange', config: {documentPropertyName: 'updated_at'}}`
 
@@ -796,7 +796,7 @@ References:
 - [Extract References for Videos PR](https://github.com/livingdocsIO/livingdocs-server/pull/3383)
 - [Add Endpoints PR](https://github.com/livingdocsIO/livingdocs-server/pull/3365)
 
-### Public API - Add context object to import endpoints :gift:
+### Public API - Add Context Object to Import Endpoints :gift:
 
 A `context` (max 8192 bytes) parameter can be passed to:
 

@@ -24,12 +24,12 @@ Sitemap: https://www.livingdocs.io/sitemap.xml
 Sitemap: https://www.livingdocs.io/feed.xml
 ```
 
-## **Sitemap index**
+## **Sitemap Index**
 
 The Sitemap index points to individual months, that contain all the actual entries of a Sitemap.
 Several Sitemaps for various content types could be created if they are individually linked in the robots.txt file.
 
-## **Sitemap entries**
+## **Sitemap Entries**
 
 The Sitemap entries follow the schema `sitemap.YYYY-MM.xml` or if it has more than the suggested limit of entries it will be split into a separate file such as `sitemap.YYYY-MM.2.xml`. We suggest keeping the limits the Livingdocs API provides.
 

@@ -1,5 +1,5 @@
 ---
-title: How to release a hotfix step by step
+title: How to Release a Hotfix Step by Step
 hideSectionTeaser: true
 ---
 

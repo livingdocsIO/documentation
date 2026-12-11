@@ -94,7 +94,7 @@ module.exports = function ({hugoArticle, design, layout, metadata, mediaLibraryA
 
 You are provided with the `hugoArticle` you imported, the `design` and `layout` you have specified in your config and the `mediaLibraryApi` which is a service you can use to handle images, e.g. uploading them to your storage. You also have the possibility to pass additional metadata which must have been defined beforehand (see below).
 
-### Example transformation
+### Example Transformation
 
 ```js
 const util = require('util')
@@ -209,7 +209,7 @@ function getMetadata(hugoArticle) {
 
 You might want to store data that's embedded in each `hugoArticle` thus you need to specify that data in order for it to be valid.
 
-#### Metadata plugin
+#### Metadata Plugin
 
 ```js
 // plugins/metadata/hugo.js
@@ -248,7 +248,7 @@ module.exports = {
 }
 ```
 
-#### Elasticsearch metadata
+#### Elasticsearch Metadata
 
 The metadata you have specified should be made known to Elasticsearch as well.
 
@@ -297,7 +297,7 @@ The metadata you have specified should be made known to Elasticsearch as well.
 
 ```
 
-#### Configure articles
+#### Configure Articles
 
 At last you have to configure all your possible huGO+ targets with the metadata plugin you created before.
 

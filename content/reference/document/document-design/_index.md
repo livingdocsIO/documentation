@@ -78,7 +78,7 @@ Livingdocs supports the following directive types.
 
 For the declaration in HTML always prepend `doc-` to the type.
 
-### Example With Multiple Components
+### Example with Multiple Components
 
 An example:
 
@@ -428,7 +428,7 @@ Example Output:
 />
 ```
 
-#### Overwriting config in a Component Directive
+#### Overwriting Config in a Component Directive
 
 ```js
 // Can overwrite design config.

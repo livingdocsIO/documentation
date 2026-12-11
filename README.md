@@ -124,13 +124,13 @@ weight: 6
 
 ## Endpoint Versioning
 
-### How to do versioned api changes
+### How to Do Versioned API Changes
 
-### Behavior of versioned endpoints
+### Behavior of Versioned Endpoints
 
-### How to introduce new endpoints
+### How to Introduce New Endpoints
 
-### How to make changes to version endpoints
+### How to Make Changes to Version Endpoints
 
 ### Properties
 
@@ -177,7 +177,7 @@ weight: 6
 
 ## Development
 
-### Debug Links in the documentation
+### Debug Links in the Documentation
 
 ```bash
 npm install -g markdown-link-check
@@ -188,7 +188,7 @@ markdown-link-check SUMMARY.md -q
 
 This repo ships Claude Code skills for common workflows.
 
-### Available skills
+### Available Skills
 
 **`update-release-metadata`** — Prepares a PR for announcement day: creates the branch, updates the release metadata in `data/releases.json` and the relevant `content/operations/releases/*.md` files, commits, pushes, and opens the PR. Invoke it by describing what you want, e.g. _"update release metadata for release-2026-05"_, or with `/update-release-metadata`.
 
@@ -220,7 +220,7 @@ node bin/generate-release-changes.js release-2025-07.md
 node bin/generate-release-changes.js --format=markdown release-2025-07.md
 ```
 
-#### Generate Github Access Token
+#### Generate GitHub Access Token
 
 To run the script, you must provide a valid `GitHub Access Token` with proper repository access.
 
@@ -243,7 +243,7 @@ Steps to Generate a Token
    export GITHUB_TOKEN=<created-github-token>
    ```
 
-#### Generate and view output file
+#### Generate and View Output File
 
 To generate and open a Markdown file with all included PR descriptions:
 

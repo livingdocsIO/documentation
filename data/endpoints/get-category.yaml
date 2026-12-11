@@ -1,4 +1,4 @@
-title: Get a Category with all Information
+title: Get a Category with All Information
 description: |
   You need to activate the [Categories]({{< ref "/reference/project-config/categories" >}}) / [Routing]({{< ref "/reference/project-config/content-types#routing" >}}) feature in the Project Config in order to query categories.
 

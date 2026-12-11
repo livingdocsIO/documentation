@@ -18,7 +18,7 @@ An article gets indefinitely embargoed by checking the "Indefinite embargo" chec
 
 {{< img src="embargo-indefinite.png" alt="indefinite-embargo" >}}
 
-## Embargo with an expiration date
+## Embargo with an Expiration Date
 
 When an embargo is set with an expiration date, then any publication is prevent but a publication can be scheduled for after the expiration of the embargo.
 

@@ -1149,7 +1149,7 @@ mediaLibrary: {
 - **`maxConcurrentProcesses`** (number, default `20`)
   Maximum number of uploads validated and written to storage in parallel. Uploads are not decoded with `use2025Behavior`, so this bounds disk and storage writes rather than memory.
 
-#### Image Processing (legacy, `use2025Behavior: false`)
+#### Image Processing (Legacy, `use2025Behavior: false`)
 
 When `mediaLibrary.use2025Behavior` is `false` (the default), the `processing` block controls both **upload-time validation** and **upload-time transformation**. Images are resized, converted, and stored in their final form during upload.
 
@@ -1351,7 +1351,7 @@ mediaLibrary: {
 }
 ```
 
-#### Setting up the Media Library Elastic Search Mapping
+#### Setting Up the Media Library Elastic Search Mapping
 
 For now the very first step when setting up the server, you need to create a new index 'media-library' in Elastic Search.
 
@@ -1374,7 +1374,7 @@ livingdocs-server elasticsearch-index --handle li-media -y
 
 To index the metadata the plugin must support `indexing` and on the metadata in the mediaType the index must be enabled.
 
-#### Enable indexing on metadata plugin
+#### Enable Indexing on Metadata Plugin
 
 To enable the indexing for the Media Library in a plugin you have to add the `indexing` config.
 

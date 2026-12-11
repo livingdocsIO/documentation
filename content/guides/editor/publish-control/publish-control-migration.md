@@ -49,7 +49,7 @@ Enable Publish Control for your Content Type:
 }
 ```
 
-### 3) Enable the new Features
+### 3) Enable the New Features
 
 Get familiar with the new features and decied what you want to enable for `Publish Control`
 

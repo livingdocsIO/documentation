@@ -9,7 +9,7 @@ menus:
     weight: 5
 ---
 
-## How to use the logger
+## How to Use the Logger
 
 We use the logging library [pino](https://getpino.io/#/) in most of the Livingdocs projects.
 
@@ -29,7 +29,7 @@ log.warn('Requiring lib/something is deprecated.')
 log.error({err: new Error('noooo!')}, 'ouch!')
 ```
 
-### Logging options
+### Logging Options
 
 There are different configurable properties when using Livingdocs Server logging. The snippet below contains all the possible parameters to configure the logs.
 
@@ -89,7 +89,7 @@ For example, with the previous configuration the generated logs will look like:
 {"level":"success","time":1658147523276,"project":"livingdocs-server","ns":"li-tasks/setupProjects","customer":"Livingdocs","msg":"Created - project 'e2e-blank' "}
 ```
 
-### Handling errors in the logs
+### Handling Errors in the Logs
 
 In order for the passed object or Error to be logged as JSON it must be passed as the first param. And this object should not have any of the following root-level keys: `level`, `time`, `msg`.
 
@@ -103,7 +103,7 @@ Make sure you always pass it directly or use `err` or `error` attributes. That b
 - {{< check >}} `log.error({err: new Error()})`
 - {{< check >}} `log.error({error: new Error()})`
 
-### Creating child loggers
+### Creating Child Loggers
 
 Child loggers can be created with additional properties that will be added to
 all logs which are created with the child logger.
@@ -116,7 +116,7 @@ const log = server.log.child({ns: 'seo-assistant'})
 
 We recommend to use separate child loggers for downstream functionality like create functions, assistants or integrations.
 
-### What does the log output look like?
+### What Does the Log Output Look Like?
 
 Example json log:
 

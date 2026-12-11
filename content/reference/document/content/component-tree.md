@@ -23,14 +23,14 @@ Schematic example of a `componentTree`:
 
 ## Methods
 
-#### Create components
+#### Create Components
 
 ```js
 // Create a component
 const title = componentTree.createComponent('title')
 ```
 
-#### Insert components
+#### Insert Components
 
 ```js
 // Insert a component at the beginning.
@@ -40,7 +40,7 @@ componentTree.prepend(title)
 componentTree.append(title)
 ```
 
-#### Traverse and find components
+#### Traverse and Find Components
 
 ```js
 // Traverse through each component

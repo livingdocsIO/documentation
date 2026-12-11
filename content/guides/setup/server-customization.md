@@ -10,7 +10,7 @@ You can register plugins through a code API in both the editor and the server. Y
 This document gives an overview of how to register custom routes to extend server
 functionality without going into detail on how to write any of them.
 
-## Register a custom route
+## Register a Custom Route
 
 A custom route can be used to extned your server with additional functionality. Common examples are bridges to third-party APIs or import features that import documents from some other source like an old legacy CMS.
 

@@ -1,5 +1,5 @@
 ---
-title: 'Deprecation of `/project`, `/channelConfig` and `/channels/{channelHandle}` endpoints'
+title: 'Deprecation of `/project`, `/channelConfig` and `/channels/{channelHandle}` Endpoints'
 type: changelog-entry
 weight: 1
 

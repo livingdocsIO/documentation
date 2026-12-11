@@ -12,7 +12,7 @@ Once the soft lock is enabled for a content-type (e.g. articles) a "Lock" button
 
 {{< img src="document-soft-lock.png" alt="Document Soft Lock" >}}
 
-## Enable soft lock
+## Enable Soft Lock
 
 Add the following metadata JSON to the content-type for which you want a soft lock to be active:
 

@@ -110,7 +110,7 @@ coreApi.vueComponentRegistry.registerComponent({
 
 The component `myInstagramInclude` can then be used as the `sidebarContentComponent` config property when registering the include in the server.
 
-### Custom Include User Interface with an iframe
+### Custom Include User Interface with an Iframe
 
 In the [server configuration]({{< ref "/reference/document/includes/server-customization" >}}) we learned that you can also register an external iframe as a user interface in a modal.
 The Livingdocs modal which will contain the iframe listens to `postMessage`s for updates. You can use this to update the include params or close the modal without any changes:

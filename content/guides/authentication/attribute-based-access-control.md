@@ -11,7 +11,7 @@ Attribute Based Access Control (ABAC) is an authorization strategy that defines 
 
 The implementation of ABAC is in an alpha stage and will change in the future. We might introduce more policies or even skip the feature again. Currently the config is defined on a group on the project access UI. It can also be defined within the [seeding config]({{< ref "/customising/server/server-api/project-seeding-api#configuration" >}}).
 
-## Rules, actions and effects
+## Rules, Actions and Effects
 
 Example Rule Configuration:
 
@@ -34,7 +34,7 @@ This is the sequence of how the policy framework evaluates if an `action` is all
 4. no rule defined                                    -> return ALLOW
 ```
 
-## Example of a policy config
+## Example of a Policy Config
 
 With the following policy config a member of the group `Reader` is allowed to load the proofreading dashboard, but is not allowed to update a proofreading task.
 
@@ -73,7 +73,7 @@ With the following policy config a member of the group `Reader` is allowed to lo
 }
 ```
 
-## Supported actions
+## Supported Actions
 
 At the moment these actions are supported and will be evaluated client-side. All other policies are ignored and automatically result as `ALLOW` during an access request in the editor.
 

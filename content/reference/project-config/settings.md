@@ -438,14 +438,14 @@ Livingdocs tracks certain user interactions along with some context data and sen
 - User inputs (e.g. search terms) are not transmitted in clear text, it's either hashed or a derived information
 - We do not gather heatmap data, nor are we using features that record the screen of a user
 
-### Tracked events (simplified)
+### Tracked Events (Simplified)
 
 - dashboard screen opened (display filters, search info)
 - dashboard screen left (display filters, search info)
 - dashboard result selected (display filters, search info, result index, browser target)
 - added, changed, removed, reset display filters or search term (display filters, search info)
 
-### How to opt-in
+### How to Opt In
 
 Livingdocs has to add the corresponding `customerId` to the allow-list which also requires a patch version to be deployed afterward.
 Additionally, the tracking needs to be enabled per project:

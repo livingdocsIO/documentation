@@ -7,7 +7,7 @@ description: Prepares a GitHub PR to update Livingdocs release metadata on annou
 
 On announcement day, the release state machine needs to advance: a new release moves from `upcoming` to `current`, the previous current becomes `maintained`, and the oldest maintained becomes `legacy`. This skill handles all the file edits and git workflow. It is deliberately lightweight — the content work, system requirements included, belongs to `cleanup-trn` and should already be done by now.
 
-## Step 1: Identify the release
+## Step 1: Identify the Release
 
 If the user hasn't specified a release handle, ask them: "Which release are we announcing? (e.g. `release-2026-05`)"
 
@@ -27,7 +27,7 @@ Confirm with the user before making any changes:
 >
 > Looks right?"
 
-## Step 2: Create the branch
+## Step 2: Create the Branch
 
 Run from the documentation repo root:
 
@@ -37,11 +37,11 @@ git pull origin main
 git checkout -b update-release-metadata/<release-handle>
 ```
 
-## Step 3: Apply the metadata changes
+## Step 3: Apply the Metadata Changes
 
 Four files need updating. Make all changes precisely — only modify the metadata fields listed below, nothing else.
 
-### New release markdown file
+### New Release Markdown File
 
 **File:** `content/operations/releases/<new-release>.md`
 
@@ -64,7 +64,7 @@ header:
   maintained: true
 ```
 
-### Previous current release markdown file
+### Previous Current Release Markdown File
 
 **File:** `content/operations/releases/<prev-current>.md`
 
@@ -74,7 +74,7 @@ header:
 
 Only this one field changes. `maintained` stays `true`.
 
-### Oldest maintained release markdown file
+### Oldest Maintained Release Markdown File
 
 **File:** `content/operations/releases/<oldest-maintained>.md`
 
@@ -126,7 +126,7 @@ git commit -m "fix(<release-handle>): add new release metadata for release annou
 
 The `fix(<release-handle>):` semantic prefix `fix` is required — without it, no deployment is triggered. The release-handle is only needed for better readability.
 
-## Step 5: Push and create the PR
+## Step 5: Push and Create the PR
 
 ```bash
 git push -u origin update-release-metadata/<release-handle>

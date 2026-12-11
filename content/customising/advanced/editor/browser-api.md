@@ -1,5 +1,5 @@
 ---
-title: Accessing the document content in the browser
+title: Accessing the Document Content in the Browser
 draft: true
 weight: 3
 menus:
@@ -7,7 +7,7 @@ menus:
     parent: Editor Extensions
 ---
 
-## Working with the current document
+## Working with the Current Document
 
 ```js
 // Get the currently loaded livingdocs-framework document
@@ -17,7 +17,7 @@ const livingdoc = doc.editor.livingdoc
 const design = livingdoc.design
 ```
 
-## Working with designs
+## Working with Designs
 
 ```js
 // Get all components of a design as an array

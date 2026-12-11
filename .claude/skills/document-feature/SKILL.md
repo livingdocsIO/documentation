@@ -9,7 +9,7 @@ The **documentation is the source of truth**. When a feature adds or changes con
 
 Workflow order: gather inputs → read sources → **update the documentation first** → write the TRN entry that links to it → confirm → insert into the release file.
 
-## Step 1: Gather inputs
+## Step 1: Gather Inputs
 
 Ask **one question at a time** — wait for each answer before asking the next:
 
@@ -21,15 +21,15 @@ Ask **one question at a time** — wait for each answer before asking the next:
 6. **Screenshots or Images** — ask the developer to paste images (`Cmd+V` / `Ctrl+V`). For each: ask for a short description of what is shown, and tell them they can pass a filename too, otherwise you'll generate one. Generate TRN image names from the release and the description (`release-YYYY-MM-<short-slug>.png`); for documentation images, follow the naming of the images next to the target page. Say "no" to skip.
 7. **Existing documentation** — path(s) to any existing `/reference/` or `/guides/` pages this feature relates to, if the developer knows them. Say "no" and the skill will search for the right page(s) in Step 3.
 
-## Step 2: Read the sources
+## Step 2: Read the Sources
 
 - Fetch each GitHub PR: title, description, linked issues — understand what was built and why.
 - Verify behavior in the actual implementation (the PR diff or a local checkout), not just the PR description, before you document it.
 - If a Notion URL was provided, fetch it to understand the original user requirement.
-- If a Figma Slides URL was provided, read the deck to understand how the feature was positioned (see **Reading a Figma Slides deck** below).
+- If a Figma Slides URL was provided, read the deck to understand how the feature was positioned (see **Reading a Figma Slides Deck** below).
 - Place each image after the paragraph it best illustrates, using the developer's description to decide.
 
-### Reading a Figma Slides deck
+### Reading a Figma Slides Deck
 
 Only the Figma MCP `get_screenshot` tool works on Slides — `get_design_context` and `get_metadata` are rejected for Slides files, so there is no text/node-tree extraction. Read via screenshots:
 
@@ -38,11 +38,11 @@ Only the Figma MCP `get_screenshot` tool works on Slides — `get_design_context
 - The tool returns a short-lived asset URL; download it (`curl`) and read the PNG. For a large deck, crop with Pillow/`sips` rather than reading the whole canvas at once.
 - If only a deck URL is available and a slide is still unreadable after cropping, ask the developer for a node-specific link to that slide.
 
-## Step 3: Update the documentation (source of truth)
+## Step 3: Update the Documentation (Source of Truth)
 
 Do this **before** writing the TRN entry. The docs hold the complete, lasting details; the TRN only announces the change and links here.
 
-### 3a. Decide what to document
+### 3a. Decide What to Document
 
 Judge per feature what the change actually introduces:
 
@@ -59,7 +59,7 @@ Judge per feature what the change actually introduces:
 - **Both** — many features need reference (the options) _and_ a guide (how to use them). Update both.
 - **Neither** — a pure UI polish with no config, API, or new workflow (e.g. a modal made wider) may have nothing to document beyond the TRN. If so, say so explicitly and skip to Step 4 — don't invent doc changes.
 
-### 3b. Locate the target page
+### 3b. Locate the Target Page
 
 For each area to document:
 
@@ -70,7 +70,7 @@ For each area to document:
    - Reference: `title`, `weight`, and `menus:` → `reference:` → `parent: <Section>` (match sibling pages).
    - Guide: `title`, optional `bullets:` (list of what the guide covers), `weight`.
 
-### 3c. Draft the documentation
+### 3c. Draft the Documentation
 
 - Be **comprehensive** — unlike the TRN, docs list all options, defaults, edge cases, and full code examples. "Be comprehensive, i.e. don't leave out stuff that would frustrate people following your guide."
 - Follow the repo conventions in `README.md`: start sections at `##`, `###` for subsections; brief, concise prose; `js`/`json`/`yaml` code blocks.
@@ -81,11 +81,11 @@ For each area to document:
 - **Use only established terms**: don't name a UI area or concept the page hasn't introduced (e.g. "the report view"). Describe it in plain words instead, e.g. "when users open a report on a news agency screen".
 - If screenshots/images illustrate a workflow, reference them with `{{< img >}}`. Whenever you place an image, give it alt text and a `caption`.
 
-### 3d. Outline, then write
+### 3d. Outline, Then Write
 
 Show the developer a rough outline first: which page(s) and sections you'll extend, change or create, each with a very short description of the planned change. Ask: _"Does this outline look right?"_ Apply their feedback, then write the files with the editing tools. Note the final doc path(s); the TRN entry links to them in Step 4.
 
-### 3e. Preview locally
+### 3e. Preview Locally
 
 Offer to run the docs locally so the developer can read the changes in the browser. Ask with `AskUserQuestion`:
 
@@ -101,7 +101,7 @@ To start the preview server:
 
 Then ask: _"Does the documentation look right? Anything to adjust?"_ Apply the feedback before moving on to Step 4.
 
-## Step 4: Write the TRN feature entry
+## Step 4: Write the TRN Feature Entry
 
 The TRN entry is the high-level announcement — value and excitement, not the full option list. It **links to the documentation** written in Step 3.
 
@@ -121,7 +121,7 @@ INTRO_PARAGRAPH
 [For more information, see the [LABEL]({{< ref "/path/to/doc" >}}) documentation.]
 ```
 
-### Calibration examples
+### Calibration Examples
 
 Use these two examples to calibrate tone and structure:
 
@@ -173,9 +173,9 @@ A new optional configuration property `precision` allows you to configure whethe
 For more information, see the [Distribution Dates]({{< ref "reference/document/metadata/plugins/li-distribution-dates.md " >}}) documentation.
 ```
 
-### Writing guidelines
+### Writing Guidelines
 
-#### Content & structure
+#### Content & Structure
 
 - **Lead with user value**: open with what users can now do. Focus on benefit, not implementation.
 - **High-level intro**: one short paragraph — no implementation details. Link to docs instead of repeating them.
@@ -189,20 +189,20 @@ For more information, see the [Distribution Dates]({{< ref "reference/document/m
 - **Links**: `{{< ref "/path" >}}` for internal docs. `{{< release "release-YYYY-MM" >}}` for other releases.
 - **No emoji on the entry heading**: the `:gift:` lives on the `## Features` section heading only (see `.claude/trn-format-reference.md`).
 
-#### Tone & style
+#### Tone & Style
 
 - **More Sales, less Packungsbeilage**: focus on value and excitement, not exhaustive description.
 - **Less is more**: short, punchy sentences. Omit anything not directly relevant. If in doubt, leave it out.
 - **Use regular hyphens**: write `-` not `—` in the output.
 - **Use visuals**: include screenshots for UI-facing features. Use `{{< img >}}` with meaningful alt text and a caption.
 
-## Step 5: Ask for feedback
+## Step 5: Ask for Feedback
 
 Ask: _"Does this look right? Anything to adjust — in the documentation or the TRN entry — wording, missing details, or config examples?"_ If the local preview from 3e is running, link the release page too, e.g. `http://localhost:1313/operations/releases/<release-identifier>/`.
 
 Apply any requested changes to both the docs and the TRN entry.
 
-## Step 6: Insert into the release notes file
+## Step 6: Insert into the Release Notes File
 
 1. Open `content/operations/releases/<release-identifier>.md`.
 2. Locate `## Features :gift:`.
@@ -210,7 +210,7 @@ Apply any requested changes to both the docs and the TRN entry.
 4. Save and confirm to the developer — summarize both what changed in the documentation (with paths) and the TRN entry that was added.
 5. If images were provided: copy each pasted image (its path on disk is shown with the image) to its target directory — `content/operations/releases/` for TRN images, the folder of the page for documentation images — using the exact filename from its `{{< img src="..." >}}` tag.
 
-## Step 7: Optionally commit and open a PR
+## Step 7: Optionally Commit and Open a PR
 
 Ask the developer: _"Want me to commit these changes and open a PR? (yes / no)"_ If they say no, stop here — the changes are left in the working tree for them to handle.
 

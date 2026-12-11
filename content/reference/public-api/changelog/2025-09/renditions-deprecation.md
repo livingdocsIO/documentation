@@ -1,5 +1,5 @@
 ---
-title: 'Deprecation of `renditions` endpoints and query parameters'
+title: 'Deprecation of `renditions` Endpoints and Query Parameters'
 type: changelog-entry
 weight: 1
 

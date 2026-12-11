@@ -44,7 +44,7 @@ Livingdocs supports two types of Delivery Builds: Delivery Builds for publicatio
 
 Whether a Delivery Build is of type `publication` or type `draft` can be configured in the Project Config.
 
-## Setting up Delivery Builds for Publications
+## Setting Up Delivery Builds for Publications
 
 To set up Delivery Builds for publications, [configure your Deliveries]({{< ref "/reference/project-config/deliveries" >}}) in the Project Config. Make sure to set the type to `publication`. Optionally, you can customize the button labels and enable an abort button. The abort button should only be enabled if your external system is capable of aborting running builds.
 
@@ -154,7 +154,7 @@ POST /api/{{< api-version >}}/documents/360/addDeliveryStatus
 
 Refer to the [`addDeliveryStatus` Public API documentation]({{< ref "/reference/public-api/add-delivery-status" >}}) for more information about this endpoint and its options.
 
-## Setting up Delivery Builds for Drafts
+## Setting Up Delivery Builds for Drafts
 
 Configuring Delivery Builds for drafts is similar to configuring them for publications. However, there are a few notable differences.
 

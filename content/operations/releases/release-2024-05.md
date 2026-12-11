@@ -102,14 +102,14 @@ Customers should verify that _Concept Management and Concept Suggestions_ is ena
 - [Server PR: Replace iMatrics suggestion management](https://github.com/livingdocsIO/livingdocs-server/pull/6774)
 
 {{< feature-info "liServer" "server" >}}
-### Remove internal arrays `liServer.onShutdownHandlers` and `liServer.initializedHooks` :fire:
+### Remove Internal Arrays `liServer.onShutdownHandlers` and `liServer.initializedHooks` :fire:
 
 The internal arrays `liServer.onShutdownHandlers` and `liServer.initializedHooks` have been removed. Other existing hooks can be used to achieve the same functionality.
 
 ## Deprecations
 
 {{< feature-info "Server Configuration" "server" >}}
-### `appConfig.textcount` configuration :warning:
+### `appConfig.textcount` Configuration :warning:
 
 `appConfig.textcount` configuration has been moved to `projectConfig.editorSettings.textCount`. The `appConfig.textcount` configuration will be removed in `release-2024-11`.
 
@@ -130,19 +130,19 @@ editorSettings: {
 ```
 
 {{< feature-info "Integrations" "server" >}}
-### Desk-net API function parameters :warning:
+### Desk-Net API Function Parameters :warning:
 
 - Instead of `createFromDesknet(projectId, element)` please use `createFromDesknet({projectId, userId, element})`. `userId` is a new required property.
 - Instead of `updateFromDesknet(projectId, documentId, element, opts)` please use `updateFromDesknet({projectId, documentId, userId, element, linkPublication})`. `userId` is a new required property.
 - Instead of `unlinkFromDesknet(projectId, documentId)` please use `unlinkFromDesknet({projectId, documentId, userId})`. `userId` is a new required property.
 
 {{< feature-info "Dashboards" "server" >}}
-### Dashboards of type `dashboard` :warning:
+### Dashboards of Type `dashboard` :warning:
 
 Livingdocs provides with Table Dashboards a structured and customizable approach to searching and managing documents. Since `release-2022-09`, they are the recommended way to create dashboards. Therefore, we are deprecating dashboards of type `dashboard` and will remove support for them in `release-2024-11`. Customers using dashboards of type `dashboard` should migrate to `tableDashboard`.
 
 {{< feature-info "Dashboards" "server" >}}
-### Angular custom dashboard cards :warning:
+### Angular Custom Dashboard Cards :warning:
 
 As part of our ongoing migration from Angular to Vue, we are deprecating Angular dashboard cards and will remove support for them in `release-2024-11`. Custom dashboard cards are currently supported in media library dashboards and dashboards of type `kanbanBoard`, `taskBoard`, and `dashboard` (deprecated, see [Deprecating dashboards of type `dashboard`]({{< relref "#dashboards-of-type-dashboard-" >}})). If you are affected by this change, you should consider using the provided upstream dashboard cards instead. If these do not meet your requirements, please migrate your custom dashboard cards to Vue components.
 
@@ -162,7 +162,7 @@ where users can find and execute available Assistants.
 
 Please share your ideas for assistants with us, we would love to learn and gather more perspectives.
 
-#### Register an assistant
+#### Register an Assistant
 
 ```js
   liServer.registerAssistant({
@@ -253,7 +253,7 @@ To configure a Dynamic Teaser List, add the `li-document-search` to the `paramsS
 ```
 
 {{< feature-info "Integrations" "editor" >}}
-### Display filter for `li-imatrics-nlp-tags`
+### Display Filter for `li-imatrics-nlp-tags`
 
 The new display filter for iMatrics enables editors to filter documents on dashboards or in Dynamic Teaser Lists by iMatrics metadata properties.
 
@@ -278,7 +278,7 @@ dashboards: [
 ```
 
 {{< feature-info "Integrations" "editor" >}}
-### Display filter for `li-retresco`
+### Display Filter for `li-retresco`
 
 The new display filter for Retresco enables editors to filter documents on dashboards by Retresco metadata properties.
 
@@ -303,7 +303,7 @@ dashboards: [
 ```
 
 {{< feature-info "Search" "editor" >}}
-### Document search improvements
+### Document Search Improvements
 
 In this release we improve the "simple" search strategy based on feedback we received. When searching for document ids we again show the document in the table dashboard as it was in the old search mechanism. We also add the recency boosting from the old search to the simple search and give the option to decide on which field it should be applied.
 
@@ -359,7 +359,7 @@ We also add the option to configure a german decompounder which will break up co
 Note that both the language specific fields and the german decompounder need a recreation of the elastic index.
 
 {{< feature-info "Document State" "editor" >}}
-### Manual document status
+### Manual Document Status
 
 Many Newsrooms work with a manual status that progresses linearly. The new `li-manual-document-status` allows to accomadate such usecases by giving the possibility to define a set of statuses along with hex colors.
 
@@ -412,21 +412,21 @@ dashboards: [
 ```
 
 {{< feature-info "Integrations" "server" >}}
-### Desk-net Global Integration
+### Desk-Net Global Integration
 
 It's now possible to use Desk-Net's "global" integration with Livingdocs. This links a Livingdocs document directly to the story without having to set a publication platform. The new integration also provides a more flexible way to synchronise data between Livingdocs and Desk-Net (in both directions). In addition, a way of creating Desk-Net elements for existing Livingdocs documents is provided to ease some real-world workflows.
 
 Please read the [integration guide]({{< ref "/guides/integrations/desknet" >}}) or [migration guide]({{< ref "/guides/integrations/desknet-global-integration-migration" >}}) for further details.
 
 {{< feature-info "Integrations" "server" >}}
-### Migration to iMatrics tag management
+### Migration to iMatrics Tag Management
 
 The tag suggestion feature has been migrated to iMatrics' own tag suggestion functionality. Starting with this release, tag suggestions are created directly within iMatrics. Customers can find the new management interface in the iMatrics webportal.
 
 Check out the [breaking changes]({{< ref "#migrate-imatrics-tag-suggestion-management-fire" >}}) for guidance on migrating your tag suggestions.
 
 {{< feature-info "Media Library" "server" >}}
-### File import via Public API
+### File Import via Public API
 
 For a long time, the Livingdocs Server has supported images and videos import via the Public API. With this release, we also added support for general file imports (e.g. PDF). Now, for all media types, files can be imported into the Livingdocs Media Library from external systems, such as DAMs or similar.
 

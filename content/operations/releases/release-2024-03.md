@@ -73,7 +73,7 @@ livingdocs-server migrate up
 ```
 
 {{< feature-info "Media Library" "server" >}}
-### Strict image validation :fire:
+### Strict Image Validation :fire:
 
 The metadata plugins [`li-image`]({{< ref "reference/document/metadata/plugins/li-image" >}}) and [`li-poster-image`]({{< ref "reference/document/metadata/plugins/li-poster-image" >}}) now require a `mimeType` attribute.
 Image objects always have those attributes, so only tests might need an update to adapt to the new requirement.
@@ -90,7 +90,7 @@ Image objects always have those attributes, so it's most likely just your tests 
 - [Server PR: Extend image structure](https://github.com/livingdocsIO/livingdocs-server/pull/6537)
 
 {{< feature-info "Server Config" "server" >}}
-### `images`, `files` and `videos` configs removed :fire:
+### `images`, `files` and `videos` Configs Removed :fire:
 
 Long-deprecated `images`, `files` and `videos` objects in the [Server config]({{< ref "customising/server-configuration">}}) have been removed.
 They got migrated to `mediaLibrary.images`, `mediaLibrary.files` and `mediaLibrary.videos`, but backwards compatibility was in place for a long time. Please move the properties if you see errors. You can find the documentation at [Media Library]({{< ref "customising/server-configuration/#media-library" >}}).
@@ -105,7 +105,7 @@ Support for `initializeOembedMetadataExtractor()`, previously used to initialize
 - [Editor PR: Removed initializeOembedMetadataExtractor()](https://github.com/livingdocsIO/livingdocs-editor/pull/8074)
 
 {{< feature-info "DisplayFilters" "editor" >}}
-### displayFilters using `li-category` :fire:
+### displayFilters Using `li-category` :fire:
 
 The filter `{filterName: "category"}` is no longer supported starting with `release-2024-03`. Please replace the filter `{filterName: "category"}` in the [displayFilter config]({{< ref "customising/advanced/editor-configuration/display-filter#metadata-filters">}}) with filter `{metadataPropertyName: "category"}` or any other metadata property name of type li-category. This change allows you to use any handle of type `li-category` metadata.
 
@@ -124,7 +124,7 @@ displayFilters: [{metadataPropertyName: 'category'}]
 - [Editor PR: li-integer filter](https://github.com/livingdocsIO/livingdocs-editor/pull/6136)
 
 {{< feature-info "Metadata Plugins" "server" >}}
-### Changes in metadata plugin schemas :fire:
+### Changes in Metadata Plugin Schemas :fire:
 
 The metadata plugin schemas are more strict. The server will throw an error for `uiSchema` errors. And log a deprecation for common misusage. There have been certain cases where `ui.config.label` was defined. Please remove that, replace it with `ui.label`.
 
@@ -175,7 +175,7 @@ The Styleguide endpoint in the Server and the Editor view has been removed. Prev
 - [Editor PR: Remove Styleguide](https://github.com/livingdocsIO/livingdocs-editor/pull/7872)
 
 {{< feature-info "Operations" "server" >}}
-### Postgres v12 support dropped :fire:
+### Postgres v12 Support Dropped :fire:
 
 Postgres v12 support has been dropped and will be end-of-life in November 2024. Please upgrade to Postgres v16.
 
@@ -189,7 +189,7 @@ Postgres v12 support has been dropped and will be end-of-life in November 2024. 
 The `isDefault` property for named crops is deprecated in both `li-image` and `li-named-crops`. It should be removed from the configuration. Since the value had no effect, its removal will not impact any functionality. The configuration will no longer be allowed in `release-2024-09`.
 
 {{< feature-info "Project Configuration" "server"  >}}
-### `defaultComponents` in container directives :warning:
+### `defaultComponents` in Container Directives :warning:
 
 In the release notes for `release-2024-01`, we announced that the behavior for `defaultComponents` in nested containers is going to have a breaking change.
 
@@ -289,7 +289,7 @@ Below is an example of the `publication.update` webhook payload. The `actor` pro
 This feature is opt-in. If no component conditions are set in the document content then all components will be returned in the content. If you disable conditions at a later date the conditions will still be respected to avoid any unwanted/unscheduled data from being returned by the API.
 
 {{< feature-info "Media Library" "server" >}}
-### Media Library validity change events :gift:
+### Media Library Validity Change Events :gift:
 
 There is now a media library scheduler running in the server which will emit `mediaLibraryEntry.active` and `mediaLibraryEntry.invalid` webhook events for values defined in the existing [`li-datetime-validity`]({{< ref "/reference/document/metadata/plugins/li-datetime-validity" >}}) plugin. Schedule jobs are created based on the 'from' and 'to' dates, and once the time is reached we recompute the media library entry state.
 
@@ -353,7 +353,7 @@ The webhook payloads will look similar to the JSON below:
 ```
 
 {{< feature-info "Image storage" "server" >}}
-### Bucket independent image storage format :gift:
+### Bucket Independent Image Storage Format :gift:
 
 That means changes of `documents.selectedImageService` are respected and image urls are changed in real time.
 
@@ -379,7 +379,7 @@ Watch out:
 - ⚠️ If you're still using a static elasticsearch mapping and not the `index: true` options on metadata properties, please add the `key` attribute to the image objects of your Elasticsearch mapping.
 
 {{< feature-info "Webhooks" "server" >}}
-### New webhook conditions `contentType` and `metadataPropertyName` :gift:
+### New Webhook Conditions `contentType` and `metadataPropertyName` :gift:
 
 New webhook conditions `contentType` and `metadataPropertyName` to allow for more fine-grained control when webhooks are triggered. The `contentType` condition allows you to specify which content types will trigger the webhook. The `metadataPropertyName` condition allows you to specify which metadata properties and its value the webhook should be triggered for, `conditions.metadataProperties` can be of any primitive metadata type (e.g. `li-boolean`, `li-text`, `li-integer`, `li-enum`, etc). All `document.*` [webhooks support the new conditions]({{< ref "/reference/webhooks#list-of-available-webhook-events" >}}).
 
@@ -399,7 +399,7 @@ New webhook conditions `contentType` and `metadataPropertyName` to allow for mor
 ```
 
 {{< feature-info "Project Config" "server" >}}
-### Named crops `isDefaultIfSet` configuration :gift:
+### Named Crops `isDefaultIfSet` Configuration :gift:
 
 New [configuration property for named crops]({{< ref "/guides/media-library/media-library-setup#image-directives" >}}) `isDefaultIfSet` has been introduced. It specifies the default crop if the crop is set. As a result, it is rendered as the image preview in the editor. For example, an optional named crop becomes the default if it is set. It overwrites the named crop that has `isDefault: true`.
 
@@ -413,7 +413,7 @@ New [configuration property for named crops]({{< ref "/guides/media-library/medi
 ```
 
 {{< feature-info "Public API" "server" >}}
-### Command API `isPublishedAndHasNoChanges` pre-condition :gift:
+### Command API `isPublishedAndHasNoChanges` Precondition :gift:
 
 New pre-condition `isPublishedAndHasNoChanges` was added to [Command API]({{< ref "reference/public-api/document-command-api" >}}). It checks if the document is published and has no changes. It can be passed as data payload in the `PATCH /api/v1/documents/:id/commands` endpoint. As previous pre-conditions, commands won't be executed if the pre-condition is not met and a 409 error will be returned.
 
@@ -450,12 +450,12 @@ Example request:
 ```
 
 {{< feature-info "Woodwing Integration" "editor" >}}
-### Allow drop from Woodwing on `li-image` metadata :gift:
+### Allow Drop from Woodwing on `li-image` Metadata :gift:
 
 This improvement allows editors to drag images directly from WoodWing Assets into `li-image` metadata fields. No additional configuration is required.
 
 {{< feature-info "Project Configuration" "server" >}}
-### Allow `contentType.defaultComponents` config :gift:
+### Allow `contentType.defaultComponents` Config :gift:
 
 Configuration `contentType.defaultComponents` has been added to the [project configuration]({{< ref "reference/project-config/content-types" >}}). This configuration allows you to define default components for a content type. The default components will be added to the document when the content type is selected. The default components are added to the end of the document.
 

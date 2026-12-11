@@ -59,7 +59,7 @@ header:
 
 ## Highlights
 
-### Document Import between Projects (Drag + Drop)
+### Document Import Between Projects (Drag + Drop)
 
 Allows to export/import a document via drag + drop (only between 2 projects of the same design on the same server). A user can drag a document A in project A onto the dashboard of project B, then the dropped document will be imported.
 
@@ -68,7 +68,7 @@ Allows to export/import a document via drag + drop (only between 2 projects of t
   - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3604)
   - [Documentation](https://github.com/livingdocsIO/documentation/pull/404)
 
-### Comment mentions :tada:
+### Comment Mentions :tada:
 
 Allows to mention another user in the comments. When writing '@' in a comment a user search will appear to select a user to be mentioned. The mentioned user then gets a notification. Check the [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4375) if you want to get some visual impressions.
 
@@ -79,7 +79,7 @@ Important: If you want to use comments mentioning, you have to enable [Notificat
   - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3652)
   - [Documentation](https://github.com/livingdocsIO/documentation/pull/403)
 
-### Composition API (in beta)
+### Composition API (In Beta)
 
 There is a new public api endpoint:
 
@@ -169,7 +169,7 @@ This time we have a rather high amount of breaking changes, therefore we grouped
 
 ### Pre Deployment :fire:
 
-#### Migrate firstPublicationDate to documents table (pre deployment) :fire:
+#### Migrate firstPublicationDate to Documents Table (Pre Deployment) :fire:
 
 In order for a delivery to know when a document was first published, we want to provide the firstPublicationDate when a Publication is fetched from the Public API. To be able to fullfill that goal we need a db migration.
 
@@ -177,7 +177,7 @@ For productive systems please run a manual migration using `node ./node_modules/
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3505)
 
-#### Move metadata id's (pre deployment) :fire:
+#### Move Metadata IDs (Pre-Deployment) :fire:
 
 Tidy-up after populating `document_revisions.metadata_id` as part of the `firstPublicationDate` feature in [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3505)
 
@@ -187,7 +187,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3
 
 ### Main :fire:
 
-#### Migrate the database
+#### Migrate the Database
 
 It's a simple/fast migration with no expected data losses.
 
@@ -203,13 +203,13 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-#### Drop Node 12 support :fire:
+#### Drop Node 12 Support :fire:
 
 - :fire: Upgrade to npm v7
 - :fire: Drop node `v12`. Only node `v14` and `v16` are supported from now on.
 - 🛡️ Run the process as non-root user in production
 
-##### Migration Howto (node 16)
+##### Migration Howto (Node 16)
 
 - Change the content of the `.nvmrc` in your project root to `16`
 - Change the `engines.node` declaration in the `package.json` to `>=16`
@@ -237,7 +237,7 @@ body: {
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3681)
 
-#### Remove set() hook for metadata plugins :fire:
+#### Remove set() Hook for Metadata Plugins :fire:
 
 :fire: Remove `set()` hook for metadata plugins. Use `onUpdate()` instead.
 
@@ -296,7 +296,7 @@ References:
 
 ### Configs :fire:
 
-#### Remove editor configs :fire:
+#### Remove Editor Configs :fire:
 
 - 🔥 Removed editor config `supportedBrowsers`. No replacement is provided for now. If you really need one, talk to us.
 - 🔥 Removed editor config `sidePanelBehaviour`. The main navigation opens/closes on click (by ignoring double-clicks). The possibility to activate open/close on mouseenter (hover) is removed.
@@ -508,7 +508,7 @@ References:
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3596)
 - [Documentation](https://github.com/livingdocsIO/livingdocs-editor/pull/4336)
 
-#### Media Library - Add Version property
+#### Media Library - Add Version Property
 
 References:
 
@@ -547,7 +547,7 @@ References:
 
 ## Other Changes
 
-#### Opt-In for Vue based metadata form rendering (support us!)
+#### Opt-In for Vue Based Metadata Form Rendering (Support Us!)
 
 When you opt-in by setting the editor config to `metadata.useVueBasedFormRendering: true`, all Metadata Forms are rendered using a Vue based rendering. For any properties/forms without a Vue component, the Angular component is rendered. This is also how custom metadata plugins using angular forms is supported.
 

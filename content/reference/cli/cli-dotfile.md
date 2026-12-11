@@ -1,5 +1,5 @@
 ---
-title: CLI dotfile
+title: CLI Dotfile
 description: How to configure the CLI using a .livingdocs-cli config file
 weight: 2
 menus:
@@ -7,7 +7,7 @@ menus:
     parent: CLI
 ---
 
-## Set up a CLI dotfile
+## Set Up a CLI Dotfile
 
 In case you are working with multiple projects and/or environments it becomes
 cumbersome to set tokens, hosts and other params.
@@ -18,7 +18,7 @@ using e.g. the `LI_TOKEN` environment variable.
 
 The dotfile's format is YAML (and thus JSON works as well). And the CLI will look for the dotfile in the current working directory.
 
-## Example: Multiple environments
+## Example: Multiple Environments
 
 `.livingdocs-cli` file in the root of your working directory:
 
@@ -84,7 +84,7 @@ npx livingdocs-cli project-config:download -e development
 npx livingdocs-cli project-config:download -e st
 ```
 
-## Example: Multiple projects & environments
+## Example: Multiple Projects & Environments
 
 `.livingdocs-cli` file in the root of your working directory:
 

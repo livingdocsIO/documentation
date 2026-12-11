@@ -79,17 +79,17 @@ To learn about the necessary actions to update Livingdocs to `release-2026-01`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
 No migrations are required for this release.
 
-### After the deployment
+### After the Deployment
 
 Run the one-time script `livingdocs-server release-2026-01-set-flag-for-revoked-media-with-deleted-assets`. This script should run quite quickly as it only processes revoked media library entries. It loops through the entries and checks whether the asset still exists in storage. If the asset has been deleted (which was the old behaviour) it sets a state property which is used to prevent the media library entry from being restored (unrevoked). It's important to do this now, even if you have not set `use2025Behavior: true` in the server config, because without running it users will be able to restore entries which no longer have assets and will therefore display broken images. For future revoke events the flag will automatically be set to the correct value from this release onwards.
 
@@ -99,11 +99,11 @@ No rollback steps are required for this release.
 
 ## Breaking Changes :fire:
 
-### Drop support for Node v20 :fire:
+### Drop Support for Node v20 :fire:
 
 Node versions below 22.17.1 are no longer supported. Node 20 will stop being maintained on 30 April 2026. Please upgrade to at least the latest versions of `livingdocs/server-base:22` and `livingdocs/editor-base:22`, or preferably to `livingdocs/server-base:24` and `livingdocs/editor-base:24`.
 
-### Drop support for Postgres v13 :fire:
+### Drop Support for Postgres v13 :fire:
 
 Postgres versions below 14 are no longer supported. Postgres 13 stopped being maintained on 13 November 2025. Please upgrade to at least Postgres 14, or preferably to Postgres 18.
 
@@ -214,7 +214,7 @@ More details can be found in the documentation:
 2. [Publication Index > Metadata Plugins]({{< ref "/guides/search/publication-index/#metadata-plugins" >}})
 3. [Create your own Metadata Plugin]({{< ref "/guides/documents/metadata/metadata-examples/#example-2-create-your-own-metadata-plugin" >}})
 
-### Deprecate various search schema properties :hourglass:
+### Deprecate Various Search Schema Properties :hourglass:
 
 The following server config properties are deprecated and will be removed in release-2026-07:
 
@@ -280,7 +280,7 @@ Customers can now create an unlimited number of Media Libraries.
 These are configured in the same way as other custom dashboards.
 Base Filters, Display Filters, and a reference to an existing Card Configuration are now defined centrally, rather than on the media type.
 
-#### How to configure a Media Library Dashboard to be available in the main navigation?
+#### How to Configure a Media Library Dashboard to Be Available in the Main Navigation?
 
 First, create a new Media Library Dashboard.
 You can find detailed instructions in the [Media Library Dashboard Configuration guide]({{< ref "/guides/media-library/media-library-setup/index#media-library-dashboard-configuration" >}}).
@@ -292,7 +292,7 @@ If at least one Media Library Dashboard is configured, this navigation entry wil
 
 When opening a Media Library Dashboard from the main navigation, and multiple mediaTypes are available, a dialog will prompt the user to select the desired media type.
 
-#### How to configure a specific Media Library Dashboard for the document editor?
+#### How to Configure a Specific Media Library Dashboard for the Document Editor?
 
 To define which Media Library Dashboard is available in the document editor—either in the side panel or in a modal dialog, you can reference its handle in the content type configuration for images, videos, or files using `useDashboard`.
 Learn how to configure this setting [here]({{< ref "/reference/project-config/content-types#usedashboard" >}}).

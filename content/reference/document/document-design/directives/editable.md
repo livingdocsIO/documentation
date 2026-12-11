@@ -48,7 +48,7 @@ These options also control which toolbar buttons are shown when a user selects t
 - `tagAllowlist`: Only allows selected tags in the content, e.g. `"tagAllowlist": ['a', 'em']` would only allow a and em tags, but would remove e.g. a strong tag.
 - `tagDenylist`: Removes certain tags from the content, e.g. `"tagDenylist": ['a']` would remove all `<a>` tags.
 
-### Character length
+### Character Length
 
 When a value is specified for at least one of the four character length properties the editor will display an inline counter just below the directive, and a panel in the sidebar. The editor will still save the document if requirements are not met, but publishing will not be possible until the `minLength` and `maxLength` requirements are satisfied. Any combination of these four properties can be used, but there values should be in an order where `minLength <= recommendedMinLength <= recommendedMaxLength <= maxLength`.
 

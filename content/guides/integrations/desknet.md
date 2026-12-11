@@ -17,7 +17,7 @@ See the [Desk-Net Platform Integration]({{< ref "/guides/integrations/desknet-le
 
 The [Global Export Integration (Webhooks)](https://support.desk-net.com/hc/en-us/articles/5288027432860-Global-Export-Integration-Webhooks) feature must be enabled by Desk-Net for your organisation before you can use it with Livingdocs. You will need to provide a URL and a token. The base URL should be `https://<livingdocs-server>/api/{{< api-version >}}/desknet`. The token can be generated from the Api Clients page within the Project Admin section of the editor. The Desk-Net integration scope must be selected (no other scope is necessary).
 
-### Server config
+### Server Config
 
 To setup the Livingdocs server the server config needs to be updated to enable Desk-Net:
 
@@ -41,7 +41,7 @@ It's also possible to prevent the hooks from being registered to reduce side eff
 Please be aware that the global integration uses `integrations.desknet`, and not `desknet` which the legacy platform integration uses.
 {{< /info >}}
 
-### Project config
+### Project Config
 
 In the project config you will also need to enable the integration and configure the required `credentials`. For more information on how to use secrets, please check [Project Secrets]({{< ref "/guides/setup/project-secrets" >}}). The remainder of the config properties are used to reference the Desk-Net functions required for your workflows.
 
@@ -89,7 +89,7 @@ Along with the project-level config you will also need to register the [`li-desk
 Please be aware that the global integration uses `settings.integrations.desknet`, and not `settings.desknet` which the legacy platform integration uses.
 {{< /info >}}
 
-### Register functions
+### Register Functions
 
 Once your configs are setup you can register the Desk-Net functions. All of the functions are optional, so you can simply configure the ones you need for your integration workflow.
 

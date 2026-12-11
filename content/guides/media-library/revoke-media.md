@@ -17,7 +17,7 @@ To be as flexible as possible we have provided a server event and a webhook, bot
 
 ## Example
 
-### Imgix cache purge
+### Imgix Cache Purge
 
 As is common for many content delivery networks (CDN), Imgix will cache your source image for up to one year on its own servers.
 After the Livingdocs server deletes the asset from storage it could still take days, weeks or even months before the image is removed from the CDN.

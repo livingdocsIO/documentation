@@ -27,7 +27,7 @@ Example article path: `mynews.com/economics/domestic/an-seo-slug-123`
 Articles will always contain the document id in the path (123 in the example above).
 Pages have to be resolved by the Livingdocs routing system.
 
-## Setting up Categories
+## Setting Up Categories
 
 In order to setup categories over the UI, simply navigate to your "Project Setup", select
 "Categories / Routing" from the sidebar and click the "Setup Categories" button.
@@ -47,7 +47,7 @@ combination. You can of course customize the metadata plugins to:
 The UI allows you to do all of those things over the "Project Setup" screens in particular the subsections
 for the specific content-types.
 
-## Querying categories and resolving routes
+## Querying Categories and Resolving Routes
 
 Route resolving is used if you want your delivery to know the document after a given route, e.g. when a ready puts in
 a link directly in the browser's address bar. Refer to the [Public API]({{< ref "/reference/public-api" >}}) documentation for correct use.

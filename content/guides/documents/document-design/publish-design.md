@@ -19,7 +19,7 @@ In order to upload designs to Livingdocs you need the `livingdocs-manager` (shor
 npm install -g livingdocs-manager
 ```
 
-## Upload the design
+## Upload the Design
 
 Publish and set the new design with ldm and follow the instructions:
 
@@ -35,7 +35,7 @@ Note: `{designName}` and `{x.y.z}` can be found in `src/config.json`
 
 If there are existing designs on your target server, make sure to use a unique name.
 
-## Activate the design
+## Activate the Design
 
 After uploading, the design is not automatically active. You first need to add it for your channels:
 

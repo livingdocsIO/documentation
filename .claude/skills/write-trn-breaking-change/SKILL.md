@@ -9,7 +9,7 @@ Breaking changes are the most upgrade-critical section of the TRN. Each entry mu
 
 This skill is the **workflow**. The entry's shape, tone, and rules live in `.claude/trn-format-reference.md`, which is the source of truth — read it before drafting and follow it rather than relying on memory.
 
-## Step 1: Gather inputs
+## Step 1: Gather Inputs
 
 Ask **one question at a time** — wait for each answer before asking the next:
 
@@ -19,7 +19,7 @@ Ask **one question at a time** — wait for each answer before asking the next:
 4. **Notion requirement URL** — original requirement page (if available). Say "no" to skip.
 5. **Additional context** — free-form notes from the developer about the breaking change. Optional.
 
-## Step 2: Read the sources
+## Step 2: Read the Sources
 
 - Fetch each GitHub PR: title, description, linked issues, code diff. Pay attention to:
   - Which config properties, API endpoints, or source-level imports are affected.
@@ -29,13 +29,13 @@ Ask **one question at a time** — wait for each answer before asking the next:
 - **Check earlier releases for a matching deprecation.** Most breaking changes that remove a property, API, or behaviour were first announced as a deprecation in an earlier release — typically around three releases earlier, though this is not guaranteed. Look under `## Deprecations :warning:` in the earlier `content/operations/releases/release-YYYY-MM.md` files. If you find one, its prose, Detect, and Fix are a strong starting point — adapt them rather than writing from scratch. Still review it end to end: details may have changed between the deprecation announcement and the actual removal, and the deprecation entry may have surfaced edge cases worth carrying over.
 - Read the existing `## Breaking Changes :fire:` section in `content/operations/releases/<release-identifier>.md` to calibrate tone and to confirm the change isn't already documented.
 
-## Step 3: Write the breaking change entry
+## Step 3: Write the Breaking Change Entry
 
-Write the entry following the **Breaking Change entry shape** and its **Rules** in `.claude/trn-format-reference.md` — the source of truth for the title, the `**Code:**` or `**Codes:**` line, the concise prose intro with before/after, the greppable `Detect`, and the `Fix`. Read it now rather than restating it here.
+Write the entry following the **Breaking Change Entry Shape** and its **Rules** in `.claude/trn-format-reference.md` — the source of truth for the title, the `**Code:**` or `**Codes:**` line, the concise prose intro with before/after, the greppable `Detect`, and the `Fix`. Read it now rather than restating it here.
 
 Skill-specific note: if you adapted an earlier deprecation entry (Step 2), carry over its still-accurate detail and update whatever changed between the deprecation and the removal.
 
-## Step 4: Ask for feedback
+## Step 4: Ask for Feedback
 
 Show the draft to the developer:
 
@@ -43,20 +43,20 @@ Show the draft to the developer:
 
 Apply any requested changes. If the developer flags the entry as a deprecation rather than a breaking change, switch to the `write-trn-deprecation` skill instead.
 
-## Step 5: Insert into the release notes file
+## Step 5: Insert into the Release Notes File
 
 1. Open `content/operations/releases/<release-identifier>.md`.
 2. Locate `## Breaking Changes :fire:`.
 3. Append the entry at the end of that section, before the next `##` heading.
 4. Save and confirm to the developer.
 
-## Step 6: Propose reference doc changes
+## Step 6: Propose Reference Doc Changes
 
 1. Search `content/` for the key names in Detect, not the dot paths, leaving out `content/operations/releases/`.
 2. For each hit, propose a change: a marker, a rewrite, or removing the line. Also correct text that is no longer true after the change, such as a stated default. Mark the way existing pages do, e.g. `// {{< removed-in "release-YYYY-MM" >}}` in a code block, directly above the key and below its description. Replace the marker the deprecation left, including its "Will be removed in …" sentence. Keep a hint at the replacement if the old marker had one.
 3. Show the developer the hits and your proposals next to the entry, and apply only the ones they confirm.
 
-## Step 7: Sanity-check after insertion
+## Step 7: Sanity-Check After Insertion
 
 Verify the finished entry against the **Rules** in `.claude/trn-format-reference.md` (icon-free `###` heading, `**Code:**` or `**Codes:**` line with codes verbatim from the source, greppable Detect, both Detect and Fix present, no extra `####` sub-headings). Then confirm the insertion itself: the entry sits inside `## Breaking Changes :fire:`, before the next `##` heading.
 

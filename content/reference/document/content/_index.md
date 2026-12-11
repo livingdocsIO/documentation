@@ -87,7 +87,7 @@ Livingdocs uses a structured JSON (see above) as its document format. There are 
 
 The rendering works by iterating over the list of components (document JSON), for each component getting the respective HTML component template from the design JSON, filling in the content from the document to the template and repeat, ultimately stitching together all HTML component templates to form a complete document.
 
-### How we fit to the web ecosystem
+### How We Fit to the Web Ecosystem
 
 A Livingdocs document is an abstract representation of an HTML document. It's structure is inspired by [web components](http://www.w3.org/TR/components-intro/), which is a set of working draft documents at the W3C with the aim to leverage reusable components for the Web platform.
 

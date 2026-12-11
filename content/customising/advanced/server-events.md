@@ -11,7 +11,7 @@ menus:
 
 The events API is Livingdocs's implementation of the publish/subscribe pattern. This allows you to send messages back and forth between features or to listen for events from the core features. Events are fire and forget thus it is possible that some calls might be lost (e.g. when there is a connection outage). If you need reliable transaction-like hooks, see [the hooks feature]({{< ref "/customising/server/server-hooks" >}}).
 
-## Requiring events from the li-server
+## Requiring Events from the li-server
 
 Example:
 
@@ -21,7 +21,7 @@ const liServer = require('@livingdocs/server')(config)
 liServer.events.subscribe('document.update', console.log)
 ```
 
-## Event firing: `notify`
+## Event Firing: `notify`
 
 ```js
 events.notify(event, message)
@@ -32,7 +32,7 @@ events.notify(event, message)
 
 The events.notify() methods emits a named event alongside a message object.
 
-## Event subscription: `subscribe`
+## Event Subscription: `subscribe`
 
 ```js
 events.subscribe(event, listener)
@@ -43,7 +43,7 @@ events.subscribe(event, listener)
 
 The events.subscribe() method adds a listener that gets called each time the event is fired.
 
-## Event unsubscription: `unsubscribe`
+## Event Unsubscription: `unsubscribe`
 
 ```js
 events.unsubscribe(event, listener)
@@ -54,7 +54,7 @@ events.unsubscribe(event, listener)
 
 The events.unsubscribe() method removes the listener that was called each time the event was fired.
 
-## Events unsubscription: `unsubscribeAll`
+## Events Unsubscription: `unsubscribeAll`
 
 ```js
 events.unsubscribeAll()
@@ -62,7 +62,7 @@ events.unsubscribeAll()
 
 The events.unsubscribeAll() method removes all listeners.
 
-## Event subscribers: `subscribers`
+## Event Subscribers: `subscribers`
 
 ```js
 events.subscribers(event)

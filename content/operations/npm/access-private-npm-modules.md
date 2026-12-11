@@ -1,13 +1,13 @@
 ---
-title: Access @livingdocs organisation on NPM
+title: Access @livingdocs Organisation on NPM
 hideSectionTeaser: true
 ---
 
-## NPM tokens
+## NPM Tokens
 
 To access private packages, you need a read access token. You can find a pre-generated tokens with read access in the **secrets**
 
-## Access tokens
+## Access Tokens
 
 For **private repositories**, we add the read-only token to the `.npmrc` under source control.
 

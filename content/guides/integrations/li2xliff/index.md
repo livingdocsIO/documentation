@@ -1,5 +1,5 @@
 ---
-title: Assisted translation with CAT tool
+title: Assisted Translation with CAT Tool
 description: Configure our li2xliff library to send Livingdocs content to CAT tools
 weight: 14
 ---

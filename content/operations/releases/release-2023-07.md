@@ -69,7 +69,7 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-### Drop support for Node v16
+### Drop Support for Node v16
 
 🔥 Drop support for Node 16 as it will reach End-of-life in September, use Node v20 instead.
 
@@ -86,7 +86,7 @@ Please also make sure that `document.title` is no longer accessed in custom code
 - [Server: Remove `useAsTitle`](https://github.com/livingdocsIO/livingdocs-server/pull/5763)
 - [Editor: Remove `useAsTitle`](https://github.com/livingdocsIO/livingdocs-editor/pull/6949)
 
-### Rename searchPublications property `conditions` to `filters`
+### Rename searchPublications Property `conditions` to `filters`
 
 🔥 Rename `conditions` property to `filters`
 When calling `searchManager.searchPublications()` directly, and providing the new `conditions` property in the first argument, please rename that property to `filters`.
@@ -95,7 +95,7 @@ This rename is part of the refactor done for the new [Search DSL](#search-dsl).
 
 - [Rename `searchPublications()` property `conditions` to `filters`](https://github.com/livingdocsIO/livingdocs-server/pull/5744)
 
-### Rename searchPublications property `filters` to `legacyFilters`
+### Rename searchPublications Property `filters` to `legacyFilters`
 
 🔥 Rename `filters` property to `legacyFilters`
 When calling `searchManager.searchPublications()` directly, and providing the new `conditions` property in the first argument, please rename the property to `legacyFilters` for a quick backwards compatibility fix.
@@ -110,19 +110,19 @@ You can find more information in [Import API documentation]({{< ref "/customisin
 
 - [Remove seed API](https://github.com/livingdocsIO/livingdocs-server/pull/5767)
 
-### Removal Proposals feature
+### Removal Proposals Feature
 
 🔥 Features wasn't in use an didn't cover any use case.
 
 - [Remove proposals feature](https://github.com/livingdocsIO/livingdocs-editor/pull/6910)
 
-### Removal Cache feature
+### Removal Cache Feature
 
 🔥 Features wasn't in use an didn't cover any use case.
 
 - [Remove `li-cache` feature](https://github.com/livingdocsIO/livingdocs-server/pull/5751)
 
-### Removal `liImageProxy` feature
+### Removal `liImageProxy` Feature
 
 🔥 Features wasn't in use an didn't cover any use case. If you were still using it, you should use imgix or another Image Service provider instead. [More information]({{< ref "/guides/media-library/image-services.md" >}}).
 
@@ -130,7 +130,7 @@ You can find more information in [Import API documentation]({{< ref "/customisin
 
 ## Deprecations
 
-### `searchPublications()` property `legacyFilters`
+### `searchPublications()` Property `legacyFilters`
 
 The `legacyFilters` property (previously named `filters`) of the first argument passed to `searchManager.searchPublications()` has been deprecated, and will be removed in `release-2023-09`.
 This only exists to provide a bit of additional time to migrate any queries to the new [Search DSL](#search-dsl).
@@ -141,7 +141,7 @@ Preview API is deprecated and removed with `release-2023-09`: `previewApi.regist
 
 ## APIs :gift:
 
-### Add Api endpoint for incoming references for drafts
+### Add API Endpoint for Incoming References for Drafts
 
 New draft endpoint for incoming document references: `/drafts/:documentId/incomingDocumentReferences`. Needs `public-api:drafts:read privileges`. [Learn more]({{< ref "/reference/public-api/drafts/incoming-references" >}})
 
@@ -211,7 +211,7 @@ For a business level explanation of the new features please check [July Release 
 - [Support significantPublicationDate on document import](#support-significantpublicationdate-on-document-import)
 - [Copy Target Icon and Label Config](#copy-target-icon-and-label-config)
 
-### Display Filters ListV2 with OR combination
+### Display Filters ListV2 with OR Combination
 
 The Filters ListV2 have been extended to support multiple selections. The selected values are `OR` combined in the search query. [Learn more]({{< ref "/guides/editor/custom-dashboard-filters/index.md#example-multi-value-filter" >}})
 
@@ -326,7 +326,7 @@ By default all metadata properties in a custom metadata mapping are included. So
 
 Additionally we have a new `index: true` configuration [within the metadata property declaration]({{< ref "/guides/search/publication-index#metadata-plugins" >}}) to support automatic indexing without causing elasticsearch mapping conflicts. We advise to this new attribute instead of a static mapping.
 
-### Translatable li-tree plugin
+### Translatable li-tree Plugin
 
 li-tree plugin has new config `multilang` to support multiple languages on items: [Learn more]({{< ref "/reference/document/metadata/plugins/li-tree" >}})
 
@@ -346,7 +346,7 @@ metadata: [
 ]
 ```
 
-### UI and label config multi-language support
+### UI and Label Config Multi-Language Support
 
 With this release, we introduced multi-language support for the UI and label config. Currently we support English and German as UI languages: [Learn more]({{< ref "/guides/editor/multi-language-ui/index.md" >}})
 
@@ -375,7 +375,7 @@ metadata: [
 ]
 ```
 
-### Support significantPublicationDate on document import
+### Support significantPublicationDate on Document Import
 
 Property `significantPublicationDate` sets a date which deliveries can display to viewers: [Learn more]({{< ref "/reference/public-api/imports/documents.md" >}})
 

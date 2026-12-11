@@ -105,7 +105,7 @@ This are all available `queryTypes` which can be used to form a filter query.
 
 ## Filter Query Examples
 
-#### Example 1 - filter by documentType
+#### Example 1 - Filter by documentType
 
 ```js
 baseFilters: [{type: 'documentType', value: 'article'}]
@@ -113,7 +113,7 @@ baseFilters: [{type: 'documentType', value: 'article'}]
 
 This would reduce the search to only articles (no pages).
 
-#### Example 2 - filter by metadata with key/value
+#### Example 2 - Filter by Metadata with key/value
 
 ```js
 baseFilters: [{type: 'metadata', key: 'foo', value: 'bar'}]
@@ -121,7 +121,7 @@ baseFilters: [{type: 'metadata', key: 'foo', value: 'bar'}]
 
 This would filter for only documents that have the value `bar` in the metadata field `foo`. You have to make sure that `foo` is an indexed metadata field.
 
-#### Example 3 - filter by metadata with objects
+#### Example 3 - Filter by Metadata with Objects
 
 ```js
 defaultQueries: [{type: 'metadata', key: 'author.reference.id', value: 42}]
@@ -144,7 +144,7 @@ More complex metadata fields are indexed as an object (instead of key/value). In
 
 This example would filter documents that have the value `42` in the metadata field `author` with propreties `reference.id`. You have to make sure that `author` is an indexed metadata field.
 
-#### Example 4 - filter by task
+#### Example 4 - Filter by Task
 
 ```
 defaultQueries: [
@@ -154,7 +154,7 @@ defaultQueries: [
 
 This would filter for only documents that have had a successful proofreading. The core only exposes the `proofreading` task, but you can define your own custom tasks. The values are `todo`, `doing`, `done` for the 3 states that a task can have.
 
-#### Example 5 - filter by metadata with dataType keyword for mediaIndex
+#### Example 5 - Filter by Metadata with dataType Keyword for mediaIndex
 
 ```js
 baseFilters: [{type: 'metadata', key: 'transformed', value: true, dataType: 'boolean'}]

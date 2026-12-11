@@ -199,7 +199,7 @@ module.exports = {
 }
 ```
 
-### IPTC extraction
+### IPTC Extraction
 
 Since many image files (especially those you get from image agencies) hold metadata defined by the IPTC standard, you want to configure extraction for certain metadata fields, so your users don't have to manually type them.
 You do this by adding the `exifExtraction` property to the `mediaType`. See [the list of all IPTC fields]({{< ref "/reference/project-config/media-types.md#exif-extraction" >}}) and how to configure them.
@@ -285,7 +285,7 @@ Each Named Crop sets `imageRatios`, `recommendedRatios`, or both:
 
 `minRatio`, `maxRatio` and `minResolution` limit every choice, including "Original" and "Free".
 
-#### Named Crops without ratios
+#### Named Crops Without Ratios
 
 {{< added-in "release-2026-11" >}} A Named Crop with neither `imageRatios` nor `recommendedRatios` behaves like a crop with `recommendedRatios` but without presets. The automatic crop is the uncropped original image, and the crop tool offers "Original" and "Free". `minRatio` and `maxRatio` still apply. If the original ratio is outside that range, the automatic crop is the largest centered crop at the nearest allowed ratio. This applies to images in documents and to `li-image` metadata.
 
@@ -519,7 +519,7 @@ Images stored with this metadata plugin will contain one crop in the aspect rati
 
 Poster Images are stored withing the Media Library as images when uploaded through the poster image metadata plugin or a frame of the video is selected. You probably want to configure a separate `mediaType` for these, since there are different requirements to the metadata.
 
-#### mediaType for the images
+#### mediaType for the Images
 
 Don't forget to add this the the `mediaTypes` in your [project config]({{< ref "/reference/project-config" >}}).
 
@@ -540,7 +540,7 @@ module.exports = {
 }
 ```
 
-#### Media Library Dashboard for poster images
+#### Media Library Dashboard for Poster Images
 
 Add a Media Library Dashboard that lists only the poster images, and add a `mediaType` base filter to your other image dashboards, so that poster images don't show up there.
 
@@ -560,7 +560,7 @@ dashboards: [
 ]
 ```
 
-#### li-poster-image metadata plugin
+#### li-poster-image Metadata Plugin
 
 Now you can add the `li-poster-image` metadata plugin to your video `mediaType`:
 
@@ -601,7 +601,7 @@ Initial state:
 After transcoding:
 {{< img src="transcoding-state-done.png" alt="Final transcoding state" >}}
 
-#### li-transcoding-state metadata plugin
+#### li-transcoding-state Metadata Plugin
 
 Add the `li-transcoding-state` metadata plugin to your video `mediaType`:
 
@@ -622,7 +622,7 @@ module.exports = {
 }
 ```
 
-#### Transcoding Service implementation
+#### Transcoding Service Implementation
 
 An external transcoding service can be connected to Livingdocs as follows:
 
@@ -766,7 +766,7 @@ module.exports = {
 }
 ```
 
-### Translatable metadata properties
+### Translatable Metadata Properties
 
 Now you can configure any metadata property in a `mediaType` to be translatable by the user like this:
 
@@ -783,7 +783,7 @@ module.exports = {
 }
 ```
 
-### Translatable assets (image/video/file)
+### Translatable Assets (image/video/file)
 
 If you want to allow users to define different assets per language on a Media Library entry, you have to specifically allow this per `mediaType` like this:
 
@@ -816,7 +816,7 @@ Customers need to keep track of where and when an image was published for legal 
 
 The Usage Log feature is only available when `use2025Behavior` has been enabled. Please read the [2025 Behavior Guide]({{< ref "/guides/media-library/2025-behavior" >}}) if you haven't enabled the new functionality yet.
 
-### Enabling the Usage Log feature
+### Enabling the Usage Log Feature
 
 Define at least one purpose in the `projectConfig.mediaCenter.usagePurposes` array to enable the feature for all media types in the project.
 
@@ -852,7 +852,7 @@ The purposes are displayed to a user when creating or updating a usage log entry
 
 Usage log purposes can be flagged as internal. When the `internal` property is set to `true` it prevents a user from creating, updating or deleting entries for the purpose within the editor. A read-only entry will still be visible within the UI. This is intended for purposes whose entries are created automatically on publish through a [`recordUsageLogEntry` function]({{< ref "#generating-usage-log-entries-on-publish" >}}).
 
-### Searching by usage log details
+### Searching by Usage Log Details
 
 {{< added-in "release-2026-09" block >}}
 
@@ -934,7 +934,7 @@ baseFilters: [
 ]
 ```
 
-### Creating usage log dashboards
+### Creating Usage Log Dashboards
 
 It's possible to define dashboards which provide an easy way to review incomplete entries:
 
@@ -967,7 +967,7 @@ It's possible to define dashboards which provide an easy way to review incomplet
 
 As usual, add a dashboard entry to `mainNavigation` which points to the handle defined and assign this to the correct position within `mainNavigationGroups`.
 
-### Custom usage log display filter
+### Custom Usage Log Display Filter
 
 Another option to see media library entries with pending usage logs is to create a display filter which can be added to an existing media library dashboard:
 
@@ -1028,7 +1028,7 @@ Internal-purpose entries, which are otherwise read-only, can still be edited for
 
 The flag can also be set automatically on publish from a license profile's `billingMode`. See [Usage Log and Billing]({{< ref "/guides/media-library/license-profiles/#usage-log-and-billing" >}}) in the License Profiles guide.
 
-### Filtering by billing date
+### Filtering by Billing Date
 
 {{< added-in "release-2026-07" block >}}
 
@@ -1060,7 +1060,7 @@ Add the filters to a media library dashboard:
 }
 ```
 
-### Exporting dashboard results
+### Exporting Dashboard Results
 
 {{< added-in "release-2026-07" block >}}
 
@@ -1068,15 +1068,15 @@ A media library dashboard can render an export button that runs the dashboard's 
 
 Configure the export flow and register its function as described in [Media Library Dashboard Export Flows]({{< ref "/reference/project-config/editor-settings/#export-flows" >}}).
 
-### Recording usage log entries
+### Recording Usage Log Entries
 
 A usage log entry can be created two ways: by hand in the editor, or automatically when a document is published.
 
-#### Adding usage log entries manually
+#### Adding Usage Log Entries Manually
 
 Editors add and edit usage log entries directly on a media library entry. They pick a purpose, fill in its `paramsSchema` fields, and set the publication date, a URL and the state (pending or confirmed). Purposes flagged as `internal` are read-only and cannot be added or edited by hand.
 
-#### Generating usage log entries on publish
+#### Generating Usage Log Entries on Publish
 
 {{< info >}}
 The previous approach, a `mediaLibraryApi.addUsageLogEntriesForMediaInDocument()` call in a post publish hook, is no longer recommended. It does not integrate out of the box with license profiles. Generate usage log entries automatically on publish as described below instead.

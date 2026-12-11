@@ -75,15 +75,15 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-### Drop support for node v14
+### Drop Support for Node v14
 
 🔥 Drop support for node 14, use node v18 instead.
 
-### Drop support for Redis < v6.2
+### Drop Support for Redis < v6.2
 
 🔥 The minimal required Redis version is v6.2.
 
-### Upgrade to elasticsearch client v8
+### Upgrade to Elasticsearch Client v8
 
 🔥 The response structure changed in the new client. If you have custom code that accesses elasticsearch, you'll need to update it accordingly:
 
@@ -110,7 +110,7 @@ Please see the examples of elasticsearch how to use it: https://www.elastic.co/g
   },
 ```
 
-### Stricter search queries
+### Stricter Search Queries
 
 - 🔥 Filters on unavailable properties throw an error.
 - 🔥 Elasticsearch `exists` queries on objects not supported anymore. Please use a specific sub-property instead.
@@ -130,19 +130,19 @@ Please see the examples of elasticsearch how to use it: https://www.elastic.co/g
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5000)
 
-### Don't expose error_details in 5xx response
+### Don't Expose error_details in 5xx Response
 
 🔥 5XX responses will no longer contain `body.error_details` object, still the whole error response will be logged.
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4988)
 
-### Remove metadata plugin li-media-language
+### Remove Metadata Plugin li-media-language
 
 🔥 Remove metadata plugin `li-media-language`, use `li-metadata-translations` instead.
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4899)
 
-### Remove deprecated document.path
+### Remove Deprecated document.path
 
 Since a long time we deprecated the DB property `documents.path`, because there is no real feature behind that property.
 
@@ -151,7 +151,7 @@ Since a long time we deprecated the DB property `documents.path`, because there 
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5001)
 
-### Support removal of metadata properties by assigning null
+### Support Removal of Metadata Properties by Assigning null
 
 🔥 Before this change, assigning null values resulted in a metadata schema error.
 Now it's accepted and it removes the metadata property. Therefore it's not possible anymore to save the value null as metadata property value.
@@ -171,7 +171,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/5017)
 
-### Fix firstPublicationDate to documents table (Post Deployment) :fire:
+### Fix firstPublicationDate to Documents Table (Post Deployment) :fire:
 
 This script was backported to release-2022-11, so it has been added again for release-2023-01 in case anyone missed it. If you already ran the script with the previous release upgrade you do not need to run it again.
 

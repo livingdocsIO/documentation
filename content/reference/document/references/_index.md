@@ -14,11 +14,11 @@ To find _incoming_ references, which point to the document or media library entr
 
 ## Examples
 
-### Within document content
+### Within Document Content
 
 References extracted from the content of a document provide details of the item they are referencing (`id` and `type`) along with contextual information to help locate the reference within the document.
 
-#### Include directive params
+#### Include Directive Params
 
 ```js
 {
@@ -33,7 +33,7 @@ References extracted from the content of a document provide details of the item 
 }
 ```
 
-#### Include directive override
+#### Include Directive Override
 
 ```js
 {
@@ -75,7 +75,7 @@ References extracted from the content of a document provide details of the item 
 }
 ```
 
-#### Inline link
+#### Inline Link
 
 ```js
 {
@@ -88,7 +88,7 @@ References extracted from the content of a document provide details of the item 
 }
 ```
 
-### Within metadata
+### Within Metadata
 
 References extracted from the metadata of a document or media library entry also provide details of the item they are referencing (`id` and `type`), but only require simple contextual information (`location: 'metadata'` and `propertyName`) to help locate the reference.
 

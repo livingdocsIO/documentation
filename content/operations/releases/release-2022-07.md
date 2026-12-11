@@ -165,7 +165,7 @@ We added new oEmbed include services for Facebook, Instagram, Spotify, Datawrapp
 
 ## Breaking Changes :fire:
 
-### Migrate the database :fire:
+### Migrate the Database :fire:
 
 It's a simple/fast migration with no expected data losses.
 
@@ -175,13 +175,13 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-### Drop Postgres 10 support :fire:
+### Drop Postgres 10 Support :fire:
 
 🔥 Drop Postgres 10 support
 
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4541)
 
-### Remove Component Library and ContentType config UI :fire:
+### Remove Component Library and ContentType Config UI :fire:
 
 :fire: The possibility to view edit components and content-types and their metadata is removed from the Project Config UI in the editor.
 This feature hasn't been used by customers in production for a while, and it was badly maintained. We want to invest more into the CLI instead.
@@ -202,7 +202,7 @@ References:
 
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4455)
 
-### Change DB config preference :fire:
+### Change DB Config Preference :fire:
 
 🔥 Change db preference of server config - `db.*` configs override `db.connectionString` values
 
@@ -210,7 +210,7 @@ References:
 
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4457)
 
-### Remove option to use comyan images in media library :fire:
+### Remove Option to Use Comyan Images in Media Library :fire:
 
 Initially, we implemented the option to have a media library entry that points to an external comyan image without uploading the image in Livingdocs. Since no customers is using this and we don't want to use the media library this way, we remove the option.
 
@@ -220,7 +220,7 @@ References:
 
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4562)
 
-### Remove Deprecated Incoming References from public API (beta endpoints) :fire:
+### Remove Deprecated Incoming References from Public API (Beta Endpoints) :fire:
 
 🔥 Remove `incoming*References` endpoints that have moved to `/api/v1/*` from `/api/beta/*`.
 
@@ -231,7 +231,7 @@ References:
 
 - [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4544)
 
-### Remove deprecated publicationApi functions :fire:
+### Remove Deprecated publicationApi Functions :fire:
 
 - :fire: Remove `publicationApi.getLatestPublications`.
   Please migrate to `publicationApi.getLatestPublicationsV2`.
@@ -292,7 +292,7 @@ References:
 - [Metadata Plugin List Documentation]({{< ref "/reference/document/metadata/plugins" >}})
 - [li-integer PR]({{< ref "/reference/document/metadata/plugins/li-integer" >}})
 
-### Error on Metadata Plugin registration :fire:
+### Error on Metadata Plugin Registration :fire:
 
 🔥 When registering a metadata plugin twice, you get now an error message (before, the second plugin was ignored, which lead to confusion).
 
@@ -363,7 +363,7 @@ References:
 
 - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5494)
 
-### Multi Selection can be disabled :fire:
+### Multi Selection Can Be Disabled :fire:
 
 Whilst we continue to refine the selection across multiple components we have enabled a config to turn it off. In the editable settings set `multiEditablesTextSelection: false`.
 

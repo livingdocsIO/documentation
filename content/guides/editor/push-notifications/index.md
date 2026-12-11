@@ -32,7 +32,7 @@ _Users can write a push notification inside of an article by pressing the "Push 
 
 _Users see on the dashboard which articles have push notifications (custom dashboard item)_
 
-## Enable push notifications
+## Enable Push Notifications
 
 To enable push notifications you need to do 3 things:
 
@@ -82,7 +82,7 @@ To enable push notifications you need to do 3 things:
 
 After doing those three things, push notifications are enabled and you can see the "Push Notifications" button in the toolbar and write push notifications.
 
-## Add a custom dashboard item
+## Add a Custom Dashboard Item
 
 You need to do 3 things to have your custom dashboard item that shows push notification information:
 

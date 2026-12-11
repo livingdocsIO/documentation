@@ -30,9 +30,9 @@ The Kordiam Platform Integration will eventually be removed. For new setups plea
   - some kind of http tunnel solution like [ngrok](https://ngrok.com). This is useful, when you want to redirect messages from Kordiam to your local server.
   - a HTTP API client like [Postman](https://www.getpostman.com/). Very handy to explore the Kordiam API. Certain configuration settings also need you to provide Kordiam entity ID's, which are not easily (or not at all) accessible via the Kordiam UI.
 
-### Basic configuration
+### Basic Configuration
 
-#### 1. Create a public API token
+#### 1. Create a Public API Token
 
 - Make sure you are in the project you want to connect with Kordiam
 - In the main project menu select "Project Admin"
@@ -41,7 +41,7 @@ The Kordiam Platform Integration will eventually be removed. For new setups plea
 - Enter a descriptive name, provide permission for desk-net integration API access, and click the "Create" button
 - The token will be displayed in the table, copy it and save it in a safe place, we will use it later. Please note that the token will not be displayed again after you leave the page
 
-#### 2. Setup integration in Kordiam
+#### 2. Setup Integration in Kordiam
 
 - Log into your Kordiam account
 - Click on the "Settings / Admin" icon in the top right and select "Platforms" from the menu that appears
@@ -54,7 +54,7 @@ The Kordiam Platform Integration will eventually be removed. For new setups plea
 - Click on "Test Connection" button to make sure Kordiam can communicate with Livingdocs
 - Optionally, select which publication statuses you would like to trigger updates to Livingdocs
 
-#### 3. Enable the Kordiam feature
+#### 3. Enable the Kordiam Feature
 
 In your main server config, enable the `kordiam` feature by simply adding the following:
 
@@ -66,7 +66,7 @@ In your main server config, enable the `kordiam` feature by simply adding the fo
 }
 ```
 
-#### 4. Connect a Livingdocs project to Kordiam
+#### 4. Connect a Livingdocs Project to Kordiam
 
 Add the following to the project config of the project you want to connect with Kordiam:
 
@@ -124,7 +124,7 @@ Add the following to the project config of the project you want to connect with 
 
 For more information on how to use secrets, please check [Project Secrets](../../setup/project-secrets).
 
-#### 5. Add metadata plugin to content types
+#### 5. Add Metadata Plugin to Content Types
 
 Add the `li-kordiam-integration` metadata plugin to all content types that can be created using the "contentTypes" configuration in the previous step:
 
@@ -223,7 +223,7 @@ Add the `li-kordiam-integration` metadata plugin to all content types that can b
 
 With all this in place, whenever we create a new story in Kordiam that is assigned to the platform connected to Livingdocs, we'll have a Livingdocs document created and linked with the Kordiam element entity that represents the story.
 
-## Mapping Kordiam values to Livingdocs document metadata
+## Mapping Kordiam Values to Livingdocs Document Metadata
 
 In many cases it is probably desirable to have a little more information about the connected Kordiam entity on an article, than just merely the fact, that they're somewhat related.
 
@@ -237,7 +237,7 @@ As an example, let's say we want to achieve the following:
 
 Let's do this, then!
 
-### 1. Define a metadata plugin on the content type
+### 1. Define a Metadata Plugin on the Content Type
 
 Add the plugin to the settings of content type `'regular'`:
 
@@ -261,7 +261,7 @@ Add the plugin to the settings of content type `'regular'`:
 
 As mentioned before, we won't go further into how to set up metadata at this point, but you can read all about that [here]({{< ref "/reference/document/metadata" >}}).
 
-### 2. Set up a mapping that defines how to translate from Kordiam to Livingdocs
+### 2. Set Up a Mapping That Defines How to Translate from Kordiam to Livingdocs
 
 Again to the settings of content type `'regular'`, add the following:
 
@@ -292,7 +292,7 @@ Again to the settings of content type `'regular'`, add the following:
 
 And we're all set. From now on, whenever you create a new story on Kordiam with a scheduled publication date or change the scheduled publication date on an existing story _and_ the story at hand is assigned to a platform connected to Livingdocs, the metadata of the document will have an up-to-date property `kordiamPublicationDate` with the date as value.
 
-### What are the available Kordiam properties?
+### What Are the Available Kordiam Properties?
 
 When determining mapping results we analyze an enriched version of the result of [GetElement](https://api.kordiam.app/#api-Element-GetElement) on the Kordiam API.
 
@@ -311,11 +311,11 @@ Additionally, all elements have
 
 You can find a full example at [the end of this document](#full-desk-net-element-example).
 
-### What are the available Livingdocs properties?
+### What Are the Available Livingdocs Properties?
 
 Everything in metadata. Nothing else. So whatever metadata plugins you have set up in your content type config, you can write to and read from them freely, as long as the data types correlate. If they don't, you probably want to use a transform function.
 
-## Advanced mappings: Using transform functions
+## Advanced Mappings: Using Transform Functions
 
 ### Introduction
 
@@ -335,7 +335,7 @@ The import and export procedures are actually quite similar: They translate data
 
 This means that your import functions only ever resolve to a single field, while export functions can aggregate and return multiple keys.
 
-### Registering and referencing transforms
+### Registering and Referencing Transforms
 
 Let's do another example:
 
@@ -410,7 +410,7 @@ Now, we have to a) add a metadata plugin and b) a transform mapping to the setti
 
 ## API
 
-### Import functions
+### Import Functions
 
 ```js
 async function myImportTransform (kordiamApi, element, document): any
@@ -420,7 +420,7 @@ async function myImportTransform (kordiamApi, element, document): any
 - `element` – The Kordiam [element](#full-desk-net-element-example)
 - `document` – Optional. The Livingdocs document. Only provided if it's an update operation.
 
-### Export functions
+### Export Functions
 
 ```js
 async function myExportTransform (kordiamApi, value, element, document): Object
@@ -482,7 +482,7 @@ const myImportTransform = async (kordiamApi, element, document) => {
 - `async function getFullElement (elementId)` –
   This function resolves to a Kordiam element [with prefetched values](#what-are-the-available-desk-net-properties).
 
-#### Full Kordiam element example
+#### Full Kordiam Element Example
 
 ```json
 {

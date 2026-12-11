@@ -53,7 +53,7 @@ header:
 
 ## Highlights
 
-### Metadata Plugin li-text improvements
+### Metadata Plugin li-text Improvements
 
 Add new config options `minLength`, `recommendedMinLength`, `maxLength`, `recommendedMaxLength` and a better visual feedback if the values are exceeded or fallen below.
 
@@ -118,7 +118,7 @@ References:
 - [PR: Delivery Status Fetching](https://github.com/livingdocsIO/livingdocs-server/pull/4740)
 - [PR: UI](https://github.com/livingdocsIO/livingdocs-editor/pull/5723)
 
-### Table Dashboards (full working version)
+### Table Dashboards (Full Working Version)
 
 Table Dashboards are a flexible type of dashboards where individual columns can be configured. From the September release on this is the new standard Dashboard and old versions should be migrated to these new type of Dashboard.
 
@@ -155,7 +155,7 @@ References:
 
 ## Breaking Changes :fire:
 
-### Migrate the database :fire:
+### Migrate the Database :fire:
 
 It's a simple/fast migration with no expected data losses.
 
@@ -183,7 +183,7 @@ livingdocs-server migrate up
 - :fire: metadata type `li-text`: remove property `ui.component`
 - :fire: metadata type `li-text`: remove property `ui.config.rows`
 
-#### restore to the old behavior
+#### Restore to the Old Behavior
 
 To restore to the old behavior is not 100% possible because the updated version of `li-text` is smarter and needs less config. One important change is that the field extends its size automatically based on the amount of content added.
 
@@ -205,7 +205,7 @@ metadataPluginsToIgnoreForConfigValidation: ['li-text', 'li-string-list'],
 
 - [PR](https://github.com/livingdocsIO/livingdocs-server/pull/4780)
 
-### All HTTP APIs: Remove support for contentType: 'multipart/form-data'"
+### All HTTP APIs: Remove Support for contentType: 'multipart/form-data'"
 
 - :fire: Remove `multer` module by removing support for `contentType: 'multipart/form-data'` configs on route declarations (`LIBREAKING011`). Please come to us if the server doesn't start anymore because of that (as stated in the error message).
 - :fire: Remove [jsonp](https://en.wikipedia.org/wiki/JSONP) callback support as there was never a need for it and it wasn't documented at all.

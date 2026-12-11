@@ -217,7 +217,7 @@ module.exports = {
 }
 ```
 
-### Integrate Gallery to your project
+### Integrate Gallery to Your Project
 
 ```js
 // your-project/index.js
@@ -341,7 +341,7 @@ liServer.registerInitializedHook(() => {
 })
 ```
 
-### Add "gallery-teaser" component
+### Add "gallery-teaser" Component
 
 ```js
 // your-project/components/gallery-teaser.js
@@ -415,7 +415,7 @@ module.exports = {
 }
 ```
 
-### Integrate "gallery-teaser" to your project
+### Integrate "gallery-teaser" to Your Project
 
 ```js
 // your-project/index.js

@@ -5,7 +5,7 @@ icon: server
 menu: operations
 ---
 
-### Hardware requirements
+### Hardware Requirements
 
 See the [hardware requirements]({{< ref "/operations/hardware-requirements.md" >}}) for the requirements of each application and the services.
 
@@ -35,11 +35,11 @@ Any system level dependency and the required environment variables are visible i
 - https://github.com/livingdocsIO/docker/tree/master/livingdocs-server-base
 - https://github.com/livingdocsIO/docker/tree/master/livingdocs-editor-base
 
-#### Container data volumes
+#### Container Data Volumes
 
 Both the containers for server and editor are stateless. The Elasticsearch and Postgres containers data directory needs to be mounted to the host on with a data volume.
 
-#### Health checks
+#### Health Checks
 
 - **Editor**: HTTP GET /status, Port 9000
 - **Server**: HTTP GET /status, Port 9090

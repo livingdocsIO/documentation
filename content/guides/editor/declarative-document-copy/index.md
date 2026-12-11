@@ -35,7 +35,7 @@ If you want to make a simple 1:1 copy, e.g. from content-type `regular` to `regu
 }
 ```
 
-### (B) Copy with a server copy configuration
+### (B) Copy with a Server Copy Configuration
 
 For more advanced scenarios, it's possible to define a copy config on the server. The copy config supports a lot of scenarios, e.g.
 
@@ -46,7 +46,7 @@ For more advanced scenarios, it's possible to define a copy config on the server
 
 To get a rough understanding of the copy feature with a server configuration, read [Document Copy Basics](#document-copy-basics) first. The [Copy Config Example](#copy-config-example) section provides an overview of a basic copy config. To get a better feeling of what copy scenarios are supported, visit the [Copy Use Cases](#copy-use-cases).
 
-### (C) Transform a document (use at own risk)
+### (C) Transform a Document (Use at Own Risk)
 
 With the `transform` operation, no new document is created. `transform` modifies the origin document and changes its content-type. This operation is only available with a copy config on the server and can be activated with `allowTransform: true`.
 
@@ -264,7 +264,7 @@ copy: [
 
 ### (2) Clone Copy
 
-#### Layout L1 to Layout L2 - Ignore unknown components
+#### Layout L1 to Layout L2 - Ignore Unknown Components
 
 {{< img src="copy-layout-l1-to-layout-l2-unknown-copy-false.png" alt="copy-layout-l1-to-layout-l2-unknown-copy-false" >}}
 

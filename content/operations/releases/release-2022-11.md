@@ -94,7 +94,7 @@ Collaboratively managing Document Lists became much easier. Livingdocs now synch
 - [PR: List Sync](https://github.com/livingdocsIO/livingdocs-editor/pull/5853)
 - [PR: Sync Notification](https://github.com/livingdocsIO/livingdocs-editor/pull/5941)
 
-### Cut and paste Components
+### Cut and Paste Components
 
 Cutting and pasting components makes reordering components within a long document much easier. Cutting components moves them into the Clipboard from where they can be dragged to their new position.
 
@@ -119,7 +119,7 @@ We introduce `roles` to define the type of server
 * [Documentation]({{< ref "/customising/server/roles/" >}})
 * [PR: Roles](https://github.com/livingdocsIO/livingdocs-server/pull/4814)
 
-### Reindexing CLI task improvements
+### Reindexing CLI Task Improvements
 
 Elasticsearch Indexing CLI (`livingdocs-server elasticsearch-index`) got some improvements:
 
@@ -146,7 +146,7 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-### Fix firstPublicationDate to documents table (Post Deployment) :fire:
+### Fix firstPublicationDate to Documents Table (Post Deployment) :fire:
 
 If you have unpublished a document while running release-2022-07 or release-2022-09 then you may have inaccurate values for the `document.systemdata.firstPublicationDate`. Below is a comparison of the change in the four most recent versions:
 
@@ -213,7 +213,7 @@ References:
 - [PR: System Metadata Preparation II](https://github.com/livingdocsIO/livingdocs-server/pull/4778)
 - [PR: System Metadata](https://github.com/livingdocsIO/livingdocs-server/pull/4807)
 
-### Break metadata plugin li-desknet-integration | li-transcoding-state :fire:
+### Break Metadata Plugin li-desknet-integration | li-transcoding-state :fire:
 
 - :fire: `ui.component` option for `li-transcoding-state` metadata plugin has been removed (it uses a default component)
 - :fire: `ui.component` option for `li-desknet-integration` metadata plugin has been removed (it uses a default component)
@@ -223,7 +223,7 @@ References:
 - [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4782)
 - [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5813)
 
-### IndexingApi background indexing job :fire:
+### IndexingApi Background Indexing Job :fire:
 
 Remove `indexingApi.addPublicationBackgroundIndexingJobsByIds`.
 Please use `indexIndexingApi.addBackgroundIndexingJobsByIds` that supports also cluster parameters.
@@ -242,13 +242,13 @@ Please use `indexIndexingApi.addBackgroundIndexingJobsByIds` that supports also 
 
 - [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/4837)
 
-### Remove Regex support in Delivery :fire:
+### Remove Regex Support in Delivery :fire:
 
 Remove any regular expressions from `pathPattern` configs and update them according to our [examples]({{< ref "/reference/project-config/deliveries/#pathpattern" >}}).
 
 - [PR Editor](https://github.com/livingdocsIO/livingdocs-editor/pull/5908)
 
-### Remove li-desknet-platforms metadata plugin :fire:
+### Remove li-desknet-platforms Metadata Plugin :fire:
 
 The metadata plugin `li-desknet-platforms` has been replaced by `li-desknet-schedule`, which has a different storage schema and additional config options.
 
@@ -298,7 +298,7 @@ module.exports = {
 - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5779)
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4799)
 
-### Standardise the alt text and directive prefilling :fire:
+### Standardise the Alt Text and Directive Prefilling :fire:
 
 :fire: Change the processing order of altTextPrefilling and componentDirectivesPrefilling so that the result is more understandable.
 

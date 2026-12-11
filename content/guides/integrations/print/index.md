@@ -22,7 +22,7 @@ With this system, editors can see how their article will be displayed in print (
 
 {{< vimeo id="456695030" class="video-wrapper" >}}
 
-## Print system support
+## Print System Support
 
 Out of the box, we support [WoodWing Studio](https://www.woodwing.com/en/multichannel-publishing) using a connector developed by the companies [BrixWare](http://www.brixware.com) and [a&f](https://www.a-f.ch) as well as [NewsNT](https://www.michelic-partner.com/projectnewsnt.html) using a connector developed by the company [Sternwald](https://www.sternwald.com/).
 
@@ -34,7 +34,7 @@ The presented setup assumes a workflow with different content-types for online a
 
 {{< vimeo id="455953898" class="video-wrapper" >}}
 
-### Setup a print content-type
+### Setup a Print Content Type
 
 In order to follow this example we advise you to use our [Service](https://edit.livingdocs.io) with the pre-configured Sandbox. The example can of course be applied to any Livingdocs project with a configurable project config.
 First of all, use the [CLI]({{< ref "/reference/cli/managing-project-configs" >}}) to download the project config of your service project to your local computer and open it with a code editor of your choice.
@@ -121,7 +121,7 @@ We leave out the steps to create the references components as well as grouping t
 
 Once you require the new content-type in our project configs index file and publish the config you will be able to create print articles from the "Write new article" button.
 
-### Setup an online to print copy config
+### Setup an Online to Print Copy Config
 
 In order to copy a print article from an existing online article, we will use the copy feature of Livingdocs.
 
@@ -222,7 +222,7 @@ To sum up:
 - The data format is (currently) XML
 - You need to provide Livingdocs with the relevant print information otherwise Livingdocs can not perform a reliable job informing about the layouting system
 
-### The endpoints
+### The Endpoints
 
 All Livingdocs requests require you to have configured endpoints on your side where your middleware sits. The respective entry in the Livingdocs server configuration looks as follows:
 
@@ -555,7 +555,7 @@ In addition, if a jpeg preview was requested, you need to send a `previews` bloc
 
 _The screenshot above shows the Livingdocs print preview. To the right the journalist writes text in Livingdocs (the request) and to the left the preview from the print system is displayed (your response)_
 
-#### Metadata - department
+#### Metadata - Department
 
 Before exporting a print article to the print system, the journalist will add some metadata. Currently, the only supported metadata that is requested from the print system is the department (organisational unit within a newspaper). To request the available departments, Livingdocs will send out the following request.
 
@@ -749,7 +749,7 @@ The `getStatus` elements contains the following attributes:
 - `livingdocsId`, the Livingdocs id, should match what you got in the request
 - `statusName`, the print status this article is in, see the available statuses below
 
-##### Available statuses
+##### Available Statuses
 
 The available statuses values for a print article are:
 

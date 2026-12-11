@@ -20,7 +20,7 @@ Hint: If you want to create a filter with metadata, make sure they are setup cor
 
 ## Custom List v2 Filter
 
-#### Example filter using static options
+#### Example Filter Using Static Options
 
 ```js
 liEditor.searchFilters.registerListV2('simpleV2Filter', {
@@ -47,7 +47,7 @@ liEditor.searchFilters.registerListV2('simpleV2Filter', {
 })
 ```
 
-#### Example multi value filter
+#### Example Multi Value Filter
 
 image {{< img src="multi-filter-dropdown.png" alt="Filter Dropdown" >}}
 
@@ -92,7 +92,7 @@ Request payload if both filters from above are selected:
 ]
 ```
 
-#### Example filter using async data fetching
+#### Example Filter Using Async Data Fetching
 
 `searchFilters.registerListV2` registers an object where you can configure a filter object which is used to render the search UI.
 
@@ -156,7 +156,7 @@ liEditor.searchFilters.registerListV2('contentTypeV2Filter', {
 
 Hint: Look into [Filter Query Types]({{< ref "/customising/advanced/editor-configuration/base-filter.md" >}}) to find possible `{type, value}` combinations for the `filter.options` in the `mount` function.
 
-#### isDefault option
+#### isDefault Option
 
 When `isDefault: true` (see example above), the default option will be added to the search query by default. As soon as one selects a filter manually, the default filter option will be ignored.
 

@@ -8,15 +8,15 @@ menus:
     weight: 4
 ---
 
-## What is an Angular Migration?
+## What Is an Angular Migration?
 
 The support for AngularJS has officially [ended](https://docs.angularjs.org/misc/version-support-status) as of January 2022. Livingdocs decided to switch to the Vue framework for core development and also for extension in downstreams. At the same time we provide simpler solutions so customers don't have to write so much extension than in the past and can cover their requirements with core plugins.
 
-## Are we affected?
+## Are We Affected?
 
 Angular Migration is for customers which have Angular code in their downstream. Angular will stil be around for a while. We properly announce the removal of Angular extensions via Release Notes or via browser console (when you open the editors browser console).
 
-## Why should I switch to a Core plugin and do not write my Vue extension?
+## Why Should I Switch to a Core Plugin and Do Not Write My Vue Extension?
 
 - less code
 - less bugs

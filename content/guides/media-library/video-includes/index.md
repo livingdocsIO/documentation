@@ -8,7 +8,7 @@ Video includes are based on [Includes]({{< ref "/reference/document/includes" >}
 
 ## Example
 
-### Include service
+### Include Service
 
 The example include service below uses [Video.js](https://videojs.com/) as the player to provide additional functionality on top of the default browser video player. In this instance it has been extended with the [@silvermine/videojs-quality-selector](https://www.npmjs.com/package/@silvermine/videojs-quality-selector) plugin which allows the user to pick from predefined video resolutions. The `getTranscodedAssets()` function should be used to query an external service and return the transcoded video assets.
 

@@ -8,7 +8,7 @@ menus:
 
 For users who want to store their images, files and design assets in Azure Blob Storage container rather than on Amazon S3, we provide a separate storage strategy.
 
-## Setting up Azure Blob Storage
+## Setting Up Azure Blob Storage
 
 In order to integrate Azure Blob with Livingdocs, you need to make sure you have the following things set up properly:
 
@@ -52,7 +52,7 @@ When the configuration is filled, press `Generate SAS and connection string`.
 
 {{< img src="6-copy-SAS-Token.png" alt="Copy SAS Token in Azure Portal" >}}
 
-## Configuring the Livingdocs Server to use Azure Blob Storage as storage
+## Configuring the Livingdocs Server to Use Azure Blob Storage as Storage
 
 In your local configuration, set the storage strategy to `azure-blob-storage` and add the container name and the Blob Service SAS URL from the Azure Storage Account settings:
 

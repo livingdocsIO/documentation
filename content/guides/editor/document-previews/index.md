@@ -1,5 +1,5 @@
 ---
-title: Configure your own Document Preview
+title: Configure Your Own Document Preview
 bullets:
   - Register Document Preview Functions
   - Configure global Document Previews
@@ -41,7 +41,7 @@ documentApi.registerPreviewFunction({
   })
 ```
 
-## Configure global Document Previews
+## Configure Global Document Previews
 
 With the functions registered, you now define the Document Previews in the project config on `editorSettings`.
 
@@ -68,7 +68,7 @@ With the functions registered, you now define the Document Previews in the proje
 }
 ```
 
-## Define Document Previews per Content-Type
+## Define Document Previews per Content Type
 
 For every ContentType, you can define the usable DocumentPreviews. This is done on the ContentType configuration:
 
@@ -81,7 +81,7 @@ For every ContentType, you can define the usable DocumentPreviews. This is done 
 }
 ```
 
-## Preserve scroll position on reload
+## Preserve Scroll Position on Reload
 
 If you return `{html}`, you don't have to do anything. Livingdocs will preserve the scroll position when the user reloads the preview.
 If you return `{iframe: {src: ''}}`, you need to communicate with Livingdocs using a postMessage interface. It works like this:

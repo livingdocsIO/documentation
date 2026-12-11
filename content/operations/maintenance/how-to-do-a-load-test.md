@@ -1,5 +1,5 @@
 ---
-title: How to do a Load Test
+title: How to Do a Load Test
 hideSectionTeaser: true
 ---
 
@@ -7,7 +7,7 @@ Before you start with testing it's very important to understand **what** and **h
 
 A rule of thumb for load testing is: **never do a serious performance test locally!!!!** If you run a test locally you can get inconsistent results. The reason for that is e.g. of a slow internet connection or running applications in the background.
 
-## How to do a load test with artillery.io
+## How to Do a Load Test with artillery.io
 
 If you want to make a load test with multiple endpoints, `artillery.io` is a very good tool for that case.
 
@@ -60,7 +60,7 @@ An example result looks like this.
     p99: 380.8
 ```
 
-## How to do a Load Test with Apache Benchmark
+## How to Do a Load Test with Apache Benchmark
 
 Making load tests with `ab` is pretty easy via the command line. The only disadvantage is, that you can just call one url. This means: If an endpoint gets cached or the application and the database optimizes the computation for a call, the result is better than in reality.
 To run `ab`, just execute `ab -k -c 80 -n 2000 http://test.ch/1.html`.

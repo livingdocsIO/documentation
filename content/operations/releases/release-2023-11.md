@@ -74,7 +74,7 @@ Previous release instances will continue to work with the new database schema af
 Note: After running the migration `userApi.findById()` using the import user id doesn't work anymore, but `projectApi.getImportUser(projectId)` still returns the same id as before.
 
 {{< feature-info "li-includes feature" "server" >}}
-### `includeApi.registerService()` and `includeApi.registerServices()` are now synchronous methods :fire:
+### `includeApi.registerService()` and `includeApi.registerServices()` Are Now Synchronous Methods :fire:
 
 `includesApi.registerService()` and `includesApi.registerServices()` behaviour has changed and are now synchronous methods.
 If you rely on its return value to be a Promise (e.g. when accessing `.then`), you have to update your code.
@@ -84,7 +84,7 @@ But with this release it is recommended to use `liServer.registerIncludeServices
 - [Server PR: Add new downstream extension API methods](https://github.com/livingdocsIO/livingdocs-server/pull/6169)
 
 {{< feature-info "Metadata plugins" "server" >}}
-### `li-reference` and `li-reference-list` metadata plugins support has been removed :fire:
+### `li-reference` and `li-reference-list` Metadata Plugins Support Has Been Removed :fire:
 
 Please replace `li-reference` with `li-document-reference` and `li-reference-list` with `li-document-references`.
 No data migration is required, but you will need to remove `referenceType` from the metadata plugin config.
@@ -94,7 +94,7 @@ If you were using `ui.config.searchOnlyPublished` on `li-reference` definitions,
 - [Editor PR: Remove legacy li-reference and li-reference-list metadata plugins](https://github.com/livingdocsIO/livingdocs-editor/pull/7569)
 
 {{< feature-info "DocumentVersion" "server" >}}
-### Remove old getter functions on DocumentVersion class :fire:
+### Remove Old Getter Functions on DocumentVersion Class :fire:
 
 Remove getter functions which have a replacement on the `DocumentVersion` class:
 
@@ -113,7 +113,7 @@ Remove getter functions which have a replacement on the `DocumentVersion` class:
 * [Server PR: Clean up DocumentVersion class](https://github.com/livingdocsIO/livingdocs-server/pull/6153)
 
 {{< feature-info "Editor configuration" "editor" >}}
-### Remove support for metadata based scheduling supported via `customPublicationDateField` config
+### Remove Support for Metadata Based Scheduling Supported via `customPublicationDateField` Config
 
 Editor configuration parameter `document.customPublicationDateField` support has been removed. With this change metadata based scheduling is no longer supported.
 Please migrate to `contentType.publishControl.publishSchedule` within [Publish Control feature]({{< ref "/guides/editor/publish-control/publish-control-migration/" >}}).
@@ -121,7 +121,7 @@ Please migrate to `contentType.publishControl.publishSchedule` within [Publish C
 - [Editor PR: Remove support for configuration `document.customPublicationDateField`](https://github.com/livingdocsIO/livingdocs-editor/pull/7622)
 
 {{< feature-info "Project configuration" "server" >}}
-### Remove `label` config of `li-language` metadata plugin :fire:
+### Remove `label` Config of `li-language` Metadata Plugin :fire:
 
 The deprecated `label` configuration for metadata properties of type `li-language` does not have an effect anymore. Please remove the `li-language` `label` from your metadata configs in contentType configurations.
 
@@ -142,7 +142,7 @@ Postgres v12 support is deprecated and will be removed in March 2024 release (`r
 Document patch API `document.patch` has been deprecated, and will be removed in `release-2024-01`. Please replace it with `documentApi.executeDocumentCommands`. No data migration is required, but you will need to swap `patches` parameter with `commands`, and `user` with `userId`.
 
 {{< feature-info "Editor configuration" "editor" >}}
-### iFramely default extractor added by default :warning:
+### iFramely Default Extractor Added by Default :warning:
 
 `initializeOembedMetadataExtractor()` is deprecated and will be removed in `release-2024-03`.
 
@@ -168,7 +168,7 @@ in the past by customizations.
 The Endpoint `PATCH /document/:id` will be removed in `release-2024-01`. Please replace it with `PATCH /document/:id/commands`. No data migration is required, but you will need to swap `patches` parameter with `commands`.
 
 {{< feature-info "Project configuration" "server" >}}
-### Metadata plugins and paramSchema validation changes :warning:
+### Metadata Plugins and paramSchema Validation Changes :warning:
 
 Plugins used in other contexts than the ones stated in the [docs]({{< ref "/reference/document/metadata/plugins/" >}}), will report an error during server startup with release-2024-01.
 
@@ -190,7 +190,7 @@ To opt-in to the new validation you can set `serverConfig.useStrictSchemas: true
 Please contact your Livingdocs customer manager if you have any problems with the limitations imposed by the supported plugin contexts.
 
 {{< feature-info "Server configuration" "server" >}}
-### Config option `realtimeUpdates.enabled` :warning:
+### Config Option `realtimeUpdates.enabled` :warning:
 
 The option `serverConfig.documents.realtimeUpdates.enabled` has been deprecated. It will be removed in {{< release "release-2024-01" >}}.
 
@@ -231,7 +231,7 @@ Please run the migrations for this release to add the new `actors` table to your
 Every user has an `actorId` which is equal to `userId`.
 
 {{< feature-info "Search bar" "Editor" >}}
-### Enhanced search syntax 'simple search' :gift:
+### Enhanced Search Syntax 'simple search' :gift:
 
 Users in the Editor can now use new syntax in the Media Library search bar
 and also in document dashboards that use the new config option `search` described below.
@@ -267,7 +267,7 @@ editorSettings: {
 ```
 
 {{< feature-info "liServer methods" "server" >}}
-### Add `liServer.register...()` methods :gift:
+### Add `liServer.register...()` Methods :gift:
 
 We have extended the liServer API to allow to register extensions and
 custom routes. This simplifies the server initialization and also improves
@@ -326,14 +326,14 @@ liServer.registerInitializedHook(() => {
 Expose IframePlugin register function via `liEditor`: `liEditor.registerIframePlugin({IframePlugin})`.
 
 {{< feature-info "Project configuration" "server" >}}
-### Push Notifications within articles :gift:
+### Push Notifications Within Articles :gift:
 
 The [Push Notifications]({{< ref "/reference/document/metadata/plugins/li-push-messages" >}}) feature can now trigger pushes from within the Article Editor Toolbar (previously it could only trigger pushes on Dashboards).
 
 If a `li-push-messages` metadata plugin is configured on a document a "Push" button will be availalbe in the document editor.
 
 {{< feature-info "Document editing" "editor" >}}
-### Real-time teaser includes :gift:
+### Real-Time Teaser Includes :gift:
 
 Teasers can be reloaded automatically on all publish and unpublish events within the current project. This can be enabled by updating the server config:
 
@@ -352,7 +352,7 @@ If there is a teaser list in the document then all teasers will be reloaded for 
 Note: Setting `websocketsEnabled: true` will also use the websocket events to update table dashboard rows, or indicate a new result is available within a table dashboard. More details about real-time updates can be found in the [Server Configuration]({{< ref "/customising/server-configuration/#documents" >}}) documentation.
 
 {{< feature-info "Document editing" "editor" >}}
-### Allow `tel:` and `mailto:` inline links :gift:
+### Allow `tel:` and `mailto:` Inline Links :gift:
 
 We have added support for `tel:` and `mailto:` URL links in the editor. This feature is enabled by default and doesn't require any configuration.
 

@@ -6,7 +6,7 @@ bullets:
 weight: 2
 ---
 
-## Editor extension points
+## Editor Extension Points
 
 Possible Livingdocs Editor UI customizations:
 
@@ -19,7 +19,7 @@ Possible Livingdocs Editor UI customizations:
 
 In addition to this some behaviour can be customised using the JSON configuration.
 
-## Customization examples
+## Customization Examples
 
 The editor (like the server) usually has an `app/editor.js` file where code customizations are registered and that looks something like this:
 

@@ -1,5 +1,5 @@
 ---
-title: Return objects with `results` array instead of directly returning arrays
+title: Return Objects with `results` Array Instead of Directly Returning Arrays
 type: changelog-entry
 weight: 4
 

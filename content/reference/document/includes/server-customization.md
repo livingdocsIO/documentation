@@ -11,7 +11,7 @@ To get more information about Includes in general, visit the [Includes Overview]
 
 We recommend where possible going down the paramsSchema route for includes. This saves writing custom sidebar components and covers most include cases. Where it does not, please get in touch with your customer solutions manager before writing custom components to see if we can extend the paramsSchema for your use case.
 
-## Registering your include
+## Registering Your Include
 
 ```js
 // app/server.js
@@ -100,7 +100,7 @@ function parseImageData(teaserImage) {
 }
 ```
 
-## All options
+## All Options
 
 Below is a list of all options (it's not a running example)
 

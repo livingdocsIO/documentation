@@ -352,7 +352,7 @@ To link to an external page you should set the `href` property:
 }
 ```
 
-### Customizing menu items
+### Customizing Menu Items
 
 You can customize the scopes that you assign to a menu item to control access rights. Menu items that the user does not have access to will be hidden. See [all available scopes]({{< ref "/guides/authentication/access-rights#available-scopes" >}}).
 
@@ -500,7 +500,7 @@ dashboards: [
 ]
 ```
 
-### Example: Taskboard (simple config)
+### Example: Taskboard (Simple Config)
 
 ```js
 dashboards: [
@@ -515,7 +515,7 @@ dashboards: [
 ]
 ```
 
-### Example: Kanbanboard (full config)
+### Example: Kanbanboard (Full Config)
 
 ```js
 dashboards: [
@@ -630,11 +630,11 @@ dashboards: [
 ]
 ```
 
-#### Supported metadata properties
+#### Supported Metadata Properties
 
 See the [metadata plugin list]({{< ref "/reference/document/metadata/plugins" >}}) to understand which metadata plugins have support for a table dashboard cell already. Livingdocs aims to support all of them, if something is missing, please reach out.
 
-#### Upstream components
+#### Upstream Components
 
 ##### liTableDashboardCellMain
 
@@ -766,7 +766,7 @@ columns: [
 ]
 ```
 
-#### Custom components
+#### Custom Components
 
 Custom components of type [tableDashboardCell]({{< ref "/customising/advanced/editor/vue-component-registry#tabledashboardcell" >}})
 can be used to render custom content inside a table cell.
@@ -1082,7 +1082,7 @@ You can find all information on how to configure a Media Library Dashboard in th
 
 You can configure the card used to show results in dashboards. You do this by configuring your own dashboard card in the project config under `editorSettings.dashboardCardConfigurations` and then define this card per mediaType as you please.
 
-#### Additional metadata
+#### Additional Metadata
 
 Available as option for `liMediaLibraryCard`.
 
@@ -1102,7 +1102,7 @@ Supported plugin types in `additionalInfo`:
 
 Since {{< release "release-2025-09" >}}, additional metadata is no longer displayed by default! Users have to switch it on via the "Show metadata" control in the filter bar. The choice is remembered in local storage.
 
-##### Display options
+##### Display Options
 
 Each entry in `additionalInfo` supports two optional display properties ({{< added-in "release-2026-07" >}}):
 
@@ -1536,7 +1536,7 @@ textCount: {
 
 {{< img src="images/text-count.png" alt="Character Count in a document" >}}
 
-#### Excluding components and directives (configured in the Livingdocs component library)
+#### Excluding Components and Directives (Configured in the Livingdocs Component Library)
 
 It is also possible to only count the text of selected components or directives. This
 is configured in the component library of a Livingdocs design.

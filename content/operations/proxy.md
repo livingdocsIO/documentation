@@ -1,5 +1,5 @@
 ---
-title: Running Livingdocs behind a proxy
+title: Running Livingdocs Behind a Proxy
 linkTitle: Proxy Setup
 description: How to run Livingdocs behind a proxy.
 icon: arrow-decision
