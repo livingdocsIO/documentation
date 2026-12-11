@@ -581,6 +581,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v312.0.53](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.53): test(license-profiles): Store the deleted-task document with a content type the server hook skips
 - [v312.0.52](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.52): fix(groups): split stored scopes on any whitespace
 - [v312.0.51](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.51): fix(deps): automatically patch Node.js vulnerabilities
 - [v312.0.50](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.50): fix(registration): remove the public route POST /register/editor
