@@ -313,6 +313,25 @@ Reindex the affected documents after the deployment. See [After the deployment](
 
 For more information, see the [Planning Calendar]({{< ref "/guides/editor/planning-calendar#best-date" >}}) documentation.
 
+### Browser Features for Iframe Previews
+
+Iframe previews can now use browser features such as the clipboard, so a "Copy link" button in your preview page works. Return `allow` from your document preview function to grant the features your page needs:
+
+```js
+// your document preview function
+return {
+  iframe: {
+    src: `https://example.com/my-preview/${documentId}`,
+    sandbox: 'allow-scripts allow-same-origin',
+    allow: 'clipboard-write'
+  }
+}
+```
+
+Existing previews don't change. An iframe only gets the features you list.
+
+For more information, see the [Document Preview]({{< ref "/guides/editor/document-previews#grant-browser-features" >}}) documentation.
+
 ## Vulnerability Patches
 
 We are constantly patching module vulnerabilities for the Livingdocs Server and Livingdocs Editor as module fixes are available. Below is a list of all patched vulnerabilities included in the release.

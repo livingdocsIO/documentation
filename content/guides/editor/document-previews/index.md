@@ -85,6 +85,7 @@ The `iframe` object of a document preview function takes these properties:
 
 - `src` (required): the URL of the page.
 - `sandbox`: the [`sandbox`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox) attribute of the iframe. Defaults to `allow-same-origin`, which blocks scripts in the page.
+- `allow`: the [`allow`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#allow) attribute of the iframe. Not set by default. {{< added-in "release-2027-01" >}}
 
 ### Run scripts and open links
 
@@ -96,6 +97,22 @@ iframe: {
   sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox'
 }
 ```
+
+### Grant browser features
+
+{{< added-in "release-2027-01" block >}}
+
+Browsers block some features in an iframe, such as writing to the clipboard, unless the page that embeds it grants them. Set `allow` to a [Permissions Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Permissions_Policy) list to grant them.
+
+```js
+iframe: {
+  src: `https://example.com/my-preview/${documentId}`,
+  sandbox: 'allow-scripts allow-same-origin',
+  allow: 'clipboard-write' // lets a button in the preview copy text with navigator.clipboard.writeText()
+}
+```
+
+Only grant the features your preview needs.
 
 ### Preserve scroll position on reload
 
