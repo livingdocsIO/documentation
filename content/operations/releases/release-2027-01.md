@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Fix a flaky license approval test after a task delete](https://github.com/livingdocsIO/livingdocs-server/pull/10678)
 - [fix(deps): update dependency @inquirer/prompts from 8.8.2 to v9 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10674)
 - [fix(deps): update dependency @livingdocs/framework from 34.4.7 to v34.4.8 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12070)
 - [Only the user admin flag grants the admin scope](https://github.com/livingdocsIO/livingdocs-server/pull/10653)
