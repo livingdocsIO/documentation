@@ -113,7 +113,7 @@ baseFilters: [{type: 'documentType', value: 'article'}]
 
 This would reduce the search to only articles (no pages).
 
-#### Example 2 - Filter by Metadata with key/value
+#### Example 2 - Filter by Metadata with Key/Value
 
 ```js
 baseFilters: [{type: 'metadata', key: 'foo', value: 'bar'}]

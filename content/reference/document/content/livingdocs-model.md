@@ -10,7 +10,7 @@ A `Livingdoc` represents a Livingdocs document. It consists of a [componentTree]
 
 ## Examples
 
-#### Create a New livingdoc
+#### Create a New `livingdoc`
 
 ```js
 const doc = require('@livingdocs/framework')

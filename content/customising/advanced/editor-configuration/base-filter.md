@@ -99,7 +99,7 @@ This are all available `queryTypes` which can be used to form a filter query.
 ]}
 ```
 
-### Example - Filter by Metadata with key/value
+### Example - Filter by Metadata with Key/Value
 
 ```js
 baseFilters: [{key: 'metadata.foo', term: 'bar'}]
