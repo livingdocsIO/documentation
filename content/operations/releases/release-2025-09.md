@@ -79,11 +79,11 @@ To learn about the necessary actions to update Livingdocs to `release-2025-09`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
@@ -107,7 +107,7 @@ All the migrations should execute quick and not lock write-heavy tables.
 livingdocs-server migrate up
 ```
 
-### After the deployment
+### After the Deployment
 
 In `release-2025-07`, we've removed support for multiple channels within a project.
 With the previous release the content of secondary channels isn't accessible anymore.
@@ -146,7 +146,7 @@ If you are using any of these dashboard cells, please update their names accordi
 
 ## Deprecations
 
-### `renditions` endpoints and query parameters in Public API
+### `renditions` Endpoints and Query Parameters in Public API
 
 Renditions have been deprecated in Public API versions older than `2025-09`.
 
@@ -240,7 +240,7 @@ The prometheus `/metrics` endpoint is not affected by those changes.
 }
 ```
 
-### Database connection using require('@livingdocs/server/lib/db')
+### Database Connection Using require('@livingdocs/server/lib/db')
 
 Accessing a database connection by '@livingdocs/server/lib/db' logs the deprecation `LIDEP057`.
 Please execute queries using `liServer.db.sql` if really necessary.
@@ -255,7 +255,7 @@ It is now possible to receive notifications for news agency reports directly in 
 
 To ensure users stay informed even when they are not actively working in Livingdocs, the favicon is highlighted whenever a new notification is available. In addition, browser notifications can be activated to alert users outside of the Livingdocs tab as soon as a new report is received.
 
-#### Criteria for receiving News Agency Notifications
+#### Criteria for Receiving News Agency Notifications
 
 An incoming news agency report will only trigger a notification if the following conditions are met:
 
@@ -338,7 +338,7 @@ When searching for and selecting images for an article, users want to have the m
 
 {{< img src="./release-2025-09-media-library-card-without-metadata.png" alt="Image cards showing a title, date, credit line, but no additional metadata" >}}
 
-#### Additional metadata
+#### Additional Metadata
 
 Formerly, we already supported the display of additional metadata in media library cards, but it was sometimes hard to read when too many metadata properties were displayed as a single string. While the configuration for the additional metadata remains the same, we changed the presentation of it.
 
@@ -348,20 +348,20 @@ By default, additional metadata is no longer displayed! Users have to switch it 
 
 {{< img src="./release-2025-09-media-library-card-with-metadata.png" alt="Image cards showing a title, date, credit line, and additional metadata" >}}
 
-#### Card title
+#### Card Title
 
 We allow the title to take up to three lines of text before we truncate it. Additionally, you no longer have to name your metadata property `title` or `caption`. We still look in there by default to display the title, but you can now also provide a mapping configuration yourself (see an example configuration further down).
 
-#### Card date
+#### Card Date
 
 By default, we're showing the date when an image was uploaded or imported next to the image. In some cases, it might be more suitable to show the date when the photo was taken. You can do that as well by providing a mapping configuration as well (see an example configuration further down).
 
-#### Credit line
+#### Credit Line
 
 Before this release, some customers were using the additional metadata configuration to show a credit line. As described above, the display of the additional metadata has changed, so we decided to introduce a dedicated spot in the card to display credit or copyright information.
 It is now possible to provide a mapping configuration for the credit line independent of other displayed metadata information (see an example configuration further down).
 
-#### Configuring the media library card
+#### Configuring the Media Library Card
 
 In the editor config, you have the possibility to define multiple `dashboardCardConfigurations`. To make use of the new capabilities, please make sure to have an entry with `useCard: 'liMediaLibraryCard'`.
 

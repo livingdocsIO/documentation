@@ -48,7 +48,7 @@ liEditor.dropHandlers.register({
 })
 ```
 
-### Additional arguments
+### Additional Arguments
 
 The second parameter can expose:
 

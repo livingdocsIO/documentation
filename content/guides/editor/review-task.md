@@ -10,13 +10,13 @@ The screenshot below shows the task in question.
 
 {{< img src="images/custom-review-task.png" alt="Custom Task" >}}
 
-#### Basic information about tasks
+#### Basic Information About Tasks
 
 - You can add as much tasks as you want (additionally to the `review` task)
 - A task has 3 states: `requested`, `accepted`, `completed`.
 - A task can be configured individually on the server.
 
-## Server plugin
+## Server Plugin
 
 On the server we need to configure a new metadata field `review` (more about metadata fields you can read [here]({{< ref "/reference/document/metadata" >}}))
 

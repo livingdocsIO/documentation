@@ -118,20 +118,20 @@ Short description shown in the User Interface to communicate the assistant's int
 
 Icon to be shown in the User Interface. Needs to be the name of a [material design icon]({{< ref "/guides/editor/icons#register-a-material-design-icon" >}}) name.
 
-### contextConditions.documentRequired (optional)
+### contextConditions.documentRequired (Optional)
 
 When set to `true`, the assistant is only shown in the User Interface if a document is in the current context. The `assist` function no longer needs to check if `context.document` exists.
 
-### contextConditions.contentTypes (optional)
+### contextConditions.contentTypes (Optional)
 
 When provided with an array of Content Type handles, the assistant is only shown in the User Interface if a document with such a Content Type is in the current context. The `assist` function no longer needs to check for the correct Content Type.
 
-### showAssistantTriggerButton.metadataPropertyName (optional)
+### showAssistantTriggerButton.metadataPropertyName (Optional)
 
 When provided with a metadata property name and all context conditions are fulfilled, an Assistant Button is shown next to the metadata field in the document's metadata form.
 Notice that the metadata property has no other relation to the assistant other than being a User Interface element that allows to trigger it. The assistant is still shown in the K-Menu.
 
-## Assist function parameters
+## Assist Function Parameters
 
 Possible properties on `context`:
 
@@ -140,7 +140,7 @@ Possible properties on `context`:
 - `document` (optional)
 - `focusedComponentId` (optional)
 
-## Assist function return value
+## Assist Function Return Value
 
 For immediate command execution without further user interaction, return an array of commands in the `commands` property.
 If one or multiple sets of commands should be shown to the user for selection, return the `proposal` property.
@@ -158,7 +158,7 @@ If two or more assistants are registered a k-menu will be opened only with the a
 
 See example assistant above.
 
-## Error responses
+## Error Responses
 
 A default error response is shown in cases when an assistant fails. With `release-2024-11` we added two ways to respond with a custom
 error message.

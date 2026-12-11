@@ -11,7 +11,7 @@ TRN entries are read by two audiences:
 
 Write for both. Plain prose carries the explanation; structured sub-headings carry the action contract.
 
-## Top-level section structure
+## Top-Level Section Structure
 
 A clean TRN has the following sections in this order. Sections may be empty (e.g. "No migrations are required") but should be present.
 
@@ -26,14 +26,14 @@ A clean TRN has the following sections in this order. Sections may be empty (e.g
 ## Patches
 ```
 
-### The fixed sections
+### The Fixed Sections
 
 `## Webinar`, `## System Requirements`, `## Deployment`, `## Vulnerability Patches`, and `## Patches` follow the standard scaffold in `content/operations/releases/_release-template.md` — copy it and fill in the release's specifics rather than re-deriving the structure. Two things worth knowing:
 
 - **`## System Requirements`** is rendered from the page's `systemRequirements` front matter via `{{< system-versions list="…" >}}` — edit the front matter, not the rendered list.
 - **`## Deployment`** is action-bearing (migrations and ordering live here). Keep all four sub-sections and state "No … required" explicitly when one is empty.
 
-### Icon rules
+### Icon Rules
 
 Icons appear on the section heading (`##`), never on individual entry headings (`###`).
 
@@ -43,7 +43,7 @@ Icons appear on the section heading (`##`), never on individual entry headings (
 
 Putting the icon on the entry heading is wrong and creates noise. The section heading carries the semantic.
 
-## Breaking Change entry shape
+## Breaking Change Entry Shape
 
 ```markdown
 ### Title in Title Case
@@ -79,7 +79,7 @@ Mechanical instructions when possible. Use a table for property-rename mappings.
 - **The Fix gives one action for every value.** Never describe a deprecated or removed value as fine to keep (for example because it already matches the new default) — the reader takes it as permission to leave the config in place. When removing a value changes nothing, still tell the reader to remove it, and give that as the reason it is safe.
 - "Risk if skipped" is implicit: every entry under `## Breaking Changes :fire:` is upgrade-blocking. No need to restate.
 
-## Deprecation entry shape
+## Deprecation Entry Shape
 
 A deprecation is a breaking change announced ahead of time: identical `Detect` / `Fix` structure, with one addition — the prose intro names the **planned removal release** (e.g. "will be removed in `release-2026-11`") so the reader can act before it breaks.
 
@@ -105,7 +105,7 @@ Project config property `X` is deprecated and will be removed in `release-YYYY-M
 - Always name the planned removal release in the prose intro. Open-ended deprecations (no fixed removal release announced) state that explicitly.
 - **Separate what changes now from what changes at removal.** When the deprecation also changes a default or a behaviour in this release, say so with "With this release, …" — not "Until the removal, …", which reads as if nothing changes yet. Then name the consequence for the readers who rely on the old default: who is affected and what changes for them.
 
-## Feature entry shape
+## Feature Entry Shape
 
 ```markdown
 ### Feature Name
@@ -131,7 +131,7 @@ For features with several distinct parts or steps, use `####` sub-sections. Incl
 - For non-trivial setup, add: _"Reach out to your Customer Solutions contact for help getting started."_
 - Tone: "more Sales, less Packungsbeilage" — short, punchy, value-focused. Use regular hyphens (`-`).
 
-## Vulnerability Patches and Patches sections
+## Vulnerability Patches and Patches Sections
 
 Both are **informational only** — no per-entry action is required from the reader beyond keeping the deployment on a current patch version. Don't extract upgrade actions from either. (Their structure lives in the release template; this is the semantic contract.)
 
@@ -141,13 +141,13 @@ Both are **informational only** — no per-entry action is required from the rea
 
 Patch commit messages occasionally read like breaking changes (e.g. "add breaking change to not use X"). The standard explanation is that the patch implements a breaking change already announced in this release's Breaking Changes section, or — rarely — a real breaking change merged when no customers were affected. Do not extract upgrade actions from the Patches section.
 
-## Tone conventions across all sections
+## Tone Conventions Across All Sections
 
 - **Address the human reader, not the agent.** Write "review each conflict before changing it," not "surface the conflict to the user."
 - **Use plain English for judgment calls.** "This is not a mechanical rename" reads like instructions for an agent. Prefer descriptive framing like "Because this replaces one property with a reference to a separate dashboard definition, each affected content type needs a deliberate choice of which dashboard to point at."
 - **Lead with what changed, not the change history.** The TRN is the record; the change log is in commit history.
 
-## Anchor links
+## Anchor Links
 
 Hugo has `enableEmoji: true`, and the auto-generated heading slug keeps the icon's name (the colons are dropped, the word stays). So **section** headings, which keep their icon, generate a suffixed slug:
 
@@ -159,7 +159,7 @@ When linking to a section, include that suffix — it is part of the slug. **Ent
 
 A `-fire` / `-gift` / `-warning` suffix on a link is valid only if the target heading still carries that icon. Check each link against its actual target before changing it — don't strip the suffix blindly.
 
-## What to leave out
+## What to Leave Out
 
 - Per-entry "Risk if skipped" or "Applies to" sub-headings — redundant with the `:fire:` / `:warning:` icon and the Detect line.
 - Full JSON / schema dumps in Feature entries — show only the relevant config diff and link to the reference for the rest.

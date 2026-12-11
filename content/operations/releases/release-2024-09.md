@@ -56,11 +56,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-09`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No prior preparations (besides `livingdocs-server migrate up`) are required before rolling out this release.
 
-### After the deployment
+### After the Deployment
 
 No preparations are required after rolling out this release.
 
@@ -91,7 +91,7 @@ livingdocs-server migrate up
 ```
 
 {{< feature-info "Events" "server" >}}
-### `publication.updated` event :fire:
+### `publication.updated` Event :fire:
 
 The `publication.updated` event is no longer supported. Please use the `publication.update` event instead.
 
@@ -100,14 +100,14 @@ Refer to [Livingdocs Server events documentation]({{< ref "customising/advanced/
 Server PR: [Remove support for `publication.updated` event](https://github.com/livingdocsIO/livingdocs-server/pull/7240)
 
 {{< feature-info "Metadata" "server" >}}
-### Remove `isDefault` property for named crops from `li-image` and `li-named-crops` :fire:
+### Remove `isDefault` Property for Named Crops from `li-image` and `li-named-crops` :fire:
 
 The `isDefault` property for named crops has been removed from the `li-image` and `li-named-crops` metadata plugins. The property was not used and has been removed to simplify the codebase. Downstreams can safely remove the property from their configuration, without any impact on the functionality.
 
 Server PR: [Remove `isDefault` property for named crops from `li-image` and `li-named-crops`](https://github.com/livingdocsIO/livingdocs-server/pull/7241)
 
 {{< feature-info "Document Inbox" "server" >}}
-### Migrate `document_inbox` table to `document_inbox_v2` :fire:
+### Migrate `document_inbox` Table to `document_inbox_v2` :fire:
 
 This release we are migrating `document_inbox` to a new postgres table as the data structure is changing.
 By migrating to the new table we can ensure a release rollback can be done more easily.
@@ -116,7 +116,7 @@ However, be aware that all changes done to the inbox while running the system on
 Server PR: [Document Inbox](https://github.com/livingdocsIO/livingdocs-server/pull/7192)
 
 {{< feature-info "Editor URLs" "editor" >}}
-### Redirect editor URLs `/p/{projectHandle}/articles/{documentId}/*` to `/p/{projectHandle}/document/{documentId}/*` :fire:
+### Redirect Editor URLs `/p/{projectHandle}/articles/{documentId}/*` to `/p/{projectHandle}/document/{documentId}/*` :fire:
 
 We are introducing simplified URLs for the Livingdocs Editor. Moving forward, the following editor URLs are supported:
 
@@ -264,7 +264,7 @@ In this release, we've streamlined the editor toolbar to enhance its predictabil
 With this changes we are removing most editor state URLs and redirect URLs `/p/{projectHandle}/articles/{documentId}/*` to `/p/{projectHandle}/document/{documentId}/*`. As a result, each document has only one URL, `/p/{projectHandle}/document/{documentId}` and the old URLs will redirect to the document URL. More information can be found in the [Breaking Changes](#breaking-changes) section.
 
 {{< feature-info "Editor UI" "editor" >}}
-### Space optimisation for side panels :gift:
+### Space Optimisation for Side Panels :gift:
 
 The width of the wide side panels (e.g., Media Library) has been increased on large screens to provide additional space. On screens wider than 1920px, these panels will have a width of 800px. On smaller screens, the width remains unchanged at 600px.
 
@@ -275,7 +275,7 @@ Teaser side panels and the Document Inbox have been changed to wide side panels.
 If users notice overlapping components that negatively affect their experience, please contact your CSO manager.
 
 {{< feature-info "Search" "editor" >}}
-### Dashboards: search caching behaviour :gift:
+### Dashboards: Search Caching Behaviour :gift:
 
 We've enhanced the dashboard search functionality within modals by making the caching behavior configurable. Previously, search phrases were cached and reused when reopening the same search, which could be inconvenient for workflows where the same search is rarely repeated.
 
@@ -347,7 +347,7 @@ throw validationError({
 ```
 
 {{< feature-info "Dashboards" "editor" >}}
-### Table dashboards: Direct publish without safeguard :gift:
+### Table Dashboards: Direct Publish Without Safeguard :gift:
 
 When publishing a document from Table Dashboard cells there are safeguards in place to ensure document quality. This safeguards make sure that it is not possible to directly publish when there are too many changes or document is still unpublished.
 
@@ -373,7 +373,7 @@ Those safeguards can now be disabled with the Editor configuration below. Please
 ```
 
 {{< feature-info "Integrations" "server" >}}
-### Retresco support for "Main Entities" :gift:
+### Retresco Support for "Main Entities" :gift:
 
 In addition to the regular entity recognition, Retresco has introduced the "Main Entities" concept. "Main Entities" can also be automatically detected and labelled in the Topic Management System (TMS from version 2.4.0). "Main Entities" are determined using an internal relevance score based on frequency and position in the text and describe the content focus of the document. This enables a more precise classification of articles to topic pages and automatically filters out less relevant content.
 
@@ -382,7 +382,7 @@ To support this new concept, we have extended our storage schema for Retresco en
 No changes are required for "Main Entities" to work, other than enabling main entities in Retresco. Currently, main entities are not marked in the Livingdocs UI. They appear as regular entities.
 
 {{< feature-info "Integrations" "server" >}}
-### iMatrics test environment support :gift:
+### iMatrics Test Environment Support :gift:
 
 To support iMatrics test environments, we are adding a new iMatrics project configuration property to specify whether the iMatrics test environment should be used. By default, it is set to `false`.
 
@@ -395,7 +395,7 @@ integrations: {
 ```
 
 {{< feature-info "Metadata" "server" >}}
-### `li-system-text` metadata plugin :gift:
+### `li-system-text` Metadata Plugin :gift:
 
 This release a new system metadata plugin becomes available: `li-system-text`. `li-system-text` is a simple text value store that behaves like `li-text`, but belongs to the system metadata.
 
@@ -407,7 +407,7 @@ Please note that it is only available as document metadata, no other contexts.
 Further details can be found on the [plugin documentation page](({{< ref "/reference/document/metadata/plugins/li-system-text" >}})).
 
 {{< feature-info "Integrations" "editor" >}}
-### Desknet -> Kordiam editor UI updates :gift:
+### Desknet -> Kordiam Editor UI Updates :gift:
 
 In August 2024, it was announced that [Desk-Net would be renamed to Kordiam](https://support.kordiam.io/hc/en-us/articles/14759979009948-Desk-Net-Becomes-Kordiam-Impact-on-Integrations).
 

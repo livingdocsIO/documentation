@@ -13,7 +13,7 @@ Livingdocs provides the ability to manage authors as structured data within thei
 
 The author management can be completely setup using the Project Setup.
 
-### Author content type
+### Author Content Type
 
 If you don't have an author content-type yet, create one on the server via the [CLI]({{< ref "/reference/cli/" >}}) as follows:
 
@@ -75,7 +75,7 @@ If you don't have an author content-type yet, create one on the server via the [
 Note that only one content-type in a project can have the `isAuthor` flag. In the metadata for your "Author" content-type you will want to add fields such as a profile picture, biography, etc.
 Once you're done setting up your author content-type, publish it via the [CLI]({{< ref "/reference/cli/" >}}).
 
-### Author reference
+### Author Reference
 
 In order to select an author for an article we need to reference it in the metadata of the article. The following JSON shows a metadata field of an article that holds a list of authors for it:
 
@@ -99,7 +99,7 @@ In order to select an author for an article we need to reference it in the metad
 
 The selected metadata property must be of type `li-document-reference` or `li-document-references`, depending on whether there is only one author or if there can be multiple authors.
 
-### Prefilling configuration
+### Prefilling Configuration
 
 If you want to prefill authors from the currently logged in user (see previous step), you need to associate users of the system with author records. This can be done in the server admin UI. The screenshot below shows the mapping on the user detail screen in the admin panel.
 

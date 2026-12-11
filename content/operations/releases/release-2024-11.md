@@ -56,11 +56,11 @@ To learn about the necessary actions to update Livingdocs to `release-2024-11`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No prior preparations (besides running `livingdocs-server migrate up`) are required before rolling out this release.
 
-### After the deployment
+### After the Deployment
 
 Related to migration of `document_metadata` table to `document_revisions` table. If the upgrade succeeded and it's definitive that you won't need to roll back (a few days), it's best to migrate all data to the new structure. To do that you can execute the command below.
 **Please make sure you have a few gigabytes of storage available in postgres before executing that command. It will rewrite all metadata and will probably take a while.**
@@ -119,7 +119,7 @@ livingdocs-server migrate up
 
 {{< feature-info "Internal" "server" >}}
 
-### document_metadata table migration to document_revisions :fire:
+### document_metadata Table Migration to document_revisions :fire:
 
 We have moved the `document_metadata` table to the `document_revisions` table to support better migrations and cleanup operations. The migration is done automatically when you run `livingdocs-server migrate up`.
 
@@ -147,7 +147,7 @@ We have made the validation of the `insertComponent` command stricter. Previousl
 
 {{< feature-info "Content Management" "editor" >}}
 
-### Move `appConfig.textcount` editor configuration :fire:
+### Move `appConfig.textcount` Editor Configuration :fire:
 
 `appConfig.textcount` configuration has been moved to `projectConfig.editorSettings.textCount`. If you still want to use this feature please migrate to `projectConfig.editorSettings.textCount`. Be careful, the textCount configuration needs to be written in camelCase in the new location.
 
@@ -155,7 +155,7 @@ We have made the validation of the `insertComponent` command stricter. Previousl
 
 {{< feature-info "Integrations" "server/editor" >}}
 
-### Desk-net Integrations :warning:
+### Desk-Net Integrations :warning:
 
 Desk-Net announced its rebranding to Kordiam. To align with this change, Livingdocs now calls their new API endpoint `kordiam.app` by default. We also added new Kordiam integrations and deprecated existing Desk-Net integrations, which will be removed in `release-2025-05`.
 
@@ -444,7 +444,7 @@ liServer.registerAssistant({
 
 {{< feature-info "Assistants" "editor" >}}
 
-### Assistants: Error messages :gift:
+### Assistants: Error Messages :gift:
 
 To further improve the [Assistants]({{< ref "/customising/assistants" >}}) we are adding two ways to return custom error messages. This helps to better inform the user on why an assistant
 couldn't fullfil its task.
@@ -606,7 +606,7 @@ webhooks: {
 
 {{< feature-info "Access Control Management" "server" >}}
 
-### `inboxWrite` access right :gift:
+### `inboxWrite` Access Right :gift:
 
 We are introducing an new `inbox` permission. This enables users to send contentTypes to the inbox without having write access for them. Users then need `read` and `inbox` access on the contentType to be able to search inboxes (read) and send something into the inbox (inbox). Setting the `update` permission contains the inbox permission.
 

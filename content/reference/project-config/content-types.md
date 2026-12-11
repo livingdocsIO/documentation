@@ -513,7 +513,7 @@ Component conditions are only active when the document revision is published. Be
 
 This feature is opt-in. If no component conditions are set in the document content then all components will be returned in the content. If you disable conditions at a later date the conditions will still be respected to avoid any unwanted/unscheduled data from being returned by the API.
 
-## Public API config
+## Public API Config
 
 The `publicationIndex` config allows you to define how documents of this content-type are indexed into the elastic search publication index which in turn is used by the public API. You can for example change the date field by which API results are sorted.
 

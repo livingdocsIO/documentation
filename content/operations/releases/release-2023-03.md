@@ -173,7 +173,7 @@ References:
 
 - [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5063)
 
-### Drop Imagemagick support :fire:
+### Drop Imagemagick Support :fire:
 
 The usage of it was discouraged since a long time because of security issues.
 Remove the server config property `mediaLibrary.images.processingStrategy`.
@@ -182,7 +182,7 @@ References:
 
 - [PR Server](https://github.com/livingdocsIO/livingdocs-server/pull/5095)
 
-### Do not support running the core tests in a downstream editor :fire:
+### Do Not Support Running the Core Tests in a Downstream Editor :fire:
 
 :fire: Remove testing core editor tests from a downstream with `npm explore @livingdocs/editor -- npm test`
 :fire: If you copied the testing setup of Livingdocs, you have to add `"angular-mocks": "^1.8.3"` in your `devDependencies`.
@@ -246,7 +246,7 @@ Breaking Change: `release-2023-03`
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6153)
 
-### Deprecate Display Filter config for category
+### Deprecate Display Filter Config for Category
 
 The Display Filter of a metadata property of type `li-category` should be reconfigured as `{metadataPropertyName: 'category'}`
 

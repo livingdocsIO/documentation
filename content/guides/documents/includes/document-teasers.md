@@ -50,7 +50,7 @@ module.exports = {
 }
 ```
 
-### Register components
+### Register Components
 
 This component we add to the project settings under the `components` property to be able to use the component.
 
@@ -334,7 +334,7 @@ By adding this dashboard to `contentType.editor.documentEditingToolbar.documentD
 }
 ```
 
-## Enabling Drag and Drop to create Teaser Components
+## Enabling Drag and Drop to Create Teaser Components
 
 All there is to do now, is adding a bit of config to let the system know, which Teaser Component should be created when dropping an Article card (source) from that dashboard into any document (target).
 

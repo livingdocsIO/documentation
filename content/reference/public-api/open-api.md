@@ -17,7 +17,7 @@ The easiest way to import the current endpoint collection is from a URL, both Po
 {{< openapi "/openapi.json" >}}
 ```
 
-## Release specific versions
+## Release Specific Versions
 
 All available Versions:
 {{< openapi-list >}}

@@ -140,7 +140,7 @@ Retresco marks the strongest tags in a document as main entities in the `isMain`
 
 Toggling a tag stores the new value in `isMain` and sets `userOverrideIsMain: true`. Once set, the tag stays even if Retresco no longer detects it, and re-enrichment no longer overwrites the editor's choice.
 
-## Re-enrich Documents
+## Re-Enrich Documents
 
 If you want to use the re-enrich feature from Retresco, you will need to configure the webhook and token in Retresco's website.
 

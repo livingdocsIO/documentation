@@ -4,7 +4,7 @@ description: Use the import API for large document imports
 weight: 3
 ---
 
-## Foreword and import statistics
+## Foreword and Import Statistics
 
 Importing millions of documents from legacy systems into Livingdocs takes time. We observed these numbers:
 
@@ -15,7 +15,7 @@ During these observations, memory usage was around ~4GB or RAM und 25Mbps of inb
 
 If no images are imported, a lot more documents could be imported.
 
-## Custom document IDs
+## Custom Document IDs
 
 During a migration of an existing system, it is best practice to migrate all entries of the old system into Livingdocs.
 To ease the migration, we want to support user-defined identifiers, so a custom import script can reuse existing identifiers.
@@ -73,7 +73,7 @@ curl -k -X POST "https://server.livingdocs.io/api/{{< api-version >}}/import/doc
 EOF
 ```
 
-## Custom publication dates
+## Custom Publication Dates
 
 When importing articles from legacy systems, you should be setting the `publicationDate`. The `publicationDate` can be found in the [Public API]({{< ref "/reference/public-api" >}}) or [Import API reference documentation]({{< ref "/customising/advanced/import-api.md" >}}).
 

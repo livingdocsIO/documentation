@@ -81,11 +81,11 @@ To learn about the necessary actions to update Livingdocs to `release-2026-09`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
@@ -102,7 +102,7 @@ The migration executes quickly and does not lock write-heavy tables.
 livingdocs-server migrate up
 ```
 
-### After the deployment
+### After the Deployment
 
 #### Reindex the Media Library Elasticsearch Index
 
@@ -234,7 +234,7 @@ There is also a transitional option. Adding this line at the top of the SCSS fil
 
 Custom UI then renders as before, which buys time to update the markup. The file is kept around for a while but will eventually be removed, so treat the import as a bridge rather than a fix.
 
-### Removal of the editor.imageCrop configuration
+### Removal of the editor.imageCrop Configuration
 
 The editor cropping tool was rebuilt in this release (see [Improved Image Cropping](#improved-image-cropping)). Its settings were specific to the old tool and have been removed without replacement.
 
@@ -335,7 +335,7 @@ Run `INFO server` against the configured Redis or Valkey instance and read `redi
 
 Upgrade the instance to v8 or newer.
 
-### Deprecation of the Public API Versions v1 and beta
+### Deprecation of the Public API Versions v1 and Beta
 
 **Codes:** `LIDEP089-v1`, `LIDEP089-beta`
 
@@ -433,7 +433,7 @@ For more information, see the [doc-image directive]({{< ref "/reference/document
 
 Not every image arrives with a title or description. When metadata is missing, the filename is often the only thing that identifies an image. Editors can now search for images by their filename, and read or copy the full name straight from the detail view.
 
-#### Find images by any part of the filename
+#### Find Images by Any Part of the Filename
 
 Media Library text search now matches any part of a filename, not just the beginning. Matching is case-insensitive and needs at least three characters. Searching for `AXZ87D3X` finds `imago-AXZ87D3X-john-doe-cc.jpg`.
 
@@ -447,7 +447,7 @@ livingdocs-server elasticsearch-index --handle li-media --recreate -y
 `--recreate` deletes and rebuilds the index in place, so media search returns incomplete results while it runs (roughly 6,000 to 7,000 entries per second). Plan it for a low-traffic window.
 {{< /info >}}
 
-#### Read and copy the full filename
+#### Read and Copy the Full Filename
 
 In the media detail view, the "Information" section now shows the complete filename instead of truncating it to a single line. A copy button next to it grabs the full name in one click, which makes long agency filenames and stock IDs easy to reuse.
 
@@ -502,7 +502,7 @@ Image collections are where images are curated together for later use. They had 
 - **Display settings.** The display settings dropdown is now on collections and inboxes as well. Preferences are saved globally rather than per dashboard, so a choice carries across views.
 - **Drag and drop with multiselect.** Multiple selected images can be dragged at once within a collection.
 
-#### Configurable image cards
+#### Configurable Image Cards
 
 Image cards in collections and inboxes can now use a `dashboardCardConfigurations` entry, the same mechanism the media library dashboards use. The referenced configuration has to exist and be based on `liMediaLibraryCard`, otherwise project config validation fails. Where a card configuration adds metadata fields, the display settings dropdown gains a "metadata" option.
 

@@ -31,11 +31,11 @@ Clone the code at https://github.com/livingdocsIO/dpa-example and follow the set
 
 Make sure that you could successfully import an example DPA article to your Livingdocs sandbox project. The following steps will build upon this.
 
-## Hands-on: adapt the boilerplate
+## Hands-On: Adapt the Boilerplate
 
 For this part, you will need to write some code. We will adapt the [DPA Example boilerplate](https://github.com/livingdocsIO/dpa-example) and change the mapping such as to import DPA articles into the living-stories design.
 
-### Create a new project on Livingdocs
+### Create a New Project on Livingdocs
 
 First, you will need to create a new project in your Livingdocs account. Over the main menu, choose "Create new Project". On the following screen, select the "Living Stories" Design and give your project any name.
 
@@ -52,7 +52,7 @@ replacing 'your-new-token' with the API Token you just created for your new proj
 Now, start your local DPA Example setup and run the example import as before.
 You will see that the article and image(s) were correctly imported. But it's still using the living-times design, not the living-stories. Lets change that now.
 
-### Change the target design
+### Change the Target Design
 
 The Livingdocs service uses a so-called embedded design. This means that all designs are stored in the database and not globally. Instead of the global name 'living-stories', the actual design instance in your project will have a name of the form `p:${projectId}:${channelId}`. The reason is simple: your project design is not fixed, you can change it to anyhting you like. The fact that it starts out the same as the living-times design is mere convenience.
 
@@ -68,7 +68,7 @@ Once this is done, run the import again. You should get an error this time. Navi
 
 (Note: if the DPA article is really minimal and the actual components are no different in living-times than in living-stories then this sanity check might actually succeed. Not to worry.)
 
-### Changing the design mapping
+### Changing the Design Mapping
 
 Once again, open your code editor. Open the file `document_mapper.js`. This file allows you to customize 3 types of data for your import target:
 

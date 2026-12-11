@@ -23,12 +23,12 @@ In order to go from a reference design to an embedded design the following steps
 - setup an asset workflow (css and js)
 - migrate all existing documents to the embedded design
 
-## Migrate design config
+## Migrate Design Config
 
 The rules on how to migrate the design are described [here]({{< ref "/reference/document/document-design/legacy-design/design-config-v1-to-v2" >}}).
 We have an unofficial helper script that can be used. It can be considered an alpha version and has successfully been used to migrate several projects. We want to test it some more before we take it to the official command list.
 
-### For the adventurous
+### For the Adventurous
 
 The script can be called from the code repository of the [livingdocs-cli](https://github.com/livingdocsIO/livingdocs-cli).
 With the checked out code, you can run the following command from the CLI:
@@ -43,7 +43,7 @@ The task will create a file `design_settings` and a `components` folder with all
 
 Please manually check the migrated design before pushing it to a productive system.
 
-## Add design to your server
+## Add Design to Your Server
 
 In your server project you will want to add a seeding config containing your new design. An example for a local seeding config is given below.
 
@@ -82,11 +82,11 @@ If you already have a project config, make sure that you require the new file `d
 
 You can easily test your embedded desig with a local seeding config by just restarting the server and observing the command line. If the project seeding succeeds, your config is fine.
 
-## Setup asset workflow
+## Setup Asset Workflow
 
 Design assets need to be accessible for both the editor as well as the end-user facing delivery. We strongly recommend the use of a high availability object storage like AWS S3, Google Cloud (Object) Storage or any other object storage. Usually you can setup a CDN in front of your object storage to optimize your asset delivery and consumption.
 
-### Design assets configuration
+### Design Assets Configuration
 
 In the `design_settings` file (see above), you can specify the location where your required assets are located:
 
@@ -107,7 +107,7 @@ In the `design_settings` file (see above), you can specify the location where yo
 
 We recommend prefixing your assets with a versioning e.g. `1.0.0`, `1.0.1` (semantic versioning) which allows to roll back to a specific verison, gives better control over caching policies and provides a better ground for reasoning in case of debugging and communication.
 
-### Design assets publishing workflow
+### Design Assets Publishing Workflow
 
 Ideally you have a webpack (or similar) development setup in your delivery project which allows to work on the design locally and observe the changes directly. Once you are happy with your changes, you'd build your assets and use a upload script to publish your new design version to the object storage. As steps:
 
@@ -118,7 +118,7 @@ Ideally you have a webpack (or similar) development setup in your delivery proje
 5. Optionally, you can migrate old documents to the new design version (automatically created via the project seeding)
 6. Done, the editor would use the new entries now, you can read the design version from the project configuration also in the delivery project to make sure you have a single point of truth (allows to roll back etc.)
 
-## Migrate old documents to embedded design
+## Migrate Old Documents to Embedded Design
 
 Move all documents to the embedded design before you upgrade to {{< release "release-2026-11" >}}. After the upgrade, a document whose current draft or publication still uses a referenced design can no longer be opened, edited, saved or published.
 

@@ -16,7 +16,7 @@ Key features
 
 # Guide
 
-## 1) Add your own metadata field on the server
+## 1) Add Your Own Metadata Field on the Server
 
 As a first step, you have to configure a proofreading task metadata field. Later this field will be used to show documents on the right place on the proofreading dashboard (sort order, filter, status)
 
@@ -48,7 +48,7 @@ References:
 The metadata field `my-proofreading` should be searchable by the proofreading dashboard later. Therefore you have to extend the Elasticsearch document mapping.
 You will find an example on the [server](https://github.com/livingdocsIO/livingdocs-server/blob/cb91a7913149293e2d8562f98c085bb46da41d60/example-server/metadata/es_metadata_mapping_v6.json#L59-L118).
 
-## 2) Register your custom dashboard on the editor
+## 2) Register Your Custom Dashboard on the Editor
 
 As a second step you have to register a custom dashboard in the project config.
 
@@ -69,7 +69,7 @@ References:
 
 - [Project Config]({{< ref "/reference/project-config/editor-settings" >}})
 
-## 3) Add your custom dashboard to the menu
+## 3) Add Your Custom Dashboard to the Menu
 
 As third step you can add the custom dashboard to the [main navigation]({{< ref "/reference/project-config/editor-settings" >}}).
 
@@ -93,7 +93,7 @@ References:
 
 - [Project Config]({{< ref "/reference/project-config/editor-settings" >}})
 
-## 4) Customise a card on the dashboard
+## 4) Customise a Card on the Dashboard
 
 If the default dashboard card for proofreading dashboards doesn't meet all your requirements, you can bring your own dashboard card, which can differ both in design and behaviour.
 

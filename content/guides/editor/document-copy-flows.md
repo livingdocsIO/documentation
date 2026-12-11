@@ -12,7 +12,7 @@ The [Declarative Document Copy (Legacy)]({{< ref "/guides/editor/declarative-doc
 
 Document Copy Flows provide a flexible way to create copies of documents. Copies can be cloned documents (if you return nothing from the function) or modified documents which can be of another content type, with different content and metadata.
 
-## Register a server function
+## Register a Server Function
 
 Most of the logic for a copy flow will be defined within the copy function. You can register copy functions using the `liServer.registerCopyFunctions` method, which accepts an array of objects containing a unique `handle` and a `copy` function.
 
@@ -57,7 +57,7 @@ liServer.registerCopyFunctions([
 
 The source document's inbox is copied to the new document when it is created ({{< added-in "release-2026-07" >}}). Inbox entries that the target document's inbox config does not permit are skipped. If that leaves an inbox group empty, the empty group is still copied.
 
-## Add document copy flow to `projectConfig`
+## Add Document Copy Flow to `projectConfig`
 
 ### Minimal
 
@@ -138,7 +138,7 @@ In order to customise the copy function further you can also customise the label
 }
 ```
 
-## Enable copy flow in `contentTypeConfig`
+## Enable Copy Flow in `contentTypeConfig`
 
 Finally, you need to enable the copy flow for each content type that should be able to use it. To do this you provide a reference to the copy flow you defined in the project config by using the `handle` as the value for the `useDocumentCopyFlow` property.
 
@@ -156,7 +156,7 @@ Finally, you need to enable the copy flow for each content type that should be a
 
 Once a content type references a copy flow, Copy opens the copy flow dialog and the [default copy](#default-copy) is no longer available for that content type.
 
-## Default copy
+## Default Copy
 
 {{< added-in "release-2026-11" block >}}
 

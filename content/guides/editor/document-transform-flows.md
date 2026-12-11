@@ -12,7 +12,7 @@ The [Declarative Document Copy (Legacy)]({{< ref "/guides/editor/declarative-doc
 
 Document Transform Flows provide a flexible way to modify a document while keeping the same `documentId`. It is possible to modify the content type, title, content, metadata and translations of a document. However, once a document has been published it is no longer possible to transform it.
 
-## Register a server function
+## Register a Server Function
 
 Most of the logic for a transform flow will be defined within the transform function. You can register transform functions using the `liServer.registerTransformFunctions` method, which accepts an array of objects containing a unique `handle` and a `transform` function.
 
@@ -55,7 +55,7 @@ liServer.registerTransformFunctions([
 ])
 ```
 
-## Add document transform flow to `projectConfig`
+## Add Document Transform Flow to `projectConfig`
 
 ### Minimal
 
@@ -139,7 +139,7 @@ In order to customise the transform function further you can also customise the 
 }
 ```
 
-## Enable transform flow in `contentTypeConfig`
+## Enable Transform Flow in `contentTypeConfig`
 
 Finally, you need to enable the transform flow for each content type that should be able to use it. To do this you provide a reference to the transform flow you defined in the project config by using the `handle` as the value for the `useDocumentTransformFlow` property.
 

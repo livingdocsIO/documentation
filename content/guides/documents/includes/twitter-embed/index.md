@@ -9,7 +9,7 @@ Deprecated: This approach is still working, but we propose to use [oEmbed]({{< r
 This guide will show you how to add a custom Include for Twitter. We will show the implementation for the design, server and editor.
 This is more of a quick-guide where you can just copy and paste code. For a deeper understanding you can dive into [Includes Overview]({{< ref "/reference/document/includes" >}}).
 
-## Component definition
+## Component Definition
 
 In the `projectConfig` you define a twitter component.
 
@@ -31,7 +31,7 @@ In the `projectConfig` you define a twitter component.
 
 (Don't forget to add this to the contentTypes where you want to use this component)
 
-## Server - rendering the include and defining the service
+## Server - Rendering the Include and Defining the Service
 
 In the server you will define the `twitterInclude` service.
 
@@ -89,7 +89,7 @@ async function renderTweet(params, context) {
 }
 ```
 
-## Editor - Sidebar and trigger twitter script
+## Editor - Sidebar and Trigger Twitter Script
 
 You will have to define two things, the sidebar where one can paste the embed code or twitter link and in certain cases once the script has already loaded you will need to trigger it again. For example when components are moved or a second twitter component been pasted in the same document.
 

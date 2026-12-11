@@ -107,7 +107,7 @@ We added 3 new possibilities to select data for custom attributes in the text fo
 
 ## Breaking Changes :fire:
 
-### Migrate the database
+### Migrate the Database
 
 It's a simple/fast migration with no expected data losses.
 
@@ -170,7 +170,7 @@ References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4047)
 
-### Button cleanup iteration 1 :fire:
+### Button Cleanup Iteration 1 :fire:
 
 If you have any custom UI in your downstream that makes use of any of the following you want to read this:
 
@@ -195,7 +195,7 @@ This will define the removed classes and variables within your SCSS file tree. Y
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4656)
 
-### Button cleanup iteration 2 :fire:
+### Button Cleanup Iteration 2 :fire:
 
 If you have any custom UI in your downstream that makes use of any of the following you want to read this:
 

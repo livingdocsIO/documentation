@@ -51,7 +51,7 @@ Please consult the list below in case your security team needs to verify and whi
 - **CDN (optional, eg. fastly, keyCDN, Cloudfront, Cloudflare)**:
   - Caching for static assets
 
-### External services whitelist
+### External Services Whitelist
 
 ### Editor
 
@@ -82,7 +82,7 @@ The following external service hosts have to be whitelisted on the proxy for the
 
 - The host to your Livingdocs Server (if it's not in the same network)
 
-### Connecting to external services through a proxy
+### Connecting to External Services Through a Proxy
 
 Often times, the application processes are not allowed to have direct access to the internet for security reasons. In this case, Livingdocs can be configured to run all outgoing connections through a proxy
 

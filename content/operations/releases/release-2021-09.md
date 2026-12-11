@@ -124,7 +124,7 @@ It's now possible to define a user group with "Restricted Users". Restricted use
   - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4465)
   - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3756)
 
-### Improve Keyboard Navigation and Viewport Focus in Editor (more Word like behavior) :tada:
+### Improve Keyboard Navigation and Viewport Focus in Editor (More Word Like Behavior) :tada:
 
 You can now use the arrow keys on your keyboard to navigate between different text components. The cursor position is maintained, so that the editor can always get back to where she started after navigating around. The viewport scrolls automatically if the cursor hits positions outside of the viewport. The same applies to navigation between comments in a document. The behavior is now much more in line with common text processors such as Microsoft Word.
 
@@ -134,7 +134,7 @@ You can now use the arrow keys on your keyboard to navigate between different te
 
 ## Breaking Changes :fire:
 
-### Migrate the database
+### Migrate the Database
 
 It's a simple/fast migration with no expected data losses.
 
@@ -145,7 +145,7 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-### Remove support for callbacks in multiple server API's :fire:
+### Remove Support for Callbacks in Multiple Server API's :fire:
 
 We removed Callback support in several server API's as we noticed many bugs originating from mixing callbacks and promises. So we continue to phase out callbacks in all APIs. In the next releases we will continue with the removal of callbacks in server API's. All server API's already support Promises, therefore you can prepare the downstream migration from Callbacks to Promises.
 
@@ -166,7 +166,7 @@ We removed Callback support in several server API's as we noticed many bugs orig
 - 🔥 remove callback support for emailApi (`server.features.api('li-emails')`) functions. Only promise based calls are supported
 - 🔥 remove callback support for routingApi (`server.features.api('li-routing')`) functions. Only promise based calls are supported
 
-#### Example how to migrate
+#### Example How to Migrate
 
 Search e.g. for `li-design-loader` and replace all your code from a callback to a promise based approach (async/await). Please also consider your tests.
 
@@ -254,13 +254,13 @@ References:
 - [emailApi PR](https://github.com/livingdocsIO/livingdocs-server/pull/3927)
 - [routingApi PR](https://github.com/livingdocsIO/livingdocs-server/pull/3923)
 
-### Do not support callbacks in includes anymore (removed rendering.function) :fire:
+### Do Not Support Callbacks in Includes Anymore (Removed rendering.function) :fire:
 
 🔥 removed `rendering.function` (callback) support in includes. Use `rendering.render` (promise) instead. (Tip: search for `rendering: {` to find potentially affected functions)
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3872)
 
-### Remove support for worker-farm and worker-nodes strategies :fire:
+### Remove Support for worker-farm and worker-nodes Strategies :fire:
 
 There is no worker strategy available and settable anymore for the migration and render pipeline feature. All migrations are computed in the same process (formerly known as `in-process` strategy)
 
@@ -366,29 +366,29 @@ References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3643)
 
-### Always activate copy component feature :fire:
+### Always Activate Copy Component Feature :fire:
 
 🔥 Remove editor config `copy.componentCopyEnabled`. The setting has no effect anymore, component copy is always enabled.
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4476)
 
-### Show insert component filter if there are more than 8 components :fire:
+### Show Insert Component Filter if There Are More Than 8 Components :fire:
 
 🔥 Remove editor config `app.editor.insertPanel.useAdvancedComponentGroups`. The setting has no effect anymore. The filter on the insert panel is always shown if there are more than 8 components.
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/4477)
 
-### Data-Migration: remove callback support :fire:
+### Data Migration: Remove Callback Support :fire:
 
 🔥 The callback-based function `migrate` has been removed for a file data-migration. Use the promise based function `migrateAsync` instead.
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/3819)
 
-### Fix JSON patch operation of MediaLibraryEntries :fire:
+### Fix JSON Patch Operation of MediaLibraryEntries :fire:
 
 We had some invalid data structures when an asset in the media library got replaced.
 
-#### Required action for downstreams :fire:
+#### Required Action for Downstreams :fire:
 
 In case you had the replaceAsset functionality enabled, you might want to fix invalid data structures. To check whether there are existing archived assets, please execute that query:
 

@@ -3,7 +3,7 @@ title: NPM Packages
 hideSectionTeaser: true
 ---
 
-## Livingdocs npm packages
+## Livingdocs npm Packages
 
 The Livingdocs core is distributed via private npm packages.
 As a customer, you can get a token to access them and install them in your custom projects:

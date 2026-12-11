@@ -14,7 +14,7 @@ menus:
 
 {{< github "livingdocsIO/livingdocs-cli" "Livingdocs command line utility" >}}
 
-## When to use the CLI
+## When to Use the CLI
 
 The `livingdocs-cli` is used to update a Livingdocs [Project Config](.././project-config).
 

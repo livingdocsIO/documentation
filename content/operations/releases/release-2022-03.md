@@ -53,7 +53,7 @@ header:
 
 ## Highlights
 
-### Editing improvements
+### Editing Improvements
 
 With this release we improved some behavior during editing a document:
 
@@ -109,7 +109,7 @@ References:
 - [Metadata editing PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5022)
 - [Support for li-category / li-document-reference](https://github.com/livingdocsIO/livingdocs-editor/pull/5043)
 
-### Retresco integration
+### Retresco Integration
 
 We integrated `Retresco` tagging system to automatically add tags to a document with a nice UI. The supported functionality is:
 
@@ -143,7 +143,7 @@ References:
 
 ## Breaking Changes :fire:
 
-### Migrate the database :fire:
+### Migrate the Database :fire:
 
 It's a simple/fast migration with no expected data losses.
 
@@ -161,7 +161,7 @@ livingdocs-server migrate up
 
 :fire: Support for Postgres 9 + 10 has been removed, Please Update to Postgres 14 (11+ is supported).
 
-### Migrate knex transactions to pg :fire:
+### Migrate knex Transactions to pg :fire:
 
 💣 The knex instance on `liServer.db.connection` is deprecated
 :fire: Knex transactions aren't compatible with Livingdocs anymore. Please use `db.begin` instead:
@@ -177,7 +177,7 @@ liServer.db.begin(async (trx) => {
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4163)
 
-### Remove columns from documents / document_publication_events table :fire:
+### Remove Columns from Documents / document_publication_events Table :fire:
 
 💣 Remove `metadata_id`, `channel_id`, `content_type` and `document_type` columns from the `documents` table
 💣 Remove `channel_id`, `content_type` and `document_type` columns from the `document_publication_events` table
@@ -186,7 +186,7 @@ Those changes shouldn't affect any downstream, but in case there are direct sql 
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4165)
 
-### Remove support for callbacks in multiple server API's :fire:
+### Remove Support for Callbacks in Multiple Server API's :fire:
 
 We removed Callback support in several server API's as we noticed many bugs originating from mixing callbacks and promises. So we continue to phase out callbacks in all APIs. In the next releases we will continue with the removal of callbacks in server API's. All server API's already support Promises, therefore you can prepare the downstream migration from Callbacks to Promises.
 
@@ -204,7 +204,7 @@ References:
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4194)
 - [Server PR2](https://github.com/livingdocsIO/livingdocs-server/pull/3938)
 
-### Reject registering unknown publication hooks :fire:
+### Reject Registering Unknown Publication Hooks :fire:
 
 Until now, you were able to register a publication hook with any name, even when the hook had no effect.
 
@@ -290,13 +290,13 @@ async postPublishHookAsync (params) {
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4259)
 
-### Rename metadata.onPublish hook to metadata.onPreparePublish hook :fire:
+### Rename metadata.onPublish Hook to metadata.onPreparePublish Hook :fire:
 
 🔥 rename `metadata.onPublish` hook to `metadata.onPreparePublish` hook (API stays same)
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4264)
 
-### unpublishHook parameter change :fire:
+### unpublishHook Parameter Change :fire:
 
 :fire: Change the parameters in `unpublishHook`.
 
@@ -314,13 +314,13 @@ async unpublishHookAsync ({documentVersion}) {
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4123)
 
-### Document Inbox - remove position parameter :fire:
+### Document Inbox - Remove Position Parameter :fire:
 
 The `position` parameter can no longer be passed to `server.features.api('li-document-inbox').removeItem({})` or `POST /documents/:documentId/inbox-remove`
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4081)
 
-### Remove support for callbacks in projectApi :fire:
+### Remove Support for Callbacks in projectApi :fire:
 
 We removed Callback support in several server API's as we noticed many bugs originating from mixing callbacks and promises. So we continue to phase out callbacks in all APIs. In the next releases we will continue with the removal of callbacks in server API's. All server API's already support Promises, therefore you can prepare the downstream migration from Callbacks to Promises.
 
@@ -330,7 +330,7 @@ You can find migration a migration example [here]({{< ref "/operations/releases/
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4160)
 
-### Document Search - Don't search for exact document id matches :fire:
+### Document Search - Don't Search for Exact Document ID Matches :fire:
 
 :fire: `server.features.api('li-documents').document.find()` will no longer search by id if the search string is numeric.
 
@@ -351,7 +351,7 @@ Tasks v1 is deprecated since 2 years. We removed it, because no customers use it
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4196)
 
-### Remove server config search.documentsMetadataFields :fire:
+### Remove Server Config search.documentsMetadataFields :fire:
 
 🔥 remove server config `search.documentsMetadataFields`
 
@@ -359,13 +359,13 @@ This config must not be defined anymore, because all metadata are returned when 
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4273)
 
-### Remove server event mediaLibraryEntry.added :fire:
+### Remove Server Event mediaLibraryEntry.added :fire:
 
 🔥 remove server event `mediaLibraryEntry.added`. Use `mediaLibraryEntry.create` instead (same API)
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4270)
 
-### desk-net access removed for read API token :fire:
+### Desk-Net Access Removed for Read API Token :fire:
 
 :fire: removed `desk-net` access for document read API token
 
@@ -373,7 +373,7 @@ If you want to have access to Desk Net with your API token, you need to add the 
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4225)
 
-### Filter unconfigured metadata in publicApi :fire:
+### Filter Unconfigured Metadata in publicApi :fire:
 
 Unconfigured metadata are now filtered from the `publicApi`. After a project configuration is updated the metadata properties not configured anymore will be filtered immediately. When saving a document from the editor with an unconfigured property the save will now succeed and unconfigured properties are 'ghosted' in the save operation. The importer will still throw errors for unconfigured metadata properties.
 
@@ -381,7 +381,7 @@ Unconfigured metadata are now filtered from the `publicApi`. After a project con
 
 References: [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4228)
 
-### Render default UI component per metadata type :fire:
+### Render Default UI Component per Metadata Type :fire:
 
 For some metadata plugins, a default UI component is now rendered if `config.hideFromForm` is not set to `true` for a specific metadata property.
 
@@ -405,7 +405,7 @@ add `hideFromForm: true` to the metadata config for any metadata property you wa
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5041)
 
-### Use Vue based form rendering by default :fire:
+### Use Vue Based Form Rendering by Default :fire:
 
 🔥 editor config `app.metadata.useVueBasedFormRendering` has no effect anymore (remove the config)
 
@@ -416,7 +416,7 @@ Any downstream AngularJS based custom UI component should work as expected. If y
 
 References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5016)
 
-### Remove group property in mainNavigation config :fire:
+### Remove Group Property in mainNavigation Config :fire:
 
 :fire: Remove support for the `group` property within an `editorSettings.mainNavigation` item.
 
@@ -583,7 +583,7 @@ editorSettings: {
 }
 ```
 
-### Button group improvement :fire:
+### Button Group Improvement :fire:
 
 If you have any custom UI in your downstream that makes use of any of the following you want to read this:
 
@@ -645,7 +645,7 @@ References:
 
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4062)
 
-### Config ui.component in metadata plugin config
+### Config ui.component in Metadata Plugin Config
 
 Configuring `ui.component` with the default component name for a type is now deprecated. Please consult the [documentation]({{< ref "/reference/document/metadata/plugins" >}}) to learn about the default components per type. If you have the default component configured, please remove the `ui.component` configuration.
 

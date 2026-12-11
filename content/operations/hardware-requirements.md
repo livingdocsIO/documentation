@@ -8,7 +8,7 @@ tags: [operations]
 
 The hardware requirements greatly depend on your use case. However, you can find a general evaluation and some example installations below.
 
-## General assessment
+## General Assessment
 
 We recommend to use the provided Docker containers, so there might be additional overhead for managing the images.
 
@@ -40,15 +40,15 @@ Elasticsearch is a memory demanding process compared to the rest modules of the 
 
 ### Services
 
-#### Cloud storage
+#### Cloud Storage
 
 The storage your installation needs is directly coupled to the documents (images, videos and files) you upload and store. Cloud storage is easily scalable, so you should not expect any troubles here.
 
-## Real life examples
+## Real Life Examples
 
 Below you can find an overview of real life installations.
 
-### Minimum requirements
+### Minimum Requirements
 
 We are running Livingdocs in a managed Kubernetes instance for development purposes. This can be interpreted as the minimum requirements (no high availability and limited performance requirements).
 
@@ -75,7 +75,7 @@ We are running Livingdocs in a managed Kubernetes instance for development purpo
 
 Most services are running within Kubernetes except PostgresSQL and Storage.
 
-### Scaled production example Azure
+### Scaled Production Example Azure
 
 Below you can find an example production setup hosted in Azure without the delivery system.
 

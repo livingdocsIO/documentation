@@ -8,7 +8,7 @@ weight: 1
 
 Document Print Flows provide a flexible way to create print copies of web documents. They can also be used to create web versions of print documents in situations where the print version was created first. They are configured in a similar way to [Document Copy Flows]({{< ref "/guides/editor/document-copy-flows" >}}), with the server functions handling most of the logic. The main difference is that there is a 1:1 relationship between a print and web document, and they use a different UI to initiate the copy. There are also additional indicators within the UI to show the status of the linked documents.
 
-## Register a server function
+## Register a Server Function
 
 You can register print copy functions using the `liServer.registerPrintFunctions` method, which accepts an array of objects containing a unique `handle` and a `copy` function.
 
@@ -45,7 +45,7 @@ liServer.registerPrintFunctions([
 
 The source document's inbox is copied to the new document when it is created ({{< added-in "release-2026-07" >}}). Inbox entries that the target document's inbox config does not permit are skipped. If that leaves an inbox group empty, the empty group is still copied. Re-running a print flow to check the source for changes does not modify the inbox.
 
-## Add document print flow to `projectConfig`
+## Add Document Print Flow to `projectConfig`
 
 ### Minimal
 
@@ -97,7 +97,7 @@ In order to customise the print flow further you can set the label, description 
 }
 ```
 
-## Enable print flow in `contentTypeConfig`
+## Enable Print Flow in `contentTypeConfig`
 
 Finally, you need to enable the print flow for each content type that should be able to use it. To do this you provide a reference to the print flow you defined in the project config by using the `handle` as the value for the `useDocumentPrintFlow` property.
 

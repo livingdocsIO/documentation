@@ -42,7 +42,7 @@ Expert Search uses the [Search Filters Query DSL]({{< ref "/reference/public-api
 
 A top-level array is treated as an AND.
 
-### Searching nested fields
+### Searching Nested Fields
 
 {{< added-in "release-2026-09" block >}}
 

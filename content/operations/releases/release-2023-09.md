@@ -69,7 +69,7 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-### Drop support for AngularJS metadata plugins 🔥
+### Drop Support for AngularJS Metadata Plugins 🔥
 
 Custom AngularJS metadata plugins are no longer supported. You should migrate to [core metadata plugins]({{< ref "/reference/document/metadata/plugins" >}}). If you cannot replace AngularJS plugins with core plugins: contact your Livingdocs customer manager before you write new plugins in Vue. You can find a [guide]({{< ref "/customising/angular-migration/metadata-plugins" >}}) to migrate your AngularJS metadata plugins to Vue.
 
@@ -77,13 +77,13 @@ This includes Angular Metadata UI components, Metadata Services, mixing custom U
 
 - [Editor PR: Remove Angular Metadata Support](https://github.com/livingdocsIO/livingdocs-editor/pull/7043)
 
-### Drop support for Legacy Dashboards 🔥
+### Drop Support for Legacy Dashboards 🔥
 
 Support for Legacy Dashboards has been removed in favor of the new Table Dashboards. If you are using a legacy dashboard, you should migrate to the new [Table Dashboard]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}}).
 
 - [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
-### Drop support for most filters in Editor Config 🔥
+### Drop Support for Most Filters in Editor Config 🔥
 
 Support for 4 Editor Config `filters.*` has been removed. Please use specific [Table Dashboards]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}}) instead.
 
@@ -94,44 +94,44 @@ Support for 4 Editor Config `filters.*` has been removed. Please use specific [T
 
 * [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
-### Drop support for Editor Config filters.documentListList 🔥
+### Drop Support for Editor Config filters.documentListList 🔥
 
 The Editor Config `filters.documentListList` has no effect anymore. Configure the filters for the document-list search dashboard in the Project Config at `editorSettings.documentLists.dashboard.displayFilters`.
 
 - [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
-### Drop support for Editor Config documents.useLegacyDashboards 🔥
+### Drop Support for Editor Config documents.useLegacyDashboards 🔥
 
 Editor Config `documents.useLegacyDashboards` has no effect anymore.
 Support for Legacy Dashboards has been dropped. Livingdocs will automatically generate a Table Dashboard with default display filters if no dashboard is explicitly defined.
 
 - [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
-### Drop support for Editor Config search.articleSearch.listItemComponent 🔥
+### Drop Support for Editor Config search.articleSearch.listItemComponent 🔥
 
 Editor Config `search.articleSearch.listItemComponent` has no effect anymore. Please use [Table Dashboards]({{< ref "/reference/project-config/editor-settings#example-table-dashboard" >}}) instead.
 
 - [Editor PR: Remove Legacy Dashboards & `filters.*` support](https://github.com/livingdocsIO/livingdocs-editor/pull/7283)
 
-### Drop support for `legacyFilters` in `searchManager.searchPublications()` 🔥
+### Drop Support for `legacyFilters` in `searchManager.searchPublications()` 🔥
 
 Customers calling `searchManager.searchPublications()` directly, and providing a `legacyFilters` property in the first argument, should update to the new `filters` in the [new Search DSL]({{< ref "/reference/public-api/publications/search" >}}).
 
 - [Server PR: Remove support for `legacyFilters` property in `searchManager.searchPublications()](https://github.com/livingdocsIO/livingdocs-server/pull/6002)
 
-### Drop support for `project.contentType.publicationIndex.scheduledPublishing` 🔥
+### Drop Support for `project.contentType.publicationIndex.scheduledPublishing` 🔥
 
 Please remove the `project.contentType.publicationIndex.scheduledPublishing` property from your project config and configure scheduled publishing using Publish Control as described [here]({{< ref "/guides/editor/publish-control/scheduled-publishing" >}}).
 
 - [Server PR: Remove support for `project.contentType.publicationIndex.scheduledPublishing`](https://github.com/livingdocsIO/livingdocs-server/pull/6003)
 
-### Drop support for `propertyConfig.config.behaveAsLiImage` 🔥
+### Drop Support for `propertyConfig.config.behaveAsLiImage` 🔥
 
 Custom metadata plugins cannot use `propertyConfig.config.behaveAsLiImage` to take advantage of upstream `li-image` plugin features. Please use type `li-image` instead.
 
 - [Server PR: Replace `teaserImage` type with `li-image` due `behaveAsLiImage` removal](https://github.com/livingdocsIO/livingdocs-server/pull/6053)
 
-### Structure changes in references extracted from `li-document-references` 🔥
+### Structure Changes in References Extracted from `li-document-references` 🔥
 
 We have changed the structure of references extracted from metadata properties with the type `li-document-references`.
 Every document member within the stored value of the metadata property is now listed separately as reference.
@@ -183,13 +183,13 @@ Affected API endpoints:
 
 * [Server PR: Cross Project Content Sharing](https://github.com/livingdocsIO/livingdocs-server/pull/6035)
 
-### Drop backwards compatibility mode for `li-text` 🔥
+### Drop Backwards Compatibility Mode for `li-text` 🔥
 
 The backwards compatibility mode for `li-text` for `ui.component` and `ui.config.rows` has been removed. If you still have `ui.component` or `ui.config.rows` in the metadata config for a `li-text` property, you have to move to `config.allowNewlines` and length Editor configurations: `config.minLength`, `config.maxLength`, `config.recommendedMinLength`, `config.recommendedMaxLength`.
 
 - [Editor PR: Remove backwards compatibility mode for `li-text`](https://github.com/livingdocsIO/livingdocs-editor/pull/7249)
 
-### Drop support for `li-media-language` metadata plugin 🔥
+### Drop Support for `li-media-language` Metadata Plugin 🔥
 
 Metadata plugin type `li-media-language` got replaced with `li-metadata-translations`. Upgrade path using `li-metadata-translations` instead which supports the same config as `li-media-language`.
 
@@ -203,27 +203,27 @@ The previewApi (`li-preview`) feature support has been removed. Use [`registerPr
 
 ## Deprecations
 
-### `document.customPublicationDateField` is deprecated
+### `document.customPublicationDateField` Is Deprecated
 
 Using Editor config `document.customPublicationDateField` is deprecated and will be removed with `release-2023-11`. Please migrate to `contentType.publishControl.publishSchedule`.
 
-### `li-reference` metadata plugin is deprecated
+### `li-reference` Metadata Plugin Is Deprecated
 
 Metadata plugin type `li-reference` has been deprecated. Please replace it with `li-document-reference`. No data migration is required, but you will need to remove `referenceType` from the metadata plugin config. If you encounter any other schema errors please check the documentation for the [`li-document-reference`]({{< ref "/reference/document/metadata/plugins/li-document-reference" >}}) plugin for further details.
 
 - [Reference plugin feature parity](https://github.com/livingdocsIO/livingdocs-server/pull/6030)
 
-### `li-reference-list` metadata plugin is deprecated
+### `li-reference-list` Metadata Plugin Is Deprecated
 
 Metadata plugin type `li-reference-list` has been deprecated. Please replace it with `li-document-references`. No data migration is required, but you will need to remove `referenceType` from the metadata plugin config. If you encounter any other schema errors please check the documentation for the [`li-document-references`]({{< ref "/reference/document/metadata/plugins/li-document-references" >}}) plugin for further details.
 
 - [Reference plugin feature parity](https://github.com/livingdocsIO/livingdocs-server/pull/6030)
 
-### `storageFormat.label` property within the `li-language` metadata plugin is deprecated
+### `storageFormat.label` Property Within the `li-language` Metadata Plugin Is Deprecated
 
 The `storageFormat.label` property within the `li-language` metadata plugin is deprecated and will be removed in `release-2024-01`. There is no replacement for this property.
 
-### `uiComponent` property passed to `liServer.registerChannelConfigProperty` is deprecated
+### `uiComponent` Property Passed to `liServer.registerChannelConfigProperty` Is Deprecated
 
 `uiComponent` property used when registering Channel with `liServer.registerChannelConfigProperty` is deprecated and will be removed in `release-2024-01`. This property will be removed as part of the migration to Vue.js, therefore no replacement is provided.
 

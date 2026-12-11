@@ -21,7 +21,7 @@ Above you see a lifecycle diagram of a document with a `doc-include` (from botto
 
 The last point is worth mentioning again: rendering of a `doc-include` is done on every request, that means you don't need to publish the entailing document in order to update the `doc-include` area, this happens automatically on request.
 
-## Concept of an include
+## Concept of an Include
 
 You should be familiar with [Livingdocs directives]({{< ref "/reference/document/document-design/directives" >}}) for this section.
 
@@ -88,7 +88,7 @@ Livingdocs server -> implements -> renderer for doc-include "class"
 
 It is important to understand that a `doc-include` service ("your-include-service" in the example above) can be used in multiple components/directives in different configurations. For example you could do a new component that is pretty much the same as the example above but changes the `minCount` to 6 which would in effect tell the user interface not to render a number input (if `minCount` == `maxCount` no interface is rendered).
 
-## What are the customizations
+## What Are the Customizations
 
 The [server customization]({{< ref "/reference/document/includes/server-customization" >}}) is a custom server function which defines the rendering as a Design Component (or HTML).
 The [editor customization]({{< ref "/reference/document/includes/editor-customization" >}}) can be done in 2 different ways: a schema describing the params or a Vue component.
@@ -100,11 +100,11 @@ Both customizations are optional.
 - A `doc-include` service with only a server part would render a preview in the editor and also render the placeholder when publishing. It doesn't let your users interact with the rendering in the editor (no user interface). This can be used e.g. when a rendering is only dependent on something like the current time but on nothing that a user would set.
 - A `doc-include` service with both server and editor parts has a user interface where a user can set parameters that are then used in the server-side plugin to render a preview and also render the `doc-include` directive upon publishing. This is the example we used in this section.
 
-## Resolve options
+## Resolve Options
 
 Includes can be resolved in two modes when rendering (i.e. publishing) a document. Either a `<ld-include>` tag can be rendered so the include can be resolved outside of Livingdocs (e.g. in a microservice). Or the includes can be resolved on the Livingdocs server in the rendering of the document.
 
-### Unresolved include
+### Unresolved Include
 
 An unresolved include looks like this in the published document's HTML:
 
@@ -119,7 +119,7 @@ An unresolved include looks like this in the published document's HTML:
 
 It contains all the information needed to replace it with the actual content.
 
-### Resolved include
+### Resolved Include
 
 If the include is resolved instead of the `<ld-include>` you see the actual HTML returned by the include renderer:
 

@@ -23,7 +23,7 @@ The metadata screen gets a new language select box if the multi-language feature
 - Read the [setting up the Media Library]({{< ref "/guides/media-library/media-library-setup" >}}) guide to learn how to configure translations for your Images, Videos and Files.
 - Get a list of available [metadata plugins]({{< ref "/reference/document/metadata/plugins" >}})
 
-## Server-side
+## Server-Side
 
 ### Languages
 

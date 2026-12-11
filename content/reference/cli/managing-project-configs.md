@@ -16,7 +16,7 @@ In case you store your project configurations in the database you will need
 to make sure that both changes made in production as well as new changes added
 for new features all end up at the right time in all your environments.
 
-## Set up CLI environment variables
+## Set Up CLI Environment Variables
 
 For easier working with multiple projects and environments first set up
 a `.livingdocs-cli` dotfile: [Set up your cli dotfile]({{< ref "./cli-dotfile.md" >}})
@@ -61,7 +61,7 @@ To upload the latest changes you can use `project-config:publish`. Livingdocs wi
 npx livingdocs-cli project-config:publish --project daily-planet --env production
 ```
 
-### Diffing two environments
+### Diffing Two Environments
 
 You can use `git diff --no-index` to use gits familiar diffing to compare two folders (or files).
 First you can download two project configs and then use git to show you the diff.

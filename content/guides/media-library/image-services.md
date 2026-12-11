@@ -64,7 +64,7 @@ To use Imgix you have to create an account and configure your server as describe
 
 You can also use other image services as described [at the end of this document](#integrate-your-own-image-service).
 
-#### Computing the image URL in the delivery
+#### Computing the Image URL in the Delivery
 
 With the new image format we have introduced a `key` property next to the `originalUrl`. This can be used to compute the path to the file on storage.
 
@@ -187,7 +187,7 @@ A div with a `data` attribute meant to be processed by a client-side script.
 
 There are many more ways how an image can be rendered. And if you miss a strategy please get in touch.
 
-## Why image services? - Some Background
+## Why Image Services? - Some Background
 
 You might be wondering as to why Livingdocs relies on an image service in the first place, rather than directly embedding Amazon URLs into the `src` attribute of an `img` tag. There are two primary reasons for this approach:
 
@@ -218,7 +218,7 @@ So, in summary the whole process looks like this:
 - Livingdocs loads the `imgix_image_service` and calls the `set` method which will generate an `img` tag with a URL that fits the Imgix url specification (https://docs.imgix.com/en-US/getting-started/setup/serving-assets).
 - Finally, the browser then renders the image by querying Imgix for the respective image.
 
-## Configuring an image service
+## Configuring an Image Service
 
 You need to configure your image service in the server. You add the configuration for one or more image services as well as the selected image service.
 
@@ -248,7 +248,7 @@ The `host` is simply where your Imgix images are served from.
 If `preferWebp` is set to `true` Livingdocs will pass the [`auto=format` parameter](https://docs.imgix.com/en-US/apis/rendering/automatic).
 When the optional property `secureToken` is set, the images are [secured](https://docs.imgix.com/en-US/getting-started/setup/securing-assets).
 
-#### Backwards compatible image rendering server config
+#### Backwards Compatible Image Rendering Server Config
 
 Until all your designs contain a `mediaRendering` config you should
 keep the `backgroundImage` and `srcSet` in your server configuration.
@@ -348,7 +348,7 @@ module.exports =
 You apply the `srcset` attribute manually in your `doc-include` template.
 Note also that we prefer here to write the `sizes` attribute directly in the template. This makes sense since the template knows best how the responsive behavior should be.
 
-## Integrate your own image service
+## Integrate Your Own Image Service
 
 **Important: You will have to add image services to both your `server` and `editor`!**
 

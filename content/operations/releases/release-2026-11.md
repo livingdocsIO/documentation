@@ -83,7 +83,7 @@ To learn about the necessary actions to update Livingdocs to `release-2026-11`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 #### Keep the Image Temporary Directory off tmpfs
 
@@ -95,7 +95,7 @@ Point `resizingDirectory` at a disk-backed volume. See [Temporary Directory]({{<
 
 Run `livingdocs-server release-2026-11-check-referenced-designs` on release-2026-09 (v312.0.40 or later) and resolve everything it lists, as described in [Removal of Referenced Designs](#removal-of-referenced-designs). The database migration stops while a project still uses a referenced design, but it does not check documents. After the upgrade, a document whose current draft or publication still uses a referenced design can no longer be opened, edited, saved or published.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
@@ -112,7 +112,7 @@ The migration executes quickly, does not change the schema and does not lock any
 livingdocs-server migrate up
 ```
 
-### After the deployment
+### After the Deployment
 
 No post-deployment steps are required after rolling out this release.
 

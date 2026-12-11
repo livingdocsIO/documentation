@@ -8,7 +8,7 @@ menus:
 
 For users who want to store their images, files and design assets in a Google Cloud Storage (GCS) bucket rather than on Amazon, we provide a separate storage strategy.
 
-## Setting up GCS
+## Setting Up GCS
 
 In order to integrate GCS with Livingdocs, you need to make sure you have the following things set up properly:
 
@@ -16,7 +16,7 @@ In order to integrate GCS with Livingdocs, you need to make sure you have the fo
 - At least one [bucket](https://cloud.google.com/storage/docs/creating-buckets) on your Google Cloud Storage.
 - [Granted Privileges](https://cloud.google.com/iam/docs/granting-roles-to-service-accounts) to your Service Account to write and read to and from the bucket.
 
-## Configuring the Livingdocs Server to use GCS as storage
+## Configuring the Livingdocs Server to Use GCS as Storage
 
 In your local configuration, set the storage strategy to `google-cloud-storage` and add the bucket name and the credentials from the JSON file to the config key:
 
@@ -70,7 +70,7 @@ In your local configuration, set the storage strategy to `google-cloud-storage` 
 }
 ```
 
-## Setting up Imgix with GCS and Livingdocs
+## Setting Up Imgix with GCS and Livingdocs
 
 1. Get a set of [interoperability credentials](https://cloud.google.com/storage/docs/migrating#keys) from the settings page of GCS.
 2. Log into your Imgix account and go to the [Sources section](https://dashboard.imgix.com/sources).

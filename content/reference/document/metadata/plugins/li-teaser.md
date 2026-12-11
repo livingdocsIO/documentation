@@ -41,7 +41,7 @@ storageFormat: |
   })
 ---
 
-## About implementing page management
+## About Implementing Page Management
 
 This plugin offers a flexible and powerful page management approach, by covering many of the technical necessities out of the box, such as document preloading and deduplication.
 Since page management is a complex topic, we encourage you to get in touch with us, so we can figure out how your use case fits into frame and which migration paths exist.

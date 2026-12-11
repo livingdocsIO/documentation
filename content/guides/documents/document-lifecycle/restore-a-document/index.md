@@ -4,7 +4,7 @@ description: Learn how you can restore deleted documents
 weight: 1
 ---
 
-## What actually happens when you delete a document?
+## What Actually Happens When You Delete a Document?
 
 Livingdocs does not remove deleted documents from the database. Instead they are marked as deleted.
 
@@ -15,7 +15,7 @@ These steps happen on delete:
 - The document is removed from all lists
 - The document is removed from all elasticsearch indexes (drafts and publications)
 
-## What happens when you restore a document?
+## What Happens When You Restore a Document?
 
 Restoring only makes the document visible again. It does not undo everything that happened when the document was deleted.
 
@@ -24,7 +24,7 @@ These steps happen on restore:
 - it is not marked as deleted anymore
 - it is added to the drafts elasticsearch index again
 
-## Manual restore via Editor UI
+## Manual Restore via Editor UI
 
 To restore individual records there is a way if you go to the archived document by going to its page via url:
 https://editor.your-domain.com/p/:projectHandle/articles/:documentId
@@ -33,7 +33,7 @@ Then you should see the document in read-only mode.
 
 If you have not disabled the document restore feature explicitly via the Editor Config `app.useArchivedRestore: false` you’ll see an option to restore the document.
 
-## Manual restore via browser dev console
+## Manual Restore via Browser Dev Console
 
 You can use the `fetch` api via the console in the browser Dev Tools:
 

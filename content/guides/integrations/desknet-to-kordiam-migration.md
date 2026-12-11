@@ -7,11 +7,11 @@ In August 2024, Desk-Net announced its rebranding to Kordiam. During the transit
 
 To align with this change, Livingdocs began calling their new API endpoint with `release-2024-11` by default. We also adjusted all Desk-Net integrations to reflect the new Kordiam name. Depending on your Livingdocs version, several actions may be required to ensure that your integrations continue to function.
 
-## If you are running release-2025-05 or later
+## If You Are Running release-2025-05 or Later
 
 In {{< release "release-2025-05" >}}, we are going to remove all Desk-Net settings, integrations, and plugins that have been deprecated in release-2024-11. If you haven't migrated yet, your integrations will no longer work. Please refer to the migration instructions below.
 
-## If you are running release-2024-11 or later
+## If You Are Running release-2024-11 or Later
 
 In {{< release "release-2024-11" >}}, we changed the default API endpoint from `desk-net.com` to `kordiam.app` and added new Kordiam settings, plugins, and APIs. Additionally, we deprecated all Desk-Net settings, plugins, and APIs. Customers running on release-2024-11 or newer should upgrade to the new Kordiam integrations.
 
@@ -132,7 +132,7 @@ The `desknet` property in the channel return object of `projectApi.getProject` i
 
 The `desknet` property in the return object of `systemApi.config` is deprecated and will be removed in release 2024-05. Please use the new `kordiam` property instead, which contains the same content as `desknet`.
 
-## If you are running release-2023-11 or later
+## If You Are Running release-2023-11 or Later
 
 You are running a release of Livingdocs that supports adjusting the Kordiam API endpoint with the `apiEndpoint` setting.
 
@@ -158,6 +158,6 @@ desknet: {
 }
 ```
 
-## If you are running a release before release-2023-11
+## If You Are Running a Release Before release-2023-11
 
 You should prioritize updating your Livingdocs to a newer release as soon as possible. The Desk-Net integration will stop working as soon as Kordiam removes the `desk-net.com` API endpoint.

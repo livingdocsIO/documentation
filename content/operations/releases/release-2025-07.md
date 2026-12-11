@@ -79,7 +79,7 @@ To learn about the necessary actions to update Livingdocs to `release-2025-07`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 With this release, we're removing multi channel support in a project.
 Please make sure you don't have logs with the deprecation code `LIDEP048` on your livingdocs server instances.
@@ -88,7 +88,7 @@ If multiple channels are in use, those deprecations are logged since `release-20
 
 If you're seeing such deprecations, please do not upgrade and contact us immediately. Content of secondary channels won't be served anymore and will vanish after the upgrade.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
@@ -109,7 +109,7 @@ livingdocs-server database create -y
 livingdocs-server migrate up
 ```
 
-### After the deployment
+### After the Deployment
 
 To support deletion routines of media center entries, please run the following command after a successful deployment.
 
@@ -134,7 +134,7 @@ livingdocs-server migrate down 212-index-reference-ids.js
 livingdocs-server migrate down 211-archive-secondary-channel-content-types.js
 ```
 
-### Add Postgres Lock Timeout of 2s for read & write roles :gift:
+### Add Postgres Lock Timeout of 2s for Read & Write Roles :gift:
 
 To improve system resilience and avoid query pile-ups during lock contention, we configure a default lock timeout of `2 seconds` for all application database roles.
 This `lockTimeout` value can be configured, if needed.
@@ -163,7 +163,7 @@ If your integration depends on this parameter, please reach out to your customer
 
 {{< feature-info "Config" "server" >}}
 
-### Removal of `server.*` in favor of `httpServer.*` :fire:
+### Removal of `server.*` in Favor of `httpServer.*` :fire:
 
 The Livingdocs Server config properties `server.*` has been moved to `httpServer.*` in `release-2022-09`. In this release we’ve enforced the new config as breaking change.
 
@@ -316,7 +316,7 @@ await mediaLibraryApi.addVideo({projectId, assetSource: {url}, metadata})
 
 {{< feature-info "Config" "server" >}}
 
-### Enforce uniqueness of project config props :fire:
+### Enforce Uniqueness of Project Config Props :fire:
 
 Enforce uniqueness of project config properties `contentTypes[].handle`, `finiteProducts[].issueContentType`, `dashboards[].columns[].handle`, `editorSettings.mainNavigationGroups[].handle`, and `contentTypes[].componentGroups[].name`. Due to miss-configuration, our setup had no effect in certain cases.
 
@@ -331,7 +331,7 @@ Support for it will be removed in `release-2026-01`.
 
 {{< feature-info "Public API" "server" >}}
 
-### Deprecation of `/project`, `/channelConfig` and `/channels/{channelHandle}` endpoints :warning:
+### Deprecation of `/project`, `/channelConfig` and `/channels/{channelHandle}` Endpoints :warning:
 
 The following endpoints are no longer available in newer api versions anymore:
 
@@ -379,7 +379,7 @@ Manual flows let users decide which news agency reports should be turned into ar
 3. **Article Creation**: On the news agency screen, users can copy a report into a regular article by clicking the plus button. This action triggers the configured news agency function to transform the report into a regular article. It creates an independent copy that no longer receives updates from the original report, though it remains linked to the original news agency report. This relationship is displayed in the document info panel of the article and on the news agency screen next to the report from which it was created.
 4. **Editing**: The resulting article behaves like any other article in Livingdocs: it can be edited, published, and managed without restrictions.
 
-#### Auto-publish Flow
+#### Auto-Publish Flow
 
 Unlike the manual flow, the auto-publish flow requires no user-interaction. It enables publishing articles received from news agencies automatically.
 
@@ -567,7 +567,7 @@ baseFilters: [
 
 {{< feature-info "Import API" "server" >}}
 
-### Support embargo in Import API :gift:
+### Support Embargo in Import API :gift:
 
 Embargoes can now be set directly when importing documents via the Import API. Include the `publishControl.embargo` object in your request payload to prevent documents from being published or made visible.
 

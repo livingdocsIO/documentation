@@ -615,7 +615,7 @@ Here is an example payload sent to your url set in the Webhook configuration.
 }
 ```
 
-## Validate Webhook Signature on your Endpoint
+## Validate Webhook Signature on Your Endpoint
 
 If you have defined a `secret` for your Webhook, Livingdocs creates a signature of the payload and sends it with the request in the HTTP header `x-livingdocs-signature`.
 The signature is created using HMAC-SHA256 and will be sent in `x-livingdocs-signature` in the form `sha256=<hex digest>` for example `sha256=d8a47af83666a771d57117aa28ef8d3243a3de43`.

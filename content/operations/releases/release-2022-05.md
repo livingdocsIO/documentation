@@ -138,7 +138,7 @@ Media Library Entries can now sent to a document inbox and put into a document v
 
 ## Breaking Changes :fire:
 
-### Remove callbacks for Server Hooks :fire:
+### Remove Callbacks for Server Hooks :fire:
 
 All callback-based server hooks have been removed (throw an error on registration). Please visit the [server hooks documentation]({{< ref "/customising/server/server-hooks/" >}}) to find examples of how to implement server hooks based on a promise.
 
@@ -174,7 +174,7 @@ References:
 - [li-enum PR](https://github.com/livingdocsIO/livingdocs-server/pull/4316)
 - [li-reference | li-document-reference PR](https://github.com/livingdocsIO/livingdocs-server/pull/4425)
 
-### Metadata Plugins: Better feedback on metadata plugin registration :fire:
+### Metadata Plugins: Better Feedback on Metadata Plugin Registration :fire:
 
 🍬 When registering a downstream metadata plugin beginning with `li-`you get a warning that you should use your own prefix.
 🔥 When registering a metadata plugin twice, you get now an error message (before, the second plugin was ignored, which lead to confusion).
@@ -214,7 +214,7 @@ References:
 
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4366)
 
-### Remove unpublishHook / add postUnpublishHook :fire:
+### Remove unpublishHook / Add postUnpublishHook :fire:
 
 - :fire: Remove the `unpublishHook` in `registerPublicationHooks` and `registerPublicationServerHooks`
 - 🎁 Introduce the `postUnpublishHookAsync`
@@ -244,7 +244,7 @@ References:
 
 ### Remove Channel Config v1 (Project Config) :fire:
 
-#### project config v1 (channel config v1) 🔥
+#### Project Config v1 (Channel Config v1) 🔥
 
 ❗❗❗🔥🔥🔥 remove any support of project config v1. All your project configs must use the [project config v2 format]({{< ref "/reference/project-config/" >}})
 
@@ -256,7 +256,7 @@ References:
 - 🔥 remove `channelApi.deleteChannel` (no replacement for this function)
 - 🔥 remove `channelApi.getChannelConfigByConfigHandleSync` (channelConfig v1) - use `channelConfigApi.read.getFullConfig` (channelConfig v2) instead
 
-#### Remove channel.config (channel-config v1) property :fire:
+#### Remove channel.config (channel-config v1) Property :fire:
 
 Before this change when you load a channel e.g. `const channel = await channelApi.getDefaultChannel(...)` you had a property `channel.config` with a channel-config v1. This property is not available anymore for all the API's below (If you need the channel config, you can load it via `channelConfigApi.read.getFullConfig(...)`.
 
@@ -342,7 +342,7 @@ References:
 - [Project Config v2 Format]({{< ref "/reference/project-config/" >}})
 - [Server PR](https://github.com/livingdocsIO/livingdocs-server/pull/4435)
 
-### Remove metadata plugin form fallback 'useAngularBasedFormRendering' :fire:
+### Remove Metadata Plugin Form Fallback 'useAngularBasedFormRendering' :fire:
 
 :fire: Opt-in to the Angular based form rendering (editor config `metadata.useAngularBasedFormRendering`) is not possible anymore.
 
@@ -350,7 +350,7 @@ References:
 
 - [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5217)
 
-### Removed support for defaultContent in Design Config v1 :fire:
+### Removed Support for defaultContent in Design Config v1 :fire:
 
 :fire: Because we changed interally the approach how to create a new document, we removed support for `designV1.defaultContent` and `designV1.layouts[].defaultContent`. Please move the declaration of `defaultContent` into the Project Config `contentType.defaultContent`.
 
@@ -358,7 +358,7 @@ References:
 
 - [Documentation]({{< ref "/reference/document/document-design/legacy-design/design-config-v1-to-v2/" >}})
 
-### Remove Q drop handler :fire:
+### Remove Q Drop Handler :fire:
 
 The drag and drop handling for the Q toolbox (by NZZ) for Q before March 2017 is removed since it's not in use anymore.
 
@@ -392,7 +392,7 @@ References: [Editor PR](https://github.com/livingdocsIO/livingdocs-editor/pull/5
 
 ## Deprecations
 
-### Deprecate metadata plugin li-media-language
+### Deprecate Metadata Plugin li-media-language
 
 Deprecate metadata plugin `li-media-language`, use `li-metadata-translations` instead (same config).
 

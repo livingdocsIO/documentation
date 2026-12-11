@@ -1,5 +1,5 @@
 ---
-title: 'Kordiam Rebranding: Remove Desknet endpoints in newer versions'
+title: 'Kordiam Rebranding: Remove Desknet Endpoints in Newer Versions'
 type: changelog-entry
 weight: 1
 

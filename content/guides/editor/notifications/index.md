@@ -14,7 +14,7 @@ If they subscribe for changes on a specific document they will get an E-Mail or 
 
 The basic idea is to improve production speed by pushing information to the editors instead of pulling, so going to a colleague and asking if an article is ready for proofreading, review, or publishing.
 
-## Server config
+## Server Config
 
 First, the feature and the available channels will have to be configured in the server environment configs.
 
@@ -69,7 +69,7 @@ module.exports = {
 The `enableConsumers` is the configuration used to enable/disable the email, slack consumers.
 By default, they will be enabled in server instances that define `roles: ['worker']` in server configuration.
 
-### Project config
+### Project Config
 
 Certain _actions groups_ can be defined within the [project config for notifications]({{< ref "/reference/project-config/notifications.md" >}}).
 
@@ -146,7 +146,7 @@ Possible action to register on at the moment:
   {type: 'task.change', taskName: 'proofreading', statusChange: ['requested', 'accepted', 'completed']}
   ```
 
-#### Comments mentioning
+#### Comments Mentioning
 
 In a comment it is possible to mention a user with `@`. A dropdown will be shown and a user can be selected. This user will get a notification about the mentioning in a comment.
 

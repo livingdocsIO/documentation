@@ -16,7 +16,7 @@ We basically configure a mapping that translates a subset of the **_current docu
 
 **Please note**: This documentation assumes that you have a [channel]({{< ref "/reference/project-config" >}}) and a [design]({{< ref "/guides/documents/document-design" >}}) and at least one [content type]({{< ref "/reference/project-config/content-types" >}}) properly set up.
 
-## Minimalist example
+## Minimalist Example
 
 ```js
 teaserPreview: {
@@ -47,7 +47,7 @@ This roughly translates into the following:
 
 > Render component `'title'` into a viewport using render settings `'normal'` with the directive `'title'` prefilled with what was found under `'metadata.title'` on the source object.
 
-## Source object schema
+## Source Object Schema
 
 A subset of a document structure that you will be able to write lookups against. The `metadata` object gives access to all properties you set up using [metadata plugins]({{< ref "/reference/document/metadata" >}})
 
@@ -67,7 +67,7 @@ A subset of a document structure that you will be able to write lookups against.
 }
 ```
 
-## Full schema
+## Full Schema
 
 ```js
 teaserPreview: {
@@ -138,7 +138,7 @@ teaserPreview: {
 }
 ```
 
-### Stuff worth noting
+### Stuff Worth Noting
 
 - Render settings should usually omit the `windowHeight` parameter as this lets the viewport auto-adjust its height.
 - Use the `windowHeight` setting to create a fixed view port. This is useful if you want to render teasers depending on a static display aspect ratio.

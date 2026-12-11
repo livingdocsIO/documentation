@@ -394,7 +394,7 @@ spellcheck: {
 }
 ```
 
-#### Excluding components and directives (configured in the Livingdocs component library)
+#### Excluding Components and Directives (Configured in the Livingdocs Component Library)
 
 It is also possible to only count the text of selected components or directives. This
 is configured in the component library of a Livingdocs design.
@@ -454,6 +454,6 @@ If you configure `deliveries` in your [Project Config]({{< ref "/reference/proje
 }
 ```
 
-### Link Search settings
+### Link Search Settings
 
 You can customise the behaviour of the link search, in the [editor settings]({{< ref "/reference/project-config/editor-settings#inline-links" >}}) (in the server), by defining filters or by using a custom dashboard.

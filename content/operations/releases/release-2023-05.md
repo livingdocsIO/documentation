@@ -98,7 +98,7 @@ It's a simple/fast migration with no expected data losses.
 livingdocs-server migrate up
 ```
 
-### Add default settings for Editor Config :fire:
+### Add Default Settings for Editor Config :fire:
 
 :fire: Obsolete configs which can be removed from downstream editor environment configs
 
@@ -148,13 +148,13 @@ As a replacement, please use the new Home Screen instead. See [Home Screen]({{< 
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6712)
 
-### Remove Gravatar support for profile images :fire:
+### Remove Gravatar Support for Profile Images :fire:
 
 🔥 Gravatar is no longer supported for profile images
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6446)
 
-### documentApi | searchManager.searchPublications -> remove props in search result :fire:
+### documentApi | searchManager.searchPublications -> Remove Props in Search Result :fire:
 
 - 💥 The property '.documents' in the result of 'documentApi.find()' got removed. Please use '.results'.
   ```diff
@@ -171,13 +171,13 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6446)
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5427)
 
-### registerProviders() for li-oembed feature is now synchronous :fire:
+### registerProviders() for li-oembed Feature Is Now Synchronous :fire:
 
 :fire: If you used a promise `.catch()` handler when registering oEmbed providers (`liServer.features.api('li-oembed').registerProviders()`), please change this to a try/catch instead.
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5490)
 
-### Set allowQuickPublish: true to show publish button on Dashboard :fire:
+### Set allowQuickPublish: true to Show Publish Button on Dashboard :fire:
 
 ```js
 {
@@ -194,13 +194,13 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5490)
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-editor/pull/6602)
 
-### Remove support for liServer.log.log | liServer.log.success :fire:
+### Remove Support for liServer.log.log | liServer.log.success :fire:
 
 :fire: Remove unused custom `liServer.log.log` and `liServer.log.success` levels. Use `liServer.log.info` instead.
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5480)
 
-### Remove functions from projectConfigApi :fire:
+### Remove Functions from projectConfigApi :fire:
 
 - :fire: Remove `projectSettings.draftAssets`. There is no replacement.
 - :fire: Remove `projectConfigApi.getDraft({projectId, channelId, draftName})`. There is no replacement.
@@ -211,19 +211,19 @@ References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5480)
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5480)
 
-### Drop callback support for menuApi :fire:
+### Drop Callback Support for menuApi :fire:
 
 :fire: Remove callback support for `menuApi` (`liServer.features.api('li-menus')`). Please use promises instead.
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5503)
 
-### Drop callback support for groupsApi :fire:
+### Drop Callback Support for groupsApi :fire:
 
 :fire: Remove callback support for `groupsApi` (`liServer.features.api('li-groups')`). Please use promises instead.
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5512)
 
-### serverConfig.policies is not supported anymore :fire:
+### serverConfig.policies Is Not Supported Anymore :fire:
 
 :fire: `serverConfig.policies` is no longer supported.
 
@@ -234,7 +234,7 @@ See [Project Seeding API]({{< ref "/customising/server/server-api/project-seedin
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5505)
 
-### Elasticsearch client.get needs projectId :fire:
+### Elasticsearch client.get Needs projectId :fire:
 
 :fire: `elasticsearchClient.get()` needs to pass `the projectId`
 
@@ -249,7 +249,7 @@ liServer.features.api('li-indexing').get({
 
 References: [PR](https://github.com/livingdocsIO/livingdocs-server/pull/5465)
 
-### Access Control feature adds permission checks + input validation :fire:
+### Access Control Feature Adds Permission Checks + Input Validation :fire:
 
 :fire: `liServer.features.api('li-access-control').verifyAction()` additionally handles restricted user and content type permission checks, in addition to the existing registered access control hooks. If you have issues, please contact us.
 :fire: `liServer.features.api('li-access-control')` API methods now have strict input validation. If you have issues, please contact us.
@@ -325,7 +325,7 @@ livingdocs-server elasticsearch-index --handle=li-documents -y
 The `useAsTitle` option has been deprecated and **will be removed in `release-2023-07`**.
 If you are currently using an `li-text` plugin with `useAsTitle: true`, please migrate to [displayTitlePattern]({{< ref "/reference/project-config/content-types#displaytitlepattern" >}}). You will want to remove the `useAsTitle` from the metadata and introduce `displayTitlePattern: '{{metadata.title}}'` to maintain the functionality, where `title` is handle for an `li-text` plugin. Please bear in mind that Editor toolbar behaviour will change, and it will no longer be possible to change the title of the article from the toolbar. The title will be editable in the `li-text` plugin. Please also make sure that `document.title` is no longer accessed in custom code, e.g. in Includes since this would leak the internal Working Title to the public.
 
-### Rename mediaIndex to indexing
+### Rename mediaIndex to Indexing
 
 Rename `your-metadata-plugin.mediaIndex` to `your-metadata-plugin.indexing`
 

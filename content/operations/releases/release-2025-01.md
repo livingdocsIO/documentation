@@ -79,11 +79,11 @@ To learn about the necessary actions to update Livingdocs to `release-2025-01`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No prior preparations are required before rolling out this release.
 
-### After the deployment
+### After the Deployment
 
 No post-deployment steps are required after rolling out this release.
 
@@ -101,7 +101,7 @@ No migrations were introduced in this release.
 
 {{< feature-info "Operations" "editor/server" >}}
 
-### Drop support for Node.js 18 :fire:
+### Drop Support for Node.js 18 :fire:
 
 - 🔥 Drop Node.js `v18`. Only Node.js `v20.18.1` and newer are supported.
 
@@ -117,7 +117,7 @@ Editor PR: [Drop support for Node.js 18](https://github.com/livingdocsIO/livingd
 
 {{< feature-info "Dashboards" "server" >}}
 
-### Angular dashboard cards :fire:
+### Angular Dashboard Cards :fire:
 
 As part of our ongoing migration from Angular to Vue, we have removed support for Angular dashboard cards. Please consider using the newly introduced [task screens]({{< ref "/operations/releases/release-2024-11/#task-screens-gift" >}}) or our provided upstream task dashboard cards instead. If these do not meet your requirements, migrate your custom dashboard cards to Vue.
 
@@ -125,7 +125,7 @@ Editor PR: [Angular dashboard cards](https://github.com/livingdocsIO/livingdocs-
 
 {{< feature-info "Dashboard" "server" >}}
 
-### Dashboard type `dashboard` :fire:
+### Dashboard Type `dashboard` :fire:
 
 Support for dashboards of type `dashboard` has been removed. Please migrate your dashboards of type `dashboard` to dashboards of type `tableDashboard`.
 
@@ -134,7 +134,7 @@ Editor PR: [Dashboard type `dashboard`](https://github.com/livingdocsIO/livingdo
 
 {{< feature-info "Integrations" "server" >}}
 
-### Comyan upload without `targetMediaType` and metadata mapping :fire:
+### Comyan Upload Without `targetMediaType` and Metadata Mapping :fire:
 
 It's no longer possible to use the Comyan integration without providing a `targetMediaType` and a Comyan metadata mapping config in that media type definition. Please provide `targetMediaType` in Comyan integration settings and `comyanExtraction` in the media type. In the project configuration:
 
@@ -163,7 +163,7 @@ Server PR: [Comyan upload without `targetMediaType` and metadata mapping](https:
 
 {{< feature-info "Integrations" "server" >}}
 
-### Comyan built-in `postPublishHookAsync` :fire:
+### Comyan Built-In `postPublishHookAsync` :fire:
 
 The built-in `postPublishHookAsync` used for comyan usage reporting is no longer automatically registered in the upstream code. The registration of the `postPublishHookAsync` hook has to be defined in the downstream. If you are using the Comyan integration, please make sure to register the `postPublishHookAsync` in your project.
 
@@ -251,7 +251,7 @@ Server PR: [Stricter Validation of Metadata Plugin Indexing Keys](https://github
 
 {{< feature-info "Metadata Plugins" "server" >}}
 
-### Legacy base filter syntax in li-document-search :fire:
+### Legacy Base Filter Syntax in li-document-search :fire:
 
 Base filters in metadata plugin `li-document-search` no longer support the legacy filter syntax. Downstreams which define the `baseFilters` using the old syntax, need to migrate them to the new [Search DSL]({{< ref "/guides/editor/filter-migration/#migration-examples" >}}).
 
@@ -261,7 +261,7 @@ Server PR: [Legacy base filter syntax in li-document-search](https://github.com/
 
 {{< feature-info "Design" "editor" >}}
 
-### Sass `@import` declarations are deprecated
+### Sass `@import` Declarations Are Deprecated
 
 In the Livingdocs editor, it is possible to declare an additional stylesheet. This can be done using an environment variable, such as:
 
@@ -322,7 +322,7 @@ As part of our commitment to inclusivity and clarity, we are deprecating the ter
 
 {{< feature-info "Server Configuration" "server" >}}
 
-### Multi channel configuration :warning:
+### Multi Channel Configuration :warning:
 
 Livingdocs is deprecating support for multi-channel configurations within a single project to simplify project setups and ensure a more streamlined workflow. This feature will no longer be supported starting with `release-2025-07`.
 If your project relies on multi-channel setups, you'll see a deprecation message (`LIDEP048`) whenver a project is loaded that has multiple channels present.
@@ -488,7 +488,7 @@ For more details, refer to our [term variable documentation]({{< ref "/reference
 
 {{< feature-info "Metadata" "server" >}}
 
-### User needs plugin :gift:
+### User Needs Plugin :gift:
 
 The _User Needs_ metadata plugin integrates the [User Needs Model 2.0](https://smartocto.com/blog/explaining-user-needs) into Livingdocs, allowing newsrooms to categorize articles based on audience-focused interests.  
 By assigning one of eight user-need categories during content creation or editing, teams can better align with audience preferences, boost engagement, and optimize content placement.
@@ -505,7 +505,7 @@ For instructions on how to set it up, refer to the [li-user-needs documentation]
 
 {{< feature-info "Integrations" "editor" >}}
 
-### PEIQ integration :gift:
+### PEIQ Integration :gift:
 
 You can now upload images directly from PEIQ via drag & drop into our system, making your workflow more efficient and straightforward.
 
@@ -586,7 +586,7 @@ Using auto-reload is not recommended for previews which are slow to render. The 
 
 {{< feature-info "Real-time Updates" "editor" >}}
 
-### Real-time updates enabled by default :gift:
+### Real-Time Updates Enabled by Default :gift:
 
 Real-time updates have been enabled by default. This feature is currently used to keep document content up-to-date in table dashboards, rendered includes, and document inboxes.
 
@@ -606,7 +606,7 @@ To opt-out of this functionality you can set `pollingEnabled` and `websocketsEna
 
 {{< feature-info "Metadata" "server" >}}
 
-### System metadata plugins :gift:
+### System Metadata Plugins :gift:
 
 System Metadata Plugins are designed for internal use to support workflows, planning, and internal communication. They manage metadata that does not impact the document’s version history, meaning changes made through these plugins will not trigger an “unpublished change”. These plugins are strictly for internal purposes and are not relevant for content delivery, therefore they are not served through the Public API.
 

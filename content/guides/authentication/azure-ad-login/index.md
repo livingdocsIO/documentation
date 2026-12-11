@@ -5,7 +5,7 @@ description: Learn how to setup SSO with the example of AzureAD.
 weight: 2
 ---
 
-## SSO example with Microsoft Entra ID
+## SSO Example with Microsoft Entra ID
 
 To use SSO with OpenID Connect we have a strategy `li-authentication-openid-connect` to use in the `auth.connections` config. With this strategy, you can use a SSO Service (Microsoft Entra ID, Google, Facebook, ...) which supports the OpenID Connect for authentication.
 

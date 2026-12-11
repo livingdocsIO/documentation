@@ -46,7 +46,7 @@ module.exports = {
 }
 ```
 
-### Translatable metadata properties
+### Translatable Metadata Properties
 
 For every metadata property in a Data Record, you can set `config.translatable: true` to enable translations.
 

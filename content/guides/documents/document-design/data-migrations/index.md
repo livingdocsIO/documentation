@@ -92,7 +92,7 @@ module.exports = {
 - `serializedLivingdoc` - A serialised Livingdoc data model (JSON)
 - `metadata` - The metadata object
 
-#### Testing a migration
+#### Testing a Migration
 
 Since migrations might be complex and could result in destructive changes, it is
 important to test them thoroughly. The best way to verify a migration works as expected is to write some tests for it.

@@ -79,17 +79,17 @@ To learn about the necessary actions to update Livingdocs to `release-2025-11`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
 No migrations are required for this release.
 
-### After the deployment
+### After the Deployment
 
 No post-deployment steps are required after rolling out this release.
 
@@ -117,7 +117,7 @@ Server feature `li-design-stats`, including its server API (`designStatsApi.list
 
 Unpublishing documents with `documentApi.executeDocumentCommands` without providing a `userId` is no longer supported. Please provide a `userId`.
 
-### iMatrics Category Concepts Shown By Default 🔥
+### iMatrics Category Concepts Shown by Default 🔥
 
 iMatrics concepts of type category are now shown by default. Previously, they were excluded unless `ignoredConceptTypes: []` was set.
 

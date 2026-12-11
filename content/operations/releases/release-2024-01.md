@@ -62,14 +62,14 @@ To learn about the necessary actions to update Livingdocs to `release-2024-01`, 
 No upstream migrations were added this release.
 
 {{< feature-info "Requirements" "server" >}}
-### Drop support for Node v18.17 :fire:
+### Drop Support for Node v18.17 :fire:
 
 Drop support for Node versions below 18.17 due to a dependency. Use `livingdocs/server-base:20` and `livingdocs/editor-base:20` or the latest `livingdocs/server-base:18.x` or `livingdocs/editor-base:18.x` container images: `livingdocs/server-base:18.4` and `livingdocs/editor-base:18.6`.
 
 - [Server: Remove Node <v18.17 support](https://github.com/livingdocsIO/livingdocs-server/pull/6363)
 
 {{< feature-info "Project configuration" "server" >}}
-### Custom downstream plugins paramSchema validation changes :fire:
+### Custom Downstream Plugins paramSchema Validation Changes :fire:
 
 Plugins used in other contexts than the ones stated in the [docs]({{< ref "/reference/document/metadata/plugins/" >}}), will now report an error during server startup.
 
@@ -93,7 +93,7 @@ Please contact your Livingdocs customer manager if you have any problems with th
 - [Server PR: Validate plugin configuration in various contexts](https://github.com/livingdocsIO/livingdocs-server/pull/6205)
 
 {{< feature-info "Server configuration" "server" >}}
-### Config option `realtimeUpdates.enabled` :fire:
+### Config Option `realtimeUpdates.enabled` :fire:
 
 The option `serverConfig.documents.realtimeUpdates.enabled` has been removed.
 Please remove the `enabled` property from your Server configuration and replace it with one or both of the following properties instead:
@@ -123,7 +123,7 @@ The Endpoint `PATCH /documents/:id` support has been removed. Please replace it 
 - [Server PR: Remove document patch endpoint and method](https://github.com/livingdocsIO/livingdocs-server/pull/6378)
 
 {{< feature-info "Project configuration" "server" >}}
-### Custom Channel config Properties via `uiComponent` property :fire:
+### Custom Channel Config Properties via `uiComponent` Property :fire:
 
 Support for custom Channel config Properties via `uiComponent` property has been removed.
 Please remove your property registration on the server `liServer.registerChannelConfigProperty()`.
@@ -133,14 +133,14 @@ There isn't a replacement for this functionality.
 - [Editor PR: Remove support for custom Channel config property](https://github.com/livingdocsIO/livingdocs-editor/pull/7766)
 
 {{< feature-info "Editor UI" "editor" >}}
-### Prepare Publish Flow feature :fire:
+### Prepare Publish Flow Feature :fire:
 
 Support for the Prepare Publish Flow is removed, Publish Control is always used. No action is required.
 
 - [Editor PR: Remove Prepare Publish Flow](https://github.com/livingdocsIO/livingdocs-editor/pull/7664)
 
 {{< feature-info "Dashboards" "editor" >}}
-### Filter Sets feature :fire:
+### Filter Sets Feature :fire:
 
 Filter Sets feature has been removed in favor of configuring multiple dashboards to provide fast access to different sets of documents for different roles.
 
@@ -149,7 +149,7 @@ Filter Sets feature has been removed in favor of configuring multiple dashboards
 ## Deprecations :warning:
 
 {{< feature-info "Project Configuration" "server"  >}}
-### `defaultComponents` in container directives :warning:
+### `defaultComponents` in Container Directives :warning:
 
 Container directives can define `defaultComponents`, but the config has only an effect on direct children. With `release-2024-03`, nested containers inherit the `defaultComponents` from parent containers.
 Please add explicit `defaultComponents` to containers, if they shall not inherit the `defaultComponents` from parent containers.
@@ -157,7 +157,7 @@ Please add explicit `defaultComponents` to containers, if they shall not inherit
 ## Features
 
 {{< feature-info "Media Library" "editor" >}}
-### Media Library UX improvements :gift:
+### Media Library UX Improvements :gift:
 
 New behavior added to the Media Library. When clicking a thumbnail on the Media Library view, a sidepanel appears with reduced details. The sidepanel allows users to edit metadata properties, but media actions and multi-language edit are not available. This view allows you to quickly inspect the details of a media library entry without leaving the Media Library view.
 
@@ -246,7 +246,7 @@ search: {
 The `publishControl.visiblePublicationDateOverride` property can now be set within the `documents` parameter when [importing articles via the Import API]({{< ref "reference/public-api/imports/documents#import-documents" >}}). This allows you to set the visible publication date override when importing documents. As with other publish related properties, `"flags": {"autoPublish": true}` must be defined when using the Public API.
 
 {{< feature-info "Webhooks" "server" >}}
-### Add support for 'document.create' and 'document.delete' webhooks :gift:
+### Add Support for 'document.create' and 'document.delete' Webhooks :gift:
 
 New webhooks for document create and delete have been added to the [webhooks list]({{< ref "reference/webhooks#list-of-available-webhook-events" >}}). These webhooks are triggered when a document is created or deleted. Please find webhook payload examples below:
 
@@ -280,7 +280,7 @@ New webhooks for document create and delete have been added to the [webhooks lis
 ```
 
 {{< feature-info "Media Library Search" "editor" >}}
-### Sort options of DisplayFilters are respected in Media Library :gift:
+### Sort Options of DisplayFilters Are Respected in Media Library :gift:
 
 The Media Library DisplayFilter respects sorting options. This adapts the behavior of the Table Dashboards. The sorting options are defined in the [DisplayFilter configuration]({{< ref "guides/editor/custom-dashboard-filters/index" >}}).
 

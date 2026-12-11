@@ -83,11 +83,11 @@ To learn about the necessary actions to update Livingdocs to `release-2026-03`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
@@ -102,9 +102,9 @@ All migrations should execute quickly and not lock write-heavy tables.
 livingdocs-server migrate up
 ```
 
-### After the deployment
+### After the Deployment
 
-#### Migrate image editing to documents
+#### Migrate Image Editing to Documents
 
 [Image editing in documents](#image-editing-in-documents-gift) moves color adjustments from media library entries to individual document occurrences. A one-time migration script is available to apply this change to existing modifications.
 
@@ -118,7 +118,7 @@ This migrates image modifications (brightness, contrast, saturation) from media 
 
 This migration is not reversible. Run it only once you are confident you won't switch back to the old behavior. If `disableImageEditingInDocuments` is currently enabled, run this script once you disable it.
 
-#### Fix rotated image dimensions
+#### Fix Rotated Image Dimensions
 
 A bug stored wrong dimensions for rotated images (EXIF orientation 5–8) when `use2025Behavior` was enabled. A one-time script loads the asset from storage, checks the dimensions, and corrects them in the database if they are wrong.
 
@@ -175,7 +175,7 @@ To update to the `release-2026-03`, an npm access token requires permissions aga
 
 The `registerCustomEmbeds` function is deprecated and will be removed in `release-2026-09`.
 
-### Deprecate iframe Plugins
+### Deprecate Iframe Plugins
 
 The `liEditor.registerIframePlugin` function is deprecated and will be removed in `release-2026-09`.
 

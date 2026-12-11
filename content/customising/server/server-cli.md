@@ -43,7 +43,7 @@ To execute a livingdocs-server CLI command, go to your Livingdocs Server folder 
 | key-generate                      | Generate a signing or encryption json web key                                      |
 | completion                        | generate completion script for livingdocs-server CLI                               |
 
-# Create PostgreSQL database
+# Create PostgreSQL Database
 
 The livingdocs-server utility allows you to easily manage your PostgreSQL database. When you execute `livingdocs-server database create`, the database will be created with the provided superuser, but it will also configure a `migrate` (owner) user and write user as specified in the Server configuration, if configuration bellow are not defined it will take default values.
 

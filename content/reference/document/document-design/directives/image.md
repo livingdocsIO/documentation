@@ -78,7 +78,7 @@ srcSet: ms.obj({
 
 For an example see at the top.
 
-### Background images
+### Background Images
 
 If the `doc-image` directive is used on any other tag than `<img>` it will automatically be set as a background image.
 Background images don't have srcSet properties (see above). Thus you can define a max width that should be used under the directive config key `backgroundImage`.

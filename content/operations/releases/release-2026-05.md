@@ -81,17 +81,17 @@ To learn about the necessary actions to update Livingdocs to `release-2026-05`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
 No migrations are required for this release.
 
-### After the deployment
+### After the Deployment
 
 No post-deployment steps are required after rolling out this release.
 
@@ -216,7 +216,7 @@ Rename the dashboard to a non-reserved handle of your choice and update every re
 
 ## Deprecations :warning:
 
-### Deprecate support for Redis versions below 7.4
+### Deprecate Support for Redis Versions Below 7.4
 
 **Code:** `LIDEP079`
 
@@ -285,7 +285,7 @@ For each hidden media type, set `baseFilters` on the relevant media library dash
 
 Visibility is now controlled at the dashboard level rather than per media type, so each previously hidden media type needs the relevant dashboards' `baseFilters` reviewed.
 
-### `publicApi.executeDocumentCommands()` write-model return value
+### `publicApi.executeDocumentCommands()` Write-Model Return Value
 
 The `publicApi.executeDocumentCommands()` method currently returns the document write model by default. In a future release the default will change to return a public document version, aligning it with the other media library methods of the public API. No fixed removal release has been announced; opt in to the new behaviour now by passing `apiVersion: '2026-05'`.
 
@@ -323,7 +323,7 @@ Images can also be uploaded directly from your file system or an external source
 Images can be grouped into subgroups, with up to six levels of nesting.
 You can create an unlimited number of groups, add them to other collections or ungroup them.
 
-#### Multi-select and Batch Actions
+#### Multi-Select and Batch Actions
 
 Similar to the Media Library, each image in a collection has a context menu with actions: add to another collection, send to inbox, store or remove it from the archive (`use2025Behavior` required), or remove it from the collection.
 It is also possible to open the detail view of each image to edit its metadata.
@@ -356,7 +356,7 @@ Users also need `read` permissions on **all** configured `mediaTypes` to access 
 For full (technical) documentation of this feature, see the [Image Collections Guide]({{< ref "/guides/media-library/image-collections/" >}}).
 {{< /info >}}
 
-### Public API Endpoint to get the Usage Log of a Media Library Entry :gift:
+### Public API Endpoint to Get the Usage Log of a Media Library Entry :gift:
 
 A new endpoint has been added, `GET /api/:apiVersion/mediaLibrary/:id/usageLog`, which returns all usage log entries for the specified media library entry. Further details can be found in the [Get the Usage Log of a Media Library Entry]({{< ref "/reference/public-api/media-library/#get-the-usage-log-of-a-media-library-entry" >}}) endpoint documentation.
 
@@ -428,7 +428,7 @@ Remove an entry:
 }
 ```
 
-### Create usage log entries on publish :gift:
+### Create Usage Log Entries on Publish :gift:
 
 The function `mediaLibraryApi.addUsageLogEntriesForMediaInDocument()` has been introduced to make it easier to create usage log entries. This function is intended to be used in a post publish hook and will add usage log entries for any referenced media library entries which do not already have a usage log entry for the current document. The entry will automatically be marked as 'confirmed' so any mandatory params must be provided.
 

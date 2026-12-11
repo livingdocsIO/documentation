@@ -2,13 +2,13 @@
 
 Guidance for Claude Code when working in the Livingdocs **documentation** repo.
 
-## Source of truth
+## Source of Truth
 
 `content/reference/` and `content/guides/` are the source of truth for how
 features work. When a feature changes, update the reference/guide docs first;
 release notes then link to them rather than restating the detail.
 
-## Release notes (TRN)
+## Release Notes (TRN)
 
 - **Files:** `content/operations/releases/release-YYYY-MM.md`, one per release.
 - **Template:** `content/operations/releases/_release-template.md` — copy its
@@ -17,7 +17,7 @@ release notes then link to them rather than restating the detail.
   section order, icon rules, and the Detect/Fix contract. Read it before
   editing TRN structure.
 
-## Writing style
+## Writing Style
 
 Documentation prose is user-facing: be clear and concise, match the tone of the
 surrounding page, and prefer linking to reference docs over repeating them.

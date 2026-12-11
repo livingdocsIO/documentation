@@ -13,7 +13,7 @@ Docker files are available in both server and editor, both up- and downstream.
 We also provide several Docker images that we use internally and at customers.
 To find our Docker base images, have a look at the [livingdocsIO/docker repository](https://github.com/livingdocsIO/docker).
 
-## Manually building Docker images
+## Manually Building Docker Images
 
 ### Server
 

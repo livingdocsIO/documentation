@@ -251,7 +251,7 @@
   endpoints:
     - add-delivery-status
 
-- title: Retresco re-enrich
+- title: Retresco Re-Enrich
   path: retresco
   weight: 15
   renderTOC: false

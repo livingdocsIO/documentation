@@ -62,11 +62,11 @@ When the transform option is enabled, all compatible components become available
 
 There are several configuration options concerning images.
 
-### Image service
+### Image Service
 
 See [here]({{< ref "/guides/media-library/image-services.md#configuring-an-image-service" >}})
 
-### Image cropping
+### Image Cropping
 
 See the [Named Crops]({{< ref "/guides/media-library/media-library-setup#named-crops" >}}) guide for how image cropping is configured.
 
@@ -97,7 +97,7 @@ See [here]({{< ref "./text-editing.md" >}})
 
 By default, the Livingdocs core supports embeds of type Iframe:
 
-### iframe default ratio
+### Iframe Default Ratio
 
 ```js
 {
@@ -124,7 +124,7 @@ This setting only sets the default ratio, a user is given an interface to change
 
 Allows you to configure after how much time a timeout should happen in calls from the editor to the server. 10 seconds by default. In milliseconds.
 
-## Third-party services
+## Third-Party Services
 
 ### Iframely
 
@@ -259,7 +259,7 @@ It is worth noting that comments cannot be enabled on [Editable Document Teasers
 
 The notification feature needs to be enabled if the mentioned users should get a notification. [Notification feature]({{< ref "/reference/project-config/notifications.md" >}})
 
-## Pin components
+## Pin Components
 
 Pinning of components enables a pin icon next to a component card in the sidebar. When clicked the component is pinned according to the rules:
 

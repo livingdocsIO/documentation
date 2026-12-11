@@ -18,7 +18,7 @@ The routing feature consists of several parts:
 
 Rough picture/story of how these components/concepts are tied together:
 
-#### `routing.pathPattern.type` is `'article'`
+#### `routing.pathPattern.type` Is `'article'`
 
 There is a document titled _I'm on the road again!_, its documentId is `173`. It
 is has `contentType: interview` in the project `projectId: 5`, in the channel
@@ -84,7 +84,7 @@ it been unpublished or deleted, we would have respectively `data.type ===
 'unpublished'` and `data.statusCode === 410`, or `data.type === 'deleted'` and
 `data.statusCode === 410`.
 
-#### `routing.pathPattern.type` is `'page'`
+#### `routing.pathPattern.type` Is `'page'`
 
 Here is what changes from the previous example if the publication belongs to a
 contentType configured with `routing.pathPattern.type: 'page'`:
@@ -184,7 +184,7 @@ adapters.
   },
 ```
 
-### Content Type configuration
+### Content Type Configuration
 
 `type PathPattern = string;`
 
@@ -375,7 +375,7 @@ event).
 1. A key associating a path (keyed as `path:<projectId>:<path>`) to roughly an
    API response.
 
-#### Master check
+#### Master Check
 
 In a setting with more than one Livingdocs server running against the same
 _routes cache_, we want to have at most one _routes indexer_ running at any
@@ -394,7 +394,7 @@ issue: it will get demoted and another node will get promoted.
 whether they are master or not, and should or should not get demoted or
 promoted.
 
-#### Generating routing info for existing publications
+#### Generating Routing Info for Existing Publications
 
 Any document published prior to enabling routing for their Content Type will not
 possess any metadata routing info, therefore the indexer will not be able to

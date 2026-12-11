@@ -81,11 +81,11 @@ To learn about the necessary actions to update Livingdocs to `release-2026-07`, 
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
@@ -108,9 +108,9 @@ All migrations should execute quickly and not lock write-heavy tables.
 livingdocs-server migrate up
 ```
 
-### After the deployment
+### After the Deployment
 
-#### Recreate the Elasticsearch indices
+#### Recreate the Elasticsearch Indices
 
 This release adds Norwegian language support (Bokmål `nb` and Nynorsk `nn`) across the drafts, publications, and media library indices, and language-aware text fields plus a German decompounder to the media library.
 
@@ -165,7 +165,7 @@ In the project's server code, a call to `createAccessToken` on the authenticatio
 
 Rename the call to `createAccessTokenV2` and adjust the arguments: pass `userId` instead of `user: {id}`. `sid`, `projectId`, and `projectHandle` are accepted; the former `ipAddress`, `userAgent`, and `liClient` arguments are no longer used. Read the token from the returned object's `.token` property instead of using the return value as the token.
 
-### Removal of the Google Vision integration
+### Removal of the Google Vision Integration
 
 **Code:** `LIBREAKING070`
 
@@ -179,7 +179,7 @@ In the server config, `integrations.googleVision`; and in the project config, `s
 
 Remove `integrations.googleVision` from the server config and `settings.integrations.googleVision` from the project config, along with any use of the `li-google-vision` metadata plugin. No replacement is provided.
 
-### Removal of the huGO print integration and channel edit mode
+### Removal of the huGO Print Integration and Channel Edit Mode
 
 **Code:** `LIBREAKING071`
 
@@ -205,7 +205,7 @@ Search project, content type, channel and editor configs (including test fixture
   - the print-article create/copy dialog (and its router states) → a [document creation flow]({{< ref "/guides/editor/document-creation-flow/" >}}).
 - Downstream code using `features.api('li-hugo').printApi`, `/hugo/print/*`, the editor `printProxy`, or the removed `editor.printView` defaults (`enableStepZooming`, `zoomStep`) must provide its own print client/proxy. Contact your customer solutions contact if you need support with the migration.
 
-### Removal of the search.metadataMapping server config property
+### Removal of the search.metadataMapping Server Config Property
 
 **Code:** `LIBREAKING072`
 
@@ -238,7 +238,7 @@ In the server config, a `metadataMapping` key under `search`. Search for `metada
 
 Remove `search.metadataMapping`. For each field previously mapped there, enable indexing on its metadata plugin via an `indexing` config and set `config.index: true` on the field in the content-type or media-type config. See the [Publication Index metadata plugins]({{< ref "/guides/search/publication-index/#metadata-plugins" >}}) documentation.
 
-### Removal of deprecated NZZ-specific search config properties
+### Removal of Deprecated NZZ-Specific Search Config Properties
 
 **Code:** `LIBREAKING073`
 
@@ -252,7 +252,7 @@ In the server config, any of these keys under `search`: `queryBuilderConfig`, `i
 
 Remove each of the listed properties from the `search` config. They had no effect, so no replacement is required.
 
-### Removal of the mediaCenter.usageLog config property
+### Removal of the mediaCenter.usageLog Config Property
 
 **Code:** `LIBREAKING074`
 
@@ -280,7 +280,7 @@ In the project config, a `usageLog` key under `mediaCenter`. Search for `usageLo
 
 Move the entries from `mediaCenter.usageLog.purposes` into a top-level `mediaCenter.usagePurposes` array and delete the `usageLog` object. All purpose fields (`handle`, `label`, `internal`, `paramsSchema`) carry over unchanged. To record usage automatically on publish, add a `contentType` to the purpose and, optionally, a `recordUsageLogEntry` function. See the [License Profiles guide]({{< ref "/guides/media-library/license-profiles" >}}) for the full `usagePurposes` shape.
 
-### Removal of the publishType property on contentTypes and deliveries
+### Removal of the publishType Property on contentTypes and Deliveries
 
 **Code:** `LIBREAKING076`
 
@@ -302,7 +302,7 @@ In the project config, a `publishType` key on a `contentTypes[]` or `deliveries[
 
 Replace `publishType` with `publishControl.mode`, which takes the same values: `publishType: 'publish'` becomes `publishControl: {mode: 'publish'}`, and `publishType: 'export'` becomes `publishControl: {mode: 'export', deliveryHandle: '<handle>'}`. See the [Export Mode]({{< ref "/guides/editor/publish-control/export-mode" >}}) guide for the full `publishControl` shape.
 
-### Removal of the LIFEAT011 in-house production media-type config
+### Removal of the LIFEAT011 In-House Production Media Type Config
 
 The `LIFEAT011` customer feature has been removed without prior deprecation. It was a temporary workaround that marked an image as an "in-house production" and rendered an icon on image cards. With the cleanup of Media Library tags and the introduction of License Profiles, it is no longer needed. It was activated by a `LIFEAT011` block on a `mediaImage` media type:
 
@@ -324,7 +324,7 @@ Remove the entire `LIFEAT011: { ... }` block from every affected `mediaImage` me
 
 ## Deprecations :warning:
 
-### Deprecation of the legacy li-authentication session methods
+### Deprecation of the Legacy li-authentication Session Methods
 
 **Codes:** `LIDEP085-createCookies`, `LIDEP085-extendSessionCookie`, `LIDEP085-hasActiveClients`, `LIDEP085-isActiveClient`, `LIDEP085-isActiveSession`, `LIDEP085-revokeSessionsOfUser`, `LIDEP085-revokeSessionOfUser`
 
@@ -461,7 +461,7 @@ Inbox entries that the target document's inbox config does not permit are not ca
 
 For more information, see the [Document Copy Flows]({{< ref "/guides/editor/document-copy-flows" >}}) and [Document Print Flows]({{< ref "/guides/editor/document-print-flows" >}}) documentation.
 
-### Keep Inbox Items After Dropping Them Into a Document
+### Keep Inbox Items After Dropping Them into a Document
 
 By default, an inbox item is removed from the inbox as soon as it is dragged into a document. Some workflows call for the opposite. An editor researching images for an article might want to keep them in the inbox while trying out different options during production. For those setups the item should remain in the inbox after it has been placed.
 

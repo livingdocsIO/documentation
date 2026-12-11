@@ -6,7 +6,7 @@ bullets:
 weight: 1
 ---
 
-### What is a document design?
+### What Is a Document Design?
 
 A Livingdocs design is a set of HTML components (templates) and configurations how they can be used and edited inside of the Livigndocs editor.
 It also lists the CSS and/or Javascript dependencies that need to be loaded to render documents correctly, both in the editor and when rendering it on the server side.
@@ -15,7 +15,7 @@ A document design is defined in the [project config]({{< ref "/reference/project
 
 _Good to know:_ you might come across the notion of a "reference design". Reference designs are basically the same as embedded designs, but live externally, e.g. on an S3 bucket and are referenced in a project. The downside of reference designs is that they can not be customized in the context of a single project. They were deprecated in {{< release "release-2026-01" >}} and removed in {{< release "release-2026-11" >}}.
 
-### Hands-on: add a new component
+### Hands-On: Add a New Component
 
 Lets add a new component to our boilerplate design. We want a header consisting of a title and an image that can be used in the content-type article.
 
@@ -81,7 +81,7 @@ Now, create a new article and you should have a Header component in the sidebar 
 
 {{< download src="./add-component-patch.patch" title="Git patch for those changes" >}}
 
-#### Configure default content
+#### Configure Default Content
 
 Now that we have a new component we want to add it to newly created articles by default. And since it is a header we want to pin it so editors can not accidentally delete it.
 

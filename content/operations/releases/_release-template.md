@@ -94,17 +94,17 @@ To learn about the necessary actions to update Livingdocs to `boilerplate-releas
 
 ## Deployment
 
-### Before the deployment
+### Before the Deployment
 
 No pre-deployment steps are required before rolling out this release.
 
-### Rollout deployment
+### Rollout Deployment
 
 #### Migrate the Postgres Database
 
 No migrations are required for this release.
 
-### After the deployment
+### After the Deployment
 
 No post-deployment steps are required after rolling out this release.
 

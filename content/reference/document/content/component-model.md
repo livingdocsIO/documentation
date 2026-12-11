@@ -18,7 +18,7 @@ Every `component` has a unique id that allows Livingdocs to always identify a `c
 
 The name of your component. E.g. a title component could have the name 'title'. Normally you use the name when creating a new component of the same type querying for component of a certain type.
 
-#### [directives]({{% ref "directives.md" %}})
+#### [Directives]({{% ref "directives.md" %}})
 
 The content of a component is managed through directives. For different
 content types like text and images there exists different directive types.
@@ -102,7 +102,7 @@ A referenc to the [componentTree]({{< ref "component-tree.md" >}}) a component i
 
 ## Methods
 
-#### ComponentTree operations
+#### ComponentTree Operations
 
 ```js
 const title = componentTree.createComponent('title')
@@ -129,7 +129,7 @@ component.down()
 component.remove()
 ```
 
-#### Traverse the componentTree relative to a component
+#### Traverse the componentTree Relative to a Component
 
 ```js
 // Get the parent component if the component is nested

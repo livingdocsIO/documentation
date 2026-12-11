@@ -11,7 +11,7 @@ The Kordiam Schedule side panel can be configured to only display for certain co
 
 ## Setup
 
-### Content type config
+### Content Type Config
 
 Add the `li-kordiam-schedule` metadata plugin to the content type that you would like the side panel enabled for:
 
@@ -52,13 +52,13 @@ Add the `li-kordiam-schedule` metadata plugin to the content type that you would
 }
 ```
 
-### Adding a platform or category to a page
+### Adding a Platform or Category to a Page
 
 Once you have made the config changes above you should be able to see a disabled Kordiam button in the editor toolbar when viewing a document of the configured content type. To enable the button you need to go to the metadata screen of the document and select any relevant platforms, categories, or subcategories. Articles within the selected tree branches will be displayed in the side panel.
 
 {{< img src="kordiam-schedule-metadata-field.png" alt="Kordiam Platforms metadata input" >}}
 
-## Using the side panel
+## Using the Side Panel
 
 A user can change the date to see the scheduled articles in the configured platforms or categories. If the Kordiam story is linked to a document in Livingdocs then it is possible to drag the story on to the page to create a teaser.
 
