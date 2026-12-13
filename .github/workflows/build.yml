@@ -12,8 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  # Drone pushed the image as livingdocs/docs:sha-<commit> and copied it to
-  # livingdocs/docs:<tag> on a tag; both wait for a Docker Hub connection.
+  # Only the release job pushes, as livingdocs/docs:<tag>.
   build:
     name: Build
     runs-on: self-hosted
