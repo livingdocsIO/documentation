@@ -9,6 +9,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  id-token: write
 
 jobs:
   publish:
@@ -27,6 +28,17 @@ jobs:
           job: Build
 
       - uses: livingdocsIO/actions/checkout@a1f1914c28a41eff6ac716e134b57efd6510d60e
-      - uses: livingdocsIO/actions/relcut@a1f1914c28a41eff6ac716e134b57efd6510d60e
+      - id: release
+        uses: livingdocsIO/actions/relcut@a1f1914c28a41eff6ac716e134b57efd6510d60e
         with:
           branches: main
+
+      # Flux deploys the highest v* tag of livingdocs/docs to dev and prod.
+      - name: Build and push the release image
+        if: steps.release.outputs.tag != ''
+        uses: livingdocsIO/actions/build@a1f1914c28a41eff6ac716e134b57efd6510d60e
+        with:
+          push: true
+          dockerhub-oidc-id: ${{ vars.DOCKERHUB_OIDC_CONNECTIONID }}
+          dockerhub-username: ${{ vars.DOCKERHUB_LIVINGDOCS_ORGANIZATION }}
+          tags: livingdocs/docs:${{ steps.release.outputs.tag }}
