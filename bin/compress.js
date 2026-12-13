@@ -1,4 +1,5 @@
 import fs from 'fs'
+import os from 'os'
 import {globSync} from 'glob'
 import zlib from 'zlib'
 import {pipeline} from 'stream/promises'
@@ -36,6 +37,12 @@ function doBrotli(file) {
 
 const files = globSync('./public/**/*', {nodir: true, absolute: true})
 console.log(`Run compression on ${files.length} files`)
-Promise.all([Promise.all(files.map(doGzip)), Promise.all(files.map(doBrotli))]).then(() =>
-  console.log(`Compressed`)
-)
+
+// Every file at once opens four descriptors per file and runs into the open files limit.
+const jobs = files.flatMap((file) => [() => doGzip(file), () => doBrotli(file)])
+let next = 0
+async function worker() {
+  while (next < jobs.length) await jobs[next++]()
+}
+await Promise.all(Array.from({length: os.availableParallelism() * 2}, worker))
+console.log(`Compressed`)
