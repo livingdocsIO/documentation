@@ -193,6 +193,8 @@ livingdocs-server elasticsearch-index --handle=li-documents --content-type=<hand
 
 #### Fix Media Library Validity States
 
+This step applies to projects whose media types configure the [`li-datetime-validity`]({{< ref "/reference/document/metadata/plugins/li-datetime-validity" >}}) or [`li-invalid`]({{< ref "/reference/document/metadata/plugins/li-invalid" >}}) metadata plugin. Without them, media library entries never become invalid, so there is nothing to repair.
+
 Media library entries created invalid, for example with a validity start date in the future, could get a wrong state when saved again: active although invalid, or still invalid after their validity started. Entries whose validity started or ended while they were revoked also kept their old state when unrevoked. Run the following one-time script to repair them:
 
 ```sh
