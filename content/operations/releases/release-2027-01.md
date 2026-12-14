@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Respond with 404 when a file or video is missing from any blob store](https://github.com/livingdocsIO/livingdocs-server/pull/10567)
 - [Set the allow attribute of iframe previews](https://github.com/livingdocsIO/livingdocs-server/pull/10679)
 - [Set the allow attribute of iframe previews](https://github.com/livingdocsIO/livingdocs-editor/pull/12076)
 - [Fix media library entries that stay invalid after their validity starts](https://github.com/livingdocsIO/livingdocs-server/pull/10670)
