@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  # Only the release job pushes, as livingdocs/docs:<tag>.
+  # Only the tag run of release.yml pushes, as livingdocs/docs:<tag>.
   build:
     name: Build
     runs-on: self-hosted
