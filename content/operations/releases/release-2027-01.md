@@ -277,7 +277,7 @@ Any of:
 
 Replace calls to `createUser` and `createUserWithProject` by inviting users to an existing project with `registrationApi.createUserWithMembership()`. Replace calls to `createSSOUserWithProject` with the auto-registration of the OpenID Connect connection: unless the connection sets `autoRegistrationEnabled: false`, it creates the user on their first login and adds them to the project from `defaultProjectHandle`, `defaultProjectId` or `extractProjects` (see [Single Sign-On]({{< ref "/customising/server-configuration/single-sign-on" >}})).
 
-Replace links to the editor `/signup` page with `/login`, and links to `/auth/<connectionId>/signup` with `/auth/<connectionId>/login`.
+Replace links to the editor `/signup` page and to `/auth/<connectionId>/signup` with links to the editor `/login` page. It lists the single sign-on providers. Don't link to `/auth/<connectionId>/login` directly: it only accepts requests coming from the editor.
 
 ## Deprecations :warning:
 
