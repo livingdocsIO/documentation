@@ -4,9 +4,11 @@ description: Show users how a document will look on your site, next to the docum
 weight: 5
 ---
 
-## Register Document Preview Functions
+## Setup
 
-First, register document preview functions in the server. You can register as many as you need. A document preview function returns either `html`, which Livingdocs renders for you, or an `iframe` that loads a page you host.
+### 1. Register Document Preview Functions
+
+Register document preview functions in the server. You can register as many as you need. A document preview function returns either `html`, which Livingdocs renders for you, or an `iframe` that loads a page you host.
 
 ```js
 liServer.registerInitializedHook(async () => {
@@ -39,9 +41,9 @@ liServer.registerInitializedHook(async () => {
 
 See [Configure Iframe Previews](#configure-iframe-previews) to let the page run scripts, use browser features and keep its scroll position.
 
-## Configure Document Previews
+### 2. Configure Document Previews
 
-Next, define the document previews in `editorSettings.documentPreviews` of the project config. Each one points to a document preview function by its handle.
+Define the document previews in `editorSettings.documentPreviews` of the project config. Each one points to a document preview function by its handle.
 
 ```js
 // editorSettings
@@ -66,9 +68,9 @@ Next, define the document previews in `editorSettings.documentPreviews` of the p
 }
 ```
 
-## Assign Document Previews to Content Types
+### 3. Assign Document Previews to Content Types
 
-Finally, list the document previews a content type offers in its `documentPreviews`. The first one opens by default.
+List the document previews a content type offers in its `documentPreviews`. The first one opens by default.
 
 ```js
 {
