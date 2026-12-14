@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Fix media library entries that stay invalid after their validity starts](https://github.com/livingdocsIO/livingdocs-server/pull/10670)
 - [chore(deps): update dependency @elastic/elasticsearch from 9.5.1 to v9.6.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10696)
 - [Fix a flaky license approval test after a task delete](https://github.com/livingdocsIO/livingdocs-server/pull/10678)
 - [fix(deps): update dependency @inquirer/prompts from 8.8.2 to v9 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10674)
