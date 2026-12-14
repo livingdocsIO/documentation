@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Set the allow attribute of iframe previews](https://github.com/livingdocsIO/livingdocs-editor/pull/12076)
 - [Fix media library entries that stay invalid after their validity starts](https://github.com/livingdocsIO/livingdocs-server/pull/10670)
 - [chore(deps): update dependency @elastic/elasticsearch from 9.5.1 to v9.6.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10696)
 - [Fix a flaky license approval test after a task delete](https://github.com/livingdocsIO/livingdocs-server/pull/10678)
