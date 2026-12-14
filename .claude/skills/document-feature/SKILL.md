@@ -222,9 +222,9 @@ If yes:
    ```
    If already on a feature branch, commit there.
 2. **Stage only the files this skill touched** — the documentation page(s) from Step 3, the release file from Step 6, and their images. Check `git status` first; don't blanket-add unrelated changes.
-3. **Commit.** Put all documentation changes in one commit with a `feat` prefix so a docs deployment is triggered (a prefix like `docs`/`chore` does not deploy):
+3. **Commit.** Put all documentation changes in one commit with a `fix` prefix so a docs deployment is triggered (a prefix like `docs`/`chore` does not deploy):
    ```bash
-   git commit -m "feat(<release-handle>): document <feature name>"
+   git commit -m "fix(<release-handle>): document <feature name>"
    ```
    Changes unrelated to the feature that came up along the way (e.g. a theme or config fix) go in separate commits with their own type.
 4. **Push:**
