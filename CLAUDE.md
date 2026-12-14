@@ -1,26 +1,40 @@
 # CLAUDE.md
 
-Guidance for Claude Code when working in the Livingdocs **documentation** repo.
-
 ## Source of Truth
 
 `content/reference/` and `content/guides/` are the source of truth for how
 features work. When a feature changes, update the reference/guide docs first;
-release notes then link to them rather than restating the detail.
+release notes and other pages link to them rather than restating the detail.
 
 ## Release Notes (TRN)
 
-- **Files:** `content/operations/releases/release-YYYY-MM.md`, one per release.
-- **Template:** `content/operations/releases/_release-template.md` — copy its
-  scaffold for the fixed sections rather than re-deriving structure.
-- **Format source of truth:** `.claude/trn-format-reference.md` — canonical
-  section order, icon rules, and the Detect/Fix contract. Read it before
-  editing TRN structure.
+TRNs live in `content/operations/releases/release-YYYY-MM.md`, one per release.
+Read `.claude/trn-format-reference.md` before editing their structure.
+
+## Commits
+
+Commit content that should go live with a `fix(<scope>):` prefix. Only `fix`
+and `feat` trigger a docs deployment; `docs` and `chore` don't. Use `chore` for
+changes where it doesn't matter when they go live, such as a repo-wide style
+sweep; they ship with the next `fix`.
+
+## Headings and Anchors
+
+When renaming a heading changes its anchor, check and update internal links
+only (docs content, data and theme, and the editor, server and framework repos).
+External deep links are unlikely and still land on the right page, so don't
+keep a worse heading to preserve them.
 
 ## Writing Style
 
-Documentation prose is user-facing: be clear and concise, match the tone of the
-surrounding page, and prefer linking to reference docs over repeating them.
+Documentation prose is user-facing: be clear and concise, and match the tone of
+the surrounding page.
+
+In reference and guide pages and the Breaking Changes, Deprecations and
+Features sections of TRNs, describe what customers will notice or have to do
+(e.g. images that are no longer processed). Leave out bug fixes without an
+action and potential edge cases, which get fixed in follow-ups. Patches still
+lists every patch.
 
 Write page titles and all headings in title case:
 

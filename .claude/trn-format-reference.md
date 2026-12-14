@@ -157,7 +157,7 @@ Hugo has `enableEmoji: true`, and the auto-generated heading slug keeps the icon
 
 When linking to a section, include that suffix — it is part of the slug. **Entry** headings (`###`) carry no icon, so their slugs are clean: `#removal-of-li-target-length-ui-config-properties`.
 
-A `-fire` / `-gift` / `-warning` suffix on a link is valid only if the target heading still carries that icon. Check each link against its actual target before changing it — don't strip the suffix blindly.
+Entry headings have had no icon since `release-2026-07`. Earlier releases were not rewritten and may still carry them, so a `-fire` / `-gift` / `-warning` suffix on a link is valid only if the target heading still carries that icon. Check each link against its actual target before changing it — don't strip the suffix blindly.
 
 ## What to Leave Out
 
