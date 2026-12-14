@@ -94,6 +94,17 @@ Multiple range terms ('gt', 'gte', 'lt', 'lte') can be combined.
 }
 ```
 
+Date ranges also accept relative dates, following the Elasticsearch date-math syntax: `now`, optionally followed by an offset (`now-7d`, `now+1M`) and a rounding unit (`now/d`, `now-1M/M`). Supported units are `m` (minutes), `h`, `d`, `w`, `M` (months) and `y`. Months and years use calendar arithmetic and clamp to the end of a shorter month (31 July `-1M` is 30 June). Relative dates resolve in UTC in the Public API, and in Europe/Zurich in base filters, display filters and Expert Search.
+
+Rounding depends on the bound, so a rounded value includes or excludes the whole unit: `gte` and `lt` round down to the start of the unit, `gt` and `lte` round up to its end. For example, everything published yesterday or today:
+
+```js
+{
+  key: 'visiblePublicationDate',
+  range: {gte: 'now-1d/d', lte: 'now/d'}
+}
+```
+
 #### Exists
 
 Check if a property has been set.
