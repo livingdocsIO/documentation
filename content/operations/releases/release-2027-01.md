@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [chore(deps): update playwright monorepo from 1.65.2 to v1.66.0 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12085)
 - [Respond with 404 when a file or video is missing from any blob store](https://github.com/livingdocsIO/livingdocs-server/pull/10567)
 - [Set the allow attribute of iframe previews](https://github.com/livingdocsIO/livingdocs-server/pull/10679)
 - [Set the allow attribute of iframe previews](https://github.com/livingdocsIO/livingdocs-editor/pull/12076)
