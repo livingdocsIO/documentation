@@ -347,4 +347,4 @@ After:
 {key: 'metadata.myBuyInHandle.workflow.expiryDate', range: {gte: 'now/d'}}
 ```
 
-The `/d` rounds to the start of the day. Along with `'now/d'` there is also support for `'now'`, `'now-1d'`, and `'now-1d/d'`.
+The `/d` rounds `gte` down to the start of the day in Europe/Zurich. See [Range]({{< ref "/reference/public-api/publications/search-filters#range" >}}) for the other relative dates and how rounding depends on the bound.
