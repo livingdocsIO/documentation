@@ -61,12 +61,12 @@ A statement an agent (or human) can turn into a real search: the location plus a
 
 #### Fix
 
-Mechanical instructions when possible. Use a table for property-rename mappings. Flag judgment calls in plain advice form ("Which option is correct depends on the meaning of the field, so review each conflict before changing it"). Never address the agent directly ("surface to the user", "do not auto-rewrite") — instead describe the constraint as advice the human reader would also benefit from.
+Mechanical instructions when possible. Use a table for property-rename mappings. Flag judgment calls in plain advice form ("Which option is correct depends on the meaning of the field, so review each conflict before changing it").
 ```
 
 ### Rules
 
-- Title is plain text, no icon, title case. Name the affected thing concretely (`Removal of li-target-length UI Config Properties`, not `UI Improvements`).
+- Title is plain text in title case. Name the affected thing concretely (`Removal of li-target-length UI Config Properties`, not `UI Improvements`).
 - Two `####` sub-headings only: `Detect` and `Fix`. No `Applies to` or other fields — the location lives in the Detect line.
 - Both Detect and Fix are required for every entry.
 - **Detect must be greppable, terse, and specific.** Name the literal token that actually appears in the config (usually the leaf key as written) plus the minimal location needed to disambiguate it — a dot-path like `mediaTypes[].editor.dashboard` describes structure, not a search string, and searching `.dashboard` won't find the `dashboard:` key. A terse, specific token is the most reliable match; when the token is generic, add the surrounding context (a parent key, or a ready-to-run grep/ripgrep regex) so it doesn't also match unrelated code. Don't narrate the different ways it could be written.
@@ -101,7 +101,7 @@ Project config property `X` is deprecated and will be removed in `release-YYYY-M
 
 ### Rules
 
-- All Breaking Change rules above apply (title, greppable Detect, Code line, before/after, no prose/Detect duplication).
+- All Breaking Change rules apply.
 - Always name the planned removal release in the prose intro. Open-ended deprecations (no fixed removal release announced) state that explicitly.
 - **Separate what changes now from what changes at removal.** When the deprecation also changes a default or a behaviour in this release, say so with "With this release, …" — not "Until the removal, …", which reads as if nothing changes yet. Then name the consequence for the readers who rely on the old default: who is affected and what changes for them.
 
@@ -114,22 +114,26 @@ A short, value-first intro — what users can now do and why it matters. State w
 
 [Config or API diff — only when activation/config is required; show only the diff, in a `js`/`json` block.]
 
-[{{< img src="release-YYYY-MM-description.png" alt="…" width="600" >}} — for UI-facing features.]
+[{{< img src="release-YYYY-MM-description.png" alt="…" width="600" caption="…" >}} — for UI-facing features.]
+
+[{{< info >}}…{{< /info >}} — for a prerequisite or an important note.]
 
 For more information, see the [Label]({{< ref "/path/to/doc" >}}) documentation.
 ```
 
-For features with several distinct parts or steps, use `####` sub-sections. Include a before/after when the feature changes existing familiar behaviour.
+For features with several distinct parts or steps, use `####` sub-sections.
 
 ### Rules
 
-- Title is plain text, title case, no icon.
+- Title is plain text in title case.
 - Lead with user value; keep the intro high-level and link to docs rather than repeating them.
+- End with the "For more information, see …" line linking the reference or guide page, unless the feature has nothing to document.
 - Always state activation status (auto-available vs requires config) — getting this wrong misleads readers. Show only the config diff when activation is needed.
-- Use screenshots for UI-facing features (`{{< img >}}` with meaningful alt text). Include a before/after when the feature changes existing behaviour.
-- If the feature replaces something deprecated, say so briefly and link it (`{{< ref "/path" >}}` for internal docs, `{{< release "release-YYYY-MM" >}}` for other releases).
+- Use screenshots for UI-facing features (`{{< img >}}` with meaningful alt text and a `caption`). Include a before/after when the feature changes existing behaviour.
+- Link internal docs with `{{< ref "/path" >}}` and other releases with `{{< release "release-YYYY-MM" >}}`.
+- If the feature replaces something deprecated, say so briefly and link it.
 - For non-trivial setup, add: _"Reach out to your Customer Solutions contact for help getting started."_
-- Tone: "more Sales, less Packungsbeilage" — short, punchy, value-focused. Use regular hyphens (`-`).
+- Tone: "more Sales, less Packungsbeilage" — short, punchy, value-focused. If in doubt, leave it out. Use regular hyphens (`-`).
 
 ## Vulnerability Patches and Patches Sections
 
@@ -139,11 +143,11 @@ Both are **informational only** — no per-entry action is required from the rea
 
 `## Patches` lists bug fixes and improvements shipped as patch versions after the release was announced, split into `### Livingdocs Server Patches` and `### Livingdocs Editor Patches`, each entry linking the version tag and its PR/commit title.
 
-Patch commit messages occasionally read like breaking changes (e.g. "add breaking change to not use X"). The standard explanation is that the patch implements a breaking change already announced in this release's Breaking Changes section, or — rarely — a real breaking change merged when no customers were affected. Do not extract upgrade actions from the Patches section.
+Patch commit messages occasionally read like breaking changes (e.g. "add breaking change to not use X"). The standard explanation is that the patch implements a breaking change already announced in this release's Breaking Changes section, or — rarely — a real breaking change merged when no customers were affected.
 
 ## Tone Conventions Across All Sections
 
-- **Address the human reader, not the agent.** Write "review each conflict before changing it," not "surface the conflict to the user."
+- **Address the human reader, not the agent.** Write "review each conflict before changing it," not "surface the conflict to the user" or "do not auto-rewrite." Describe a constraint as advice the human reader would also benefit from.
 - **Use plain English for judgment calls.** "This is not a mechanical rename" reads like instructions for an agent. Prefer descriptive framing like "Because this replaces one property with a reference to a separate dashboard definition, each affected content type needs a deliberate choice of which dashboard to point at."
 - **Lead with what changed, not the change history.** The TRN is the record; the change log is in commit history.
 
@@ -161,9 +165,6 @@ Entry headings have had no icon since `release-2026-07`. Earlier releases were n
 
 ## What to Leave Out
 
-- Per-entry "Risk if skipped" or "Applies to" sub-headings — redundant with the `:fire:` / `:warning:` icon and the Detect line.
-- Full JSON / schema dumps in Feature entries — show only the relevant config diff and link to the reference for the rest.
 - Notes that are essentially commit-message rot ("introduced in PR #123", "see issue X"). The PR list and patches section already cover this.
 - Internal implementation detail that isn't externally observable (which internal routes, controllers, or modules were deleted). Document the surface a project actually touches — config keys, public API methods, and endpoints it calls — not the refactor behind them.
 - Links to customer or downstream migration PRs (e.g. a specific customer's migration). When a migration needs hands-on help, advise the reader to contact their Customer Solutions contact instead.
-- Emoji in entry headings.

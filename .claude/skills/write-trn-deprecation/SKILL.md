@@ -1,13 +1,11 @@
 ---
 name: write-trn-deprecation
-description: Write a Deprecation entry for a Livingdocs Technical Release Note (TRN) and insert it into the correct release file. Use this skill whenever a developer wants to document a deprecation, mentions "write deprecation", "add deprecation to release notes", or provides PR URLs and asks to document a deprecation for a specific release (e.g. "write the deprecation for release-2026-05"). This skill handles the full workflow: gathering PR details, writing the entry with Detect/Fix sub-sections and a planned removal release, and inserting it into the release file.
+description: 'Write a Deprecation entry with Detect, Fix and a planned removal release for a Livingdocs Technical Release Note (TRN) and insert it into the release file. Use for "write the deprecation for release-2026-05".'
 ---
 
 # Write TRN Deprecation Entry
 
-Deprecations announce future removals. They share the structure of Breaking Changes (`Detect` / `Fix` sub-sections) and differ in one way: deprecations name a **planned removal release** so the reader can schedule the migration.
-
-This skill is the **workflow**. The entry's shape, tone, and rules — including the deprecation-specific and opt-in-default-behaviour cases — live in `.claude/trn-format-reference.md`, which is the source of truth. Read it before drafting and follow it rather than relying on memory.
+This skill is the **workflow**. The entry's shape, tone, and rules — including separating what changes now from what changes at removal — live in `.claude/trn-format-reference.md`, which is the source of truth. Read it before drafting and follow it rather than restating it or relying on memory.
 
 ## Step 1: Gather Inputs
 
@@ -15,7 +13,7 @@ Ask **one question at a time** — wait for each answer before asking the next:
 
 1. **Release** — identifier in `release-YYYY-MM` format where the deprecation is being introduced. Accept plain year/month and normalise it yourself.
 2. **Planned removal release** — when will the deprecated property / API / behaviour be removed? Accept `release-YYYY-MM` format, or "no fixed removal release" if the deprecation is open-ended (e.g. an opt-in API default-behaviour change).
-3. **GitHub PR URLs** — ask whether they'd like to add all URLs at once or one at a time. If one at a time: ask for the first URL, then ask "Any more PRs? (say 'done' to continue)" and keep collecting until done. If all at once: accept a list of URLs in a single message.
+3. **GitHub PR URLs** — accept them all at once or one at a time, asking "Any more PRs? (say 'done' to continue)" until they do.
 4. **Notification code(s)** — the `LivingdocsDeprecation` code(s) this deprecation emits (e.g. `LIDEP000`). Collect all of them if there are several. Say "no" if it emits no runtime warning.
 5. **Notion requirement URL** — original requirement page (if available). Say "no" to skip.
 6. **Additional context** — free-form notes from the developer. Optional.
@@ -31,22 +29,15 @@ Ask **one question at a time** — wait for each answer before asking the next:
 
 ## Step 3: Write the Deprecation Entry
 
-Write the entry following the **Deprecation Entry Shape** and its **Rules** in `.claude/trn-format-reference.md` — the source of truth for the title, the `**Code:**` or `**Codes:**` line, the concise prose intro (which must name the planned removal release) with before/after, the greppable `Detect`, and the `Fix`. Read it now rather than restating it here.
+Write the entry following the **Deprecation Entry Shape** and its **Rules** in the reference.
 
 ## Step 4: Ask for Feedback
 
-Show the draft to the developer:
-
-> _"Here's the draft. Does it look right? Anything to adjust — wording, the planned removal release, or the Detect/Fix specificity?"_
-
-Apply any requested changes. If the developer flags the entry as a breaking change rather than a deprecation, switch to the `write-trn-breaking-change` skill instead.
+Show the draft to the developer and apply their changes. If the developer flags the entry as a breaking change rather than a deprecation, switch to the `write-trn-breaking-change` skill instead.
 
 ## Step 5: Insert into the Release Notes File
 
-1. Open `content/operations/releases/<release-identifier>.md`.
-2. Locate `## Deprecations :warning:`.
-3. Append the entry at the end of that section, before the next `##` heading.
-4. Save and confirm to the developer.
+Append the entry to the end of `## Deprecations :warning:` in `content/operations/releases/<release-identifier>.md`.
 
 ## Step 6: Propose Reference Doc Changes
 
@@ -56,6 +47,4 @@ Apply any requested changes. If the developer flags the entry as a breaking chan
 
 ## Step 7: Sanity-Check After Insertion
 
-Verify the finished entry against the **Rules** in `.claude/trn-format-reference.md` (icon-free `###` heading, `**Code:**` or `**Codes:**` line with codes verbatim from the source, prose names a planned removal release or states none, greppable Detect, both Detect and Fix present, no extra `####` sub-headings). Then confirm the insertion itself: the entry sits inside `## Deprecations :warning:`, before the next `##` heading.
-
-If any check fails, surface it to the developer and propose a fix before closing.
+Re-check the inserted entry against the reference **Rules** and **Icon Rules** and propose a fix to the developer for anything that fails.
