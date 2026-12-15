@@ -1,6 +1,6 @@
 ---
 name: cleanup-trn
-description: Clean up the Technical Release Notes (TRN) for a Livingdocs release. Use this skill whenever the user wants to clean up or work on release notes, mentions "TRN cleanup", "clean up release notes", "release notes cleanup", or asks about preparing or editing the TRN for any release (e.g. "let's clean up the TRN for release-2026-07"). This skill handles the full workflow: gathering features/breaking changes/deprecations from Notion, creating the git branch and PR, checking migrations, reviewing the System Requirements versions, and systematically editing the TRN file.
+description: 'Clean up the auto-generated Technical Release Notes (TRN) of a Livingdocs release before it is announced. Use for "TRN cleanup", "clean up the release notes" or "clean up the TRN for release-2026-07".'
 ---
 
 # Cleanup TRN
@@ -14,17 +14,17 @@ Ask **one question at a time** — wait for each answer before asking the next:
 1. **Release handle** — if the user hasn't specified one, ask: "Which release are we cleaning up? (e.g. `release-2026-07`)"
 2. **Cycle Demo Presentation** — ask: "Do you have the Cycle Demo Presentation for this release? Paste the Figma Slides link and I'll cross-check it against Notion — or say 'no' to skip." A node-specific slide link (URL contains `node-id=...`) reads at higher fidelity, but a plain deck URL works too. Hold onto the link for Step 2.
 
-The TRN file lives at: `documentation/content/operations/releases/<release-handle>.md`
+The TRN file lives at `content/operations/releases/<release-handle>.md`.
 
 Read this file now. Also read the previous release's TRN (e.g. if this is `release-2026-07`, read `release-2026-05`) to understand what the last migration number was.
 
 ## Step 2: Fetch Features, Breaking Changes & Deprecations from Notion
 
-Use the Notion MCP to query the packages database:
+Query this view of the packages database in Notion:
 
 - View URL: `https://www.notion.so/330c559571d68026b470d743ae75ac6c?v=330c559571d68023928b000cc91cba83`
 
-Call `notion-query-database-view` with that URL. The database contains all releases, so the result will be large — Claude Code saves oversized tool results to a temp file and gives you the path. Filter the file with this script:
+The database contains all releases, so keep only the rows whose `Computed Cycle` matches the release. If the result is large, Claude Code saves it to a temp file and gives you the path; filter it with a script like this, adjusted to the result's shape:
 
 ```python
 import json
@@ -35,7 +35,7 @@ with open('<path-from-response>') as f:
 data = json.loads(content)
 results = json.loads(data[0]['text'])['results']
 
-# The "Cycles" column stores values in YYYY-MM format
+# `Computed Cycle` holds the cycle as YYYY-MM
 cycle = '<release-handle>'.replace('release-', '')  # e.g. "release-2026-05" → "2026-05"
 filtered = [r for r in results if r.get('Computed Cycle') == cycle]
 
@@ -49,7 +49,7 @@ for r in filtered:
 **Categorize the results:**
 
 - `Type: Customer` packages → **Features**
-- If a package titled "Deprecations and Breaking Changes" (`Type: Operational`) is present, call `notion-fetch` on its `url` to retrieve the page body, which lists the individual breaking changes and deprecations.
+- If a package titled "Deprecations and Breaking Changes" (`Type: Operational`) is present, fetch its page body from its `url`. It lists the individual breaking changes and deprecations.
 
 If a Cycle Demo Presentation link was provided in Step 1, read it now — see **Reading a Figma Slides Deck** in `.claude/skills/document-feature/SKILL.md` (Step 2) — and reconcile it against the Notion buckets, flagging anything present in one source but not the other.
 
@@ -80,7 +80,7 @@ git checkout -b release-notes/<release-handle>
 
 ## Step 4: Check for New Migrations
 
-Use the GitHub MCP to list migration files in `livingdocsIO/livingdocs-server` at path `db/migrations`.
+List `db/migrations` in `livingdocsIO/livingdocs-server` on GitHub as of the release branch once it has been cut, otherwise `main`, which moves on to the next release after the cut (e.g. `gh api "repos/livingdocsIO/livingdocs-server/contents/db/migrations?ref=<release-handle>" --jq ".[].name"`).
 
 Compare the file list against the previous release's TRN (which you read in Step 1) to identify any migration files added since that release. Migration files follow the naming pattern `NNN-description.js` where `NNN` is a sequential number — anything with a higher number than the last one documented in the previous TRN is new.
 
@@ -88,17 +88,15 @@ If new migrations exist and are not already listed in the TRN, note them — you
 
 ## Step 5: Clean Up the TRN File
 
-Work through the sub-steps below in order. Some require user input before you can proceed.
-
 > **Leave the `## Webinar` section untouched.** The recording and slide links are filled in after the release is announced — don't remove or change anything there.
 
 ### 5a. Add Confirmed Features, Breaking Changes, Deprecations
 
-First, scan the existing `## Breaking Changes`, `## Deprecations`, and `## Features` sections and note what's already documented. Then compare against the confirmed Notion list and only work on the gaps — items missing entirely or listed as "TODO"/incomplete.
+Compare the confirmed Notion list against the existing `## Breaking Changes`, `## Deprecations`, and `## Features` sections and work only on the gaps — items missing entirely or listed as "TODO"/incomplete.
 
 For each missing item, add it to the appropriate section. Use the related PRs from the `## PRs to Categorize` list to gather details — read the PR descriptions for context on what changed and why.
 
-When writing a new **Feature entry**, follow the writing guidelines in `.claude/skills/document-feature/SKILL.md` (Step 4) — this covers format, tone, activation status, config blocks, and the `:gift:` emoji convention. During cleanup you won't have all the inputs that skill normally gathers (demo slides, screenshots, Notion requirement, doc links) — write the best entry you can from the PR alone, and for any inputs that are missing but would meaningfully improve the entry, add a checkbox to the PR's `## Open Tasks` list rather than leaving a placeholder in the entry itself.
+Write a new **Feature entry** following the **Feature Entry Shape** in `.claude/trn-format-reference.md`, calibrated against the examples under **Calibration Examples** in `.claude/skills/document-feature/SKILL.md`. During cleanup you won't have all the inputs `document-feature` normally gathers (demo slides, screenshots, Notion requirement, doc links) — write the best entry you can from the PR alone, and for any inputs that are missing but would meaningfully improve the entry, add a checkbox to the PR's `## Open Tasks` list rather than leaving a placeholder in the entry itself.
 
 If items exist in the file already but are incomplete (e.g. listed as "TODO" or lacking description), flag them to the user and ask how to proceed.
 
@@ -107,20 +105,26 @@ If items exist in the file already but are incomplete (e.g. listed as "TODO" or 
 The file has a `## Deployment` section with a `#### Migrate the Postgres Database` subsection.
 
 - **No new migrations:** Leave the "No migrations are required for this release." text as is.
-- **New migrations found:** Replace the no-migration placeholder with a shell code block listing each new migration with a short comment. Follow the format from `release-2025-03`:
+- **New migrations found:** Replace the placeholder with a prose paragraph and a shell block, modelled on the latest release with migrations (currently `release-2026-11`). The paragraph says to run the migrations first (at Livingdocs, in an initContainer on Kubernetes) and how long they take and whether they lock tables. The block lists each migration file with a short description, then the command:
 
 ```sh
-# run `livingdocs-server migrate up` to update to the newest database schema
-# migration NNN-description.js
-#   short description of what this migration does
+# NNN-description.js
+#   Short description of what this migration does.
 livingdocs-server migrate up
 ```
 
-Also update the `### Rollback` section to include `livingdocs-server migrate down` if migrations were added.
+In `### Rollback`, cover each migration that changes the schema or data. If it has a down migration, list `livingdocs-server migrate down <filename>` for it, newest first, and say what a rollback leaves behind. Tell operators to deploy the previous release first, then run these as a one-off job with the new release's image: the older build doesn't contain the new migration files, so it would revert nothing, and new code running against a reverted schema can break. Always name the files, because a bare `migrate down` reverts the highest-numbered applied migration, even one without a down migration:
+
+```sh
+livingdocs-server migrate down 222-add-example-column.js
+livingdocs-server migrate down 221-create-example-table.js
+```
+
+If it has none, say which earlier releases a rollback stays safe for (see `release-2026-09`). Keep "No rollback steps are required for this release." when no migration needs either, e.g. one that only checks data (see `release-2026-11`).
 
 ### 5c. Update the Release Link
 
-Find this line near the top of the file (just after the `## Caveat` section):
+Find these lines under `## PRs to Categorize`:
 
 ```
 To get an overview about new functionality, read the [Release Notes](TODO).
@@ -142,17 +146,17 @@ Go through each PR listed under `## PRs to Categorize`. For each one:
 
 1. **If it belongs to a feature already in `## Features`** — remove it from the list.
 2. **If it's a dependency bump, backported bugfix, chore, or release management noise** (titles like `fix(deps):`, `chore(deps):`, `Patch vulnerabilities`, `Bump minor version for release management`) — remove it from the list. For any PR where the title doesn't make this obvious, fetch the PR body and check for a line like `Backport: release-YYYY-MM` — if present, the PR is a backport and can be safely removed from the list.
-3. **If it looks like a Breaking Change** not yet in `## Breaking Changes` — add it to that section and remove it from the list. The number of breaking changes should match the version jump between releases.
+3. **If it looks like a Breaking Change** not yet in `## Breaking Changes` — add it to that section and remove it from the list.
 4. **If it's internal infrastructure** (e.g. "Add 2026-05 version support to Public API") — ask the user whether it should be added to the Open Tasks list or just removed.
-5. **If it doesn't fit any category and isn't noise** — it may represent an undocumented feature or change. Flag it to the user: either add an entry for it in the appropriate TRN section, or reach out to the PR author to clarify what it covers. If the user wants to defer it, add it as a checkbox in an `## Open Tasks` section on the PR using `gh pr edit`.
+5. **If it doesn't fit any category and isn't noise** — it may represent an undocumented feature or change. Flag it to the user: either add an entry for it in the appropriate TRN section, or reach out to the PR author to clarify what it covers. If the user wants to defer it, note it for the PR's `## Open Tasks` section (Step 6).
 
-Once all PRs have been handled, remove the entire `## Caveat` block and the `## PRs to Categorize` section.
+Once all PRs have been handled, remove the entire `## Caveat` block, the `## PRs to Categorize` heading and the PR list. Keep the intro lines ("To get an overview…", "To learn about…" and "**Attention:** …") directly above `## Webinar`, as in `release-2026-11`.
 
 ### 5e. Update Vulnerability Patches
 
 The `## Vulnerability Patches` section has two subsections (Server and Editor) with a `- TBD` placeholder.
 
-Use the GitHub MCP to search for merged PRs that have both the `security` label and the `released on @<release-handle>` label in both repos (substituting the actual release handle):
+Search GitHub (e.g. with `gh search prs` or the web UI) for merged PRs that have both the `security` label and the `released on @<release-handle>` label in both repos (substituting the actual release handle):
 
 ```
 repo:livingdocsIO/livingdocs-server is:pr is:merged label:security label:"released on @release-2026-05"
@@ -180,23 +184,19 @@ The template sets every value to `TBD`. Fill them all in — a `TBD` still there
 
 #### Suggested Versions
 
-| Row                                                | Source of truth                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node                                               | The highest major CI actually tests on the release branch — the `test-node-<major>` pipelines in `git -C <livingdocs-server> show origin/<release-handle>:.drone.yml` — that is _also_ Active LTS on announcement day per `curl -s https://raw.githubusercontent.com/nodejs/Release/main/schedule.json`. Both have to hold: CI usually gains a major months before it reaches LTS, and a major with no pipeline and no published base image is not thoroughly tested whatever its LTS status. |
-| NPM                                                | The major bundled with the suggested Node: `curl -s https://nodejs.org/dist/index.json`, read `npm` for that version.                                                                                                                                                                                                                                                                                                                                                                         |
-| Postgres, Redis, Valkey, Elasticsearch, OpenSearch | The newest version CI actually runs on the release branch: `git -C <livingdocs-server> show origin/<release-handle>:.drone.yml`. Use this rather than the upstream GA date — the image has to exist and be in the pipeline before we recommend it.                                                                                                                                                                                                                                            |
-| Docker images                                      | `livingdocs/server-base:<suggested Node major>` and `livingdocs/editor-base:<same major>`. Confirm both tags exist — the editor image is sometimes published later than the server one: `curl -s "https://hub.docker.com/v2/repositories/livingdocs/server-base/tags?page_size=50"`, and the same for `editor-base`. If either is missing, the major is not ready to be suggested.                                                                                                            |
-| Browser Support                                    | See the browser rule below.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+- **Node:** The highest Node major CI actually tests on the release branch that is _also_ Active LTS on announcement day per `curl -s https://raw.githubusercontent.com/nodejs/Release/main/schedule.json`. CI runs on GitHub Actions in `git -C <livingdocs-server> show origin/<release-handle>:.github/workflows/test.yml`: count every job. `test-node-suggested` runs the tests inside the server's Docker image, whose Node major is the `FROM livingdocs/server-base:<major>` tag in the release branch's `Dockerfile`; the other jobs set theirs with `node-version` in their `setup-node` step. The newest tested major is often not LTS yet (release-2026-09 tested 26 and suggested 24). Both conditions have to hold: CI usually gains a major months before it reaches LTS, and a major with no CI job and no published base image is not thoroughly tested whatever its LTS status.
+- **NPM:** The major bundled with the suggested Node: `curl -s https://nodejs.org/dist/index.json`, read `npm` for that version.
+- **Postgres, Redis, Valkey, Elasticsearch, OpenSearch:** The newest version CI actually runs on the release branch, from the same `test.yml`. Postgres, Redis and Elasticsearch are in `test-node-suggested` (the `postgres` service `image:` and the `image:` of the "Start Elasticsearch" and "Start redis" steps); OpenSearch and Valkey are in `test-compatibility`, which runs a newest and an oldest image of each. Use this rather than the upstream GA date — the image has to exist and be in CI before we recommend it.
+- **Docker images:** `livingdocs/server-base:<suggested Node major>` and `livingdocs/editor-base:<same major>`. Confirm both tags exist — the editor image is sometimes published later than the server one: `curl -s "https://hub.docker.com/v2/repositories/livingdocs/server-base/tags?page_size=50"`, and the same for `editor-base`. If either is missing, the major is not ready to be suggested.
+- **Browser Support:** See the browser rule below.
 
 #### Minimal Versions
 
-| Row                                                | Source of truth                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node (Server), Node (Editor)                       | Each package's `engines.node` range on the release branch, copied verbatim: `git -C <livingdocs-server> show origin/<release-handle>:package.json`, and the same for `<livingdocs-editor>`. Each range's lowest major must still be tested in that repo's `.github/workflows/`; if not, stop and report it. The two rows stay split while the ranges differ; once they are identical, collapse them into one `Node` row here, in `_release-template.md`, and in the upcoming releases. |
-| NPM                                                | The major bundled with the lowest Node either range allows — not `engines.npm`, which has lagged behind before.                                                                                                                                                                                                                                                                                                                                                                        |
-| Postgres, Redis, Valkey, Elasticsearch, OpenSearch | `app/deprecations.js` and `app/breaking-changes.js` on the release branch. A minimum moves only in the release carrying the `LIBREAKING…` entry that drops the old version. A `LIDEP…` entry names the future release where it will move and changes nothing yet.                                                                                                                                                                                                                      |
-| Docker images                                      | `:<minimal Node major>` for both images.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Browser Support                                    | The same rule as suggested, one year earlier.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+- **Node (Server), Node (Editor):** Each package's `engines.node` range on the release branch, copied verbatim: `git -C <livingdocs-server> show origin/<release-handle>:package.json`, and the same for `<livingdocs-editor>`. Each range's lowest major must still be tested in that repo's `.github/workflows/` (for the server, `test-node-minimal` in `test.yml`); if not, stop and report it. The two rows stay split while the ranges differ; once they are identical, collapse them into one `Node` row here, in `_release-template.md`, and in the upcoming releases.
+- **NPM:** The major bundled with the lowest Node either range allows — not `engines.npm`, which has lagged behind before.
+- **Postgres, Redis, Valkey, Elasticsearch, OpenSearch:** `app/deprecations.js` and `app/breaking-changes.js` on the release branch. A minimum moves only in the release carrying the `LIBREAKING…` entry that drops the old version. A `LIDEP…` entry names the future release where it will move and changes nothing yet.
+- **Docker images:** `:<minimal Node major>` for both images.
+- **Browser Support:** The same rule as suggested, one year earlier.
 
 #### Browser Rule
 
@@ -215,7 +215,7 @@ Write Safari as it ships (`18.6`, `26.2`) and the rest as bare majors.
 
 Before moving on, diff your rows against the previous release's `systemRequirements` block. No row may go _backwards_: a suggested or minimal version lower than the previous release's is almost always a value copied from a stale template, not a real change. Minimums in particular only ever rise, and only in the release that carries the `LIBREAKING…` entry dropping the old version.
 
-If a row does go down and you can't name the reason — we stopped testing that version, we pulled the image — treat it as a copy-paste error and go back to the source of truth. This has bitten us: suggested Postgres was correct at 18 in `release-2026-01`, then sat at 17 for the next three releases because each one inherited a stale value.
+If a row does go down and you can't name the reason — we stopped testing that version, we pulled the image — treat it as a copy-paste error and go back to the source of truth (suggested Postgres once sat at a stale 17 for three releases).
 
 Do not copy your finished block into `_release-template.md`. The template deliberately holds `TBD` in every row so that each release has to derive its own versions.
 
@@ -243,8 +243,6 @@ Check what is staged before committing — only the TRN file should be included:
 git status
 git add content/operations/releases/<release-handle>.md
 git commit -m "fix(<release-handle>): clean up technical release notes"
-# The `fix` prefix is required — without it, no deployment is triggered.
-# The release-handle is included only for readability.
 git push -u origin release-notes/<release-handle>
 ```
 
@@ -275,7 +273,7 @@ _Implemented using the [cleanup-trn](/.claude/skills/cleanup-trn/SKILL.md) Claud
 - Updated System Requirements (e.g. Node suggested 24 → 26) (or: Reviewed System Requirements, no changes)
 ```
 
-Only add an `## Open Tasks` section if there are unresolved PRs from Step 5d:
+Only add an `## Open Tasks` section when an earlier step left an unresolved item (Steps 5a, 5d, 5e and 5f say when):
 
 ```
 ## Open Tasks

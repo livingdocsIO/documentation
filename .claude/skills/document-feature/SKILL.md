@@ -1,6 +1,6 @@
 ---
 name: document-feature
-description: Document a new Livingdocs feature end-to-end — update the reference/guide documentation (the source of truth) with full config and API details, then write the high-level Feature section entry for the Technical Release Note (TRN) that links to it. Use this skill whenever a developer wants to document a new feature, asks to write or add a TRN entry, mentions "write feature section", "add a feature to the release notes", "document this feature", or provides PR URLs and asks to document a feature for a specific release (e.g. "write the TRN entry for release-2026-05"). This skill handles the full workflow: gathering PR details, Notion requirements, and screenshots; updating the documentation with all config options; writing the TRN entry in the right tone and format; and inserting it into the release file.
+description: 'Document a new Livingdocs feature: update the reference or guide docs first, then write the TRN Features entry that links to them. Use for "document this feature" or "add a feature to the release notes".'
 ---
 
 # Document a Feature (Docs + TRN)
@@ -13,9 +13,9 @@ Workflow order: gather inputs → read sources → **update the documentation fi
 
 Ask **one question at a time** — wait for each answer before asking the next:
 
-1. **Release** — ask with `AskUserQuestion`. Read the options from `data/releases.json`: the four releases with the highest `sortId`, newest first (`jq -r '[.[]] | sort_by(-.sortId) | .[:4][].key' data/releases.json`), e.g. `release-2026-11`, `release-2026-09`, `release-2026-07`, `release-2026-05`. The first one is the upcoming release (`upcoming: true`). Use each release's `key` as the label. Set the description of the upcoming release to "Upcoming" and leave the others empty (`""`). `AskUserQuestion` adds "Other" for any other release; accept plain year/month there and normalize it to `release-YYYY-MM` yourself.
+1. **Release** — ask with `AskUserQuestion`. Read the options from `data/releases.json`: the four releases with the highest `sortId`, newest first (`jq -r '[.[]] | sort_by(-.sortId) | .[:4][].key' data/releases.json`), e.g. `release-2026-11`, `release-2026-09`, `release-2026-07`, `release-2026-05`. The first one is the upcoming release (`upcoming: true`). Use each release's `key` as the label, describe the upcoming one as "Upcoming" and leave the others empty (`""`). `AskUserQuestion` adds "Other" itself, so don't add a fifth option; accept plain year/month there and normalize it to `release-YYYY-MM` yourself.
 2. **Notion requirement URL** — original requirement page (if available).
-3. **GitHub PR URLs** — if a Notion page was given, fetch it and collect the GitHub PR links it contains. Let the developer pick the relevant ones with `AskUserQuestion` and `multiSelect: true`, one option per PR (label e.g. `server#10182`, the PR title as description). A question takes 2-4 options and a call up to 4 questions, so split more than four PRs across several questions. In that case, number the headers (`PRs 1/2`, `PRs 2/2`) and end each question but the last with "(more PRs follow)", so the developer doesn't paste URLs into "Other" too early. "Other" lets the developer add URLs. If the page has a single PR link, confirm it in plain text instead. Without a Notion page or PR links on it, ask whether they'd like to add all URLs at once or one at a time. If one at a time: ask for the first URL, then ask "Any more PRs? (say 'done' to continue)" and keep collecting until done. If all at once: accept a list of URLs in a single message.
+3. **GitHub PR URLs** — if a Notion page was given, collect the GitHub PR links it contains and let the developer pick the relevant ones with a multi-select `AskUserQuestion`, one option per PR (label e.g. `server#10182`, the PR title as description). When the PRs span several questions, number the headers (`PRs 1/2`, `PRs 2/2`) and end each question but the last with "(more PRs follow)", so the developer doesn't add URLs under "Other" too early. Confirm a single PR link in plain text. Without PR links from Notion, accept the URLs all at once or one at a time, asking "Any more PRs? (say 'done' to continue)" until they do.
 4. **Cycle Demo Presentation** — a Figma Slides URL (see Step 2 for how it's read). Prefer a **node-specific** link: in Figma, select the relevant slide → Copy link → the URL contains `node-id=...`, which lets a single slide be read at full resolution. A plain deck URL works too. Say "no" to skip.
 5. **Additional context** — free-form notes, summaries, or exclusions (e.g. "ignore PR #123"). Optional.
 6. **Screenshots or Images** — ask the developer to paste images (`Cmd+V` / `Ctrl+V`). For each: ask for a short description of what is shown, and tell them they can pass a filename too, otherwise you'll generate one. Generate TRN image names from the release and the description (`release-YYYY-MM-<short-slug>.png`); for documentation images, follow the naming of the images next to the target page. Say "no" to skip.
@@ -27,7 +27,6 @@ Ask **one question at a time** — wait for each answer before asking the next:
 - Verify behavior in the actual implementation (the PR diff or a local checkout), not just the PR description, before you document it.
 - If a Notion URL was provided, fetch it to understand the original user requirement.
 - If a Figma Slides URL was provided, read the deck to understand how the feature was positioned (see **Reading a Figma Slides Deck** below).
-- Place each image after the paragraph it best illustrates, using the developer's description to decide.
 
 ### Reading a Figma Slides Deck
 
@@ -72,14 +71,14 @@ For each area to document:
 
 ### 3c. Draft the Documentation
 
-- Be **comprehensive** — unlike the TRN, docs list all options, defaults, edge cases, and full code examples. "Be comprehensive, i.e. don't leave out stuff that would frustrate people following your guide."
+- Be **comprehensive** — unlike the TRN, docs list all options, defaults, edge cases, and full code examples.
 - Follow the repo conventions in `README.md`: start sections at `##`, `###` for subsections; brief, concise prose; `js`/`json`/`yaml` code blocks.
 - Mark new additions with `{{< added-in "release-YYYY-MM" >}}` (add `block` for a standalone line, e.g. `{{< added-in "release-YYYY-MM" block >}}` at the top of a new page or section).
 - Cross-link related pages with `{{< ref "/path" >}}`.
 - **Lead with how to do it right**: describe the recommended approach first, then alternatives. Mention pitfalls where they matter, but don't build a section around what can go wrong.
 - **Say why a link is worth following**: an info box or sentence that points elsewhere adds a short reason, e.g. "see [X](#x) to learn how to copy them into articles."
 - **Use only established terms**: don't name a UI area or concept the page hasn't introduced (e.g. "the report view"). Describe it in plain words instead, e.g. "when users open a report on a news agency screen".
-- If screenshots/images illustrate a workflow, reference them with `{{< img >}}`. Whenever you place an image, give it alt text and a `caption`.
+- If screenshots/images illustrate a workflow, reference them with `{{< img >}}`. Whenever you place an image, give it alt text and a `caption`, and put it after the paragraph it best illustrates, using the developer's description to decide.
 
 ### 3d. Outline, Then Write
 
@@ -105,21 +104,7 @@ Then ask: _"Does the documentation look right? Anything to adjust?"_ Apply the f
 
 The TRN entry is the high-level announcement — value and excitement, not the full option list. It **links to the documentation** written in Step 3.
 
-Use this format:
-
-```
-### FEATURE NAME
-
-INTRO_PARAGRAPH
-
-[CONFIG_OR_API_SECTION if activation/config is required]
-
-[{{< img src="FILENAME" alt="ALT TEXT" width="600" caption="CAPTION" >}} if screenshot provided]
-
-[{{< info >}}...{{< /info >}} if there's a prerequisite or important note]
-
-[For more information, see the [LABEL]({{< ref "/path/to/doc" >}}) documentation.]
-```
+Write it following the **Feature Entry Shape** and its **Rules** in `.claude/trn-format-reference.md`. Link to the page(s) from Step 3 and place images as in 3c. If the activation status is unclear, ask the developer.
 
 ### Calibration Examples
 
@@ -173,29 +158,6 @@ A new optional configuration property `precision` allows you to configure whethe
 For more information, see the [Distribution Dates]({{< ref "reference/document/metadata/plugins/li-distribution-dates.md " >}}) documentation.
 ```
 
-### Writing Guidelines
-
-#### Content & Structure
-
-- **Lead with user value**: open with what users can now do. Focus on benefit, not implementation.
-- **High-level intro**: one short paragraph — no implementation details. Link to docs instead of repeating them.
-- **Activation status**: always state whether auto-available or requires config. If unclear, ask the developer — getting this wrong misleads customers.
-- **Config/API blocks**: only if config is required to activate the feature. Show only the diff — the full option list lives in the documentation from Step 3. Use `js` or `json` code blocks.
-- **Always link to the docs**: end with a "For more information, see the [LABEL]({{< ref "/path" >}}) documentation." line pointing to the page(s) written/updated in Step 3, unless the feature had nothing to document.
-- **Before/after**: include if the feature changes existing familiar behavior.
-- **Lifecycle context**: if the feature replaces something deprecated, say so briefly.
-- **Complex topics**: add _"Reach out to your customer solutions contact for help getting started."_ if setup is non-trivial.
-- **Sub-sections**: use `####` headings for multiple distinct sub-features or steps.
-- **Links**: `{{< ref "/path" >}}` for internal docs. `{{< release "release-YYYY-MM" >}}` for other releases.
-- **No emoji on the entry heading**: the `:gift:` lives on the `## Features` section heading only (see `.claude/trn-format-reference.md`).
-
-#### Tone & Style
-
-- **More Sales, less Packungsbeilage**: focus on value and excitement, not exhaustive description.
-- **Less is more**: short, punchy sentences. Omit anything not directly relevant. If in doubt, leave it out.
-- **Use regular hyphens**: write `-` not `—` in the output.
-- **Use visuals**: include screenshots for UI-facing features. Use `{{< img >}}` with meaningful alt text and a caption.
-
 ## Step 5: Ask for Feedback
 
 Ask: _"Does this look right? Anything to adjust — in the documentation or the TRN entry — wording, missing details, or config examples?"_ If the local preview from 3e is running, link the release page too, e.g. `http://localhost:1313/operations/releases/<release-identifier>/`.
@@ -204,39 +166,20 @@ Apply any requested changes to both the docs and the TRN entry.
 
 ## Step 6: Insert into the Release Notes File
 
-1. Open `content/operations/releases/<release-identifier>.md`.
-2. Locate `## Features :gift:`.
-3. Append the entry at the end of that section, before the next `##` heading.
-4. Save and confirm to the developer — summarize both what changed in the documentation (with paths) and the TRN entry that was added.
-5. If images were provided: copy each pasted image (its path on disk is shown with the image) to its target directory — `content/operations/releases/` for TRN images, the folder of the page for documentation images — using the exact filename from its `{{< img src="..." >}}` tag.
+Append the entry to the end of `## Features :gift:` in `content/operations/releases/<release-identifier>.md`. Copy each pasted image (its path on disk is shown with the image) to `content/operations/releases/` for TRN images or the page's folder for documentation images, under the exact filename from its `{{< img src="..." >}}` tag. Then summarize the documentation changes (with paths) and the added entry.
 
 ## Step 7: Optionally Commit and Open a PR
 
 Ask the developer: _"Want me to commit these changes and open a PR? (yes / no)"_ If they say no, stop here — the changes are left in the working tree for them to handle.
 
-If yes:
+If yes, commit only the files this skill touched (on a `docs/<short-feature-slug>` branch if you're on `main`) as `fix(<release-handle>): document <feature name>`. Unrelated changes that came up along the way get separate commits. Push the branch with `git push -u origin <branch>`.
 
-1. **Branch.** If currently on `main`, create a branch (working changes carry over):
-   ```bash
-   git checkout -b docs/<short-feature-slug>
-   ```
-   If already on a feature branch, commit there.
-2. **Stage only the files this skill touched** — the documentation page(s) from Step 3, the release file from Step 6, and their images. Check `git status` first; don't blanket-add unrelated changes.
-3. **Commit.** Put all documentation changes in one commit with a `fix` prefix so a docs deployment is triggered (a prefix like `docs`/`chore` does not deploy):
-   ```bash
-   git commit -m "fix(<release-handle>): document <feature name>"
-   ```
-   Changes unrelated to the feature that came up along the way (e.g. a theme or config fix) go in separate commits with their own type.
-4. **Push:**
-   ```bash
-   git push -u origin docs/<short-feature-slug>
-   ```
-5. **Open the PR** with `gh pr create`, base branch `main`. Fill the description from `.github/pull_request_template.md` and keep it **short, simple, and straightforward**. Take the `Relations:` links from the Notion page and the PRs from Step 1. Fill the Motivation with:
+Open the PR with `gh pr create`, base branch `main`. Fill the description from `.github/pull_request_template.md` and keep it **short, simple, and straightforward**. Take the `Relations:` links from the Notion page and the PRs from Step 1. Fill the Motivation with:
 
-   ```markdown
-   Documents <feature name> for <release-handle>.
+```markdown
+Documents <feature name> for <release-handle>.
 
-   _Created using the [document-feature](/.claude/skills/document-feature/SKILL.md) Claude Code skill._
-   ```
+_Created using the [document-feature](/.claude/skills/document-feature/SKILL.md) Claude Code skill._
+```
 
-6. Return the PR URL to the developer.
+Return the PR URL to the developer.
