@@ -721,6 +721,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v317.0.24](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.24): fix(deps): update dependency @livingdocs/framework from 34.3.20 to v34.3.21
 - [v317.0.23](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.23): fix(tasks): add release-2027-01-fix-media-library-validity-states
 - [v317.0.22](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.22): fix(groups): split stored scopes on any whitespace
 - [v317.0.21](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.21): fix(deps): automatically patch Node.js vulnerabilities
