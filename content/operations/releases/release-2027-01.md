@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Ignore the spellcheck config without LIFEAT015 instead of rejecting it](https://github.com/livingdocsIO/livingdocs-server/pull/10677)
 - [Fix tab freeze in image collections with many images](https://github.com/livingdocsIO/livingdocs-editor/pull/12036)
 - [fix(ci): Read the server branch for playwright from publishConfig.tag](https://github.com/livingdocsIO/livingdocs-editor/pull/12102)
 - [chore(deps): update playwright monorepo from 1.65.2 to v1.66.0 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12085)
