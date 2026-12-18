@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Remove the signup page](https://github.com/livingdocsIO/livingdocs-editor/pull/12066)
 - [Keep a moved image crop inside the image](https://github.com/livingdocsIO/livingdocs-editor/pull/12120)
 - [Update @fastify/proxy-addr to 5.1.3](https://github.com/livingdocsIO/livingdocs-server/pull/10730)
 - [Update @fastify/proxy-addr to 5.1.3](https://github.com/livingdocsIO/livingdocs-editor/pull/12113)
