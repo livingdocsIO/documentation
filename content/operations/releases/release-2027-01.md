@@ -272,12 +272,15 @@ Self-service registration, which let anyone create an account with a new project
 
 Any of:
 
-- Links to the editor `/signup` page or to `/auth/<connectionId>/signup`. Search for `/signup`.
-- After the upgrade, in the server logs, warnings with the code `LIBREAKING089-authSignup`. Every request to `/auth/<connectionId>/signup` logs one and gets a 404.
+- Links to the editor `/signup` page or to `/auth/:connectionId/signup`. Search for `/signup`.
+- After the upgrade, in the server logs, warnings with the code `LIBREAKING089-authSignup`. Every request to `/auth/:connectionId/signup` logs one and gets a 404.
+- In server code, calls of `createUser()`, `createUserWithProject()` or `createSSOUserWithProject()` on the `li-registration` API. Search for `li-registration`.
 
 #### Fix
 
-Replace links to the editor `/signup` page and to `/auth/<connectionId>/signup` with links to the editor `/login` page. It lists the single sign-on providers. Don't link to `/auth/<connectionId>/login` directly: it only accepts requests coming from the editor.
+Replace links to the editor `/signup` page and to `/auth/:connectionId/signup` with links to the editor `/login` page. It lists the single sign-on providers. Don't link to `/auth/:connectionId/login` directly: it only accepts requests coming from the editor.
+
+If your server code calls one of the removed `li-registration` methods, reach out to your Customer Solutions contact.
 
 ## Deprecations :warning:
 
@@ -293,10 +296,11 @@ Any of:
 
 - In the server config, the top-level key `registration`. Search for `\bregistration\b`, which doesn't match `registrationEnabled`, and confirm the hit is the top-level key.
 - In the server config, `registrationEnabled` on any connection under `auth.connections`. Search case-sensitively for `\bregistrationEnabled`, which doesn't match `autoRegistrationEnabled`.
+- In the environment variables, `registration__` or `__registrationEnabled`.
 
 #### Fix
 
-Remove the `registration` server config. Remove `registrationEnabled` from every connection in `auth.connections`. Keep `autoRegistrationEnabled`.
+Remove the `registration` server config and any `registration__` environment variables. Remove `registrationEnabled` from every connection in `auth.connections`, including `__registrationEnabled` environment variables. Keep `autoRegistrationEnabled`.
 
 ## Features :gift:
 
