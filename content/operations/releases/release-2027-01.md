@@ -263,13 +263,13 @@ Remove the unknown handles from `additionalMetadataProperties`.
 
 **Codes:** `LIBREAKING089-createUser`, `LIBREAKING089-createUserWithProject`, `LIBREAKING089-createSSOUserWithProject`, `LIBREAKING089-authSignup`
 
-Self-service registration, which let anyone create an account with a new project, has been removed. It only worked when the server config `registration.projectConfig` was set, and its endpoint `POST /register/editor` was already removed in patch releases. This release removes the editor signup page `/signup`, the **Sign up** link on the login page and the single sign-on signup endpoint `GET /auth/:connectionId/signup`. Inviting users to a project and creating users on their first single sign-on login (`autoRegistrationEnabled`) are not affected. The leftover server config is covered by a [deprecation](#deprecation-of-the-registration-and-registrationenabled-server-configs).
+Self-service registration, which let anyone create an account, has been removed. Its endpoint `POST /register/editor`, which also created a project from the server config `registration.projectConfig`, was already removed in patch releases. This release removes the editor signup page `/signup`, the **Sign up** link on the login page and the single sign-on signup endpoint `GET /auth/:connectionId/signup`. Inviting users to a project and creating users on their first single sign-on login (`autoRegistrationEnabled`) are not affected. The leftover server config is covered by a [deprecation](#deprecation-of-the-registration-and-registrationenabled-server-configs).
 
 #### Detect
 
 Any of:
 
-- Links to the editor `/signup` page or to `/auth/:connectionId/signup`. Search for `/signup`.
+- In editor customisations, websites and templates, links to the editor `/signup` page or to `/auth/:connectionId/signup`. Search for `/signup`.
 - After the upgrade, in the server logs, warnings with the code `LIBREAKING089-authSignup`. Every request to `/auth/:connectionId/signup` logs one and gets a 404.
 - In server code, calls of `createUser()`, `createUserWithProject()` or `createSSOUserWithProject()` on the `li-registration` API. Search for `li-registration`.
 
