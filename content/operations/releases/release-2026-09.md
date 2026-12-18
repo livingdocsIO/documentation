@@ -639,6 +639,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Editor Patches
 
+- [v128.1.54](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.54): fix(deps): update @fastify/proxy-addr from 5.1.0 to 5.1.3 [security]
 - [v128.1.53](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.53): test(image-collections): Keep the wrappers of the lazy item spec local to each test
 - [v128.1.52](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.52): fix(deps): update dependency @livingdocs/framework from 34.2.12 to v34.2.13
 - [v128.1.51](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.51): fix(deps): automatically patch Node.js vulnerabilities
