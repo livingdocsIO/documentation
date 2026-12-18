@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Keep a moved image crop inside the image](https://github.com/livingdocsIO/livingdocs-editor/pull/12120)
 - [Update @fastify/proxy-addr to 5.1.3](https://github.com/livingdocsIO/livingdocs-server/pull/10730)
 - [Update @fastify/proxy-addr to 5.1.3](https://github.com/livingdocsIO/livingdocs-editor/pull/12113)
 - [Ignore the spellcheck config without LIFEAT015 instead of rejecting it](https://github.com/livingdocsIO/livingdocs-server/pull/10677)
