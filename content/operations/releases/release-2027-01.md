@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Update @fastify/proxy-addr to 5.1.3](https://github.com/livingdocsIO/livingdocs-editor/pull/12113)
 - [Ignore the spellcheck config without LIFEAT015 instead of rejecting it](https://github.com/livingdocsIO/livingdocs-server/pull/10677)
 - [Fix tab freeze in image collections with many images](https://github.com/livingdocsIO/livingdocs-editor/pull/12036)
 - [fix(ci): Read the server branch for playwright from publishConfig.tag](https://github.com/livingdocsIO/livingdocs-editor/pull/12102)
