@@ -563,6 +563,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
 
+- [v308.1.75](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.75): fix(deps): automatically patch Node.js vulnerabilities
 - [v308.1.74](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.74): fix(deps): update @fastify/proxy-addr from 5.1.0 to 5.1.3 [security]
 - [v308.1.73](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.73): fix(deps): automatically patch Node.js vulnerabilities
 - [v308.1.72](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.72): fix(groups): split stored scopes on any whitespace
