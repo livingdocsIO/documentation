@@ -9,7 +9,7 @@ weight: 2
 
 To use SSO with OpenID Connect we have a strategy `li-authentication-openid-connect` to use in the `auth.connections` config. With this strategy, you can use a SSO Service (Microsoft Entra ID, Google, Facebook, ...) which supports the OpenID Connect for authentication.
 
-To enable Microsoft Entra ID SSO for Livingdocs, add the config below to the server config in `auth.connections`. It creates a setup for SSO with Microsoft Entra ID and shows the button for that on the login page. It is also using the existing user from Livingdocs and create a Microsoft Entra ID Identity. The already written articles with this user will still be assigned to the same user. The match of the user is done with the email address.
+To enable Microsoft Entra ID SSO for Livingdocs, add the config below to the server config in `auth.connections`. It creates a setup for SSO with Microsoft Entra ID and shows the button for that on the login page. On the first Microsoft Entra ID login, the hook below replaces the password login of an existing user with the same email address. The user keeps their account and their articles, and logs in through Microsoft Entra ID from then on. A user who already has a Microsoft Entra ID login is not changed.
 
 ```js
 const {nanoid} = require('nanoid')
@@ -77,7 +77,7 @@ module.exports = {
 }
 
 let db
-// create a new AzureAD identity for the existing user
+// Replace the password login of an existing user with a Microsoft Entra ID login
 async function transferLocalIdentityToAzure(claims) {
   if (!db) db = require('../../app/server').db
 
@@ -86,7 +86,7 @@ async function transferLocalIdentityToAzure(claims) {
     WHERE connection_id = 'azure'
     AND identity_id = ${claims.sub}
   `
-  // Return if the AzureAD identity is already existing
+  // Return if the Microsoft Entra ID login already exists
   if (exists) return
 
   const [legacy] = await db.sql`
@@ -95,26 +95,42 @@ async function transferLocalIdentityToAzure(claims) {
     AND identity_id = ${claims.email.toLowerCase()}
   `
 
-  // return if there is no existing local identity
+  // Return if there is no password login with this email address
   if (!legacy) return
 
-  // change the existing local identity to a AzureAD identity
-  await db.sql`
-    INSERT INTO authentication_provider_identities (
-      id,
-      connection_id,
-      identity_id,
-      identity_data,
-      user_id
-    )
-    VALUES (
-      ${nanoid(12)},
-      'azure',
-      ${claims.sub},
-      ${{email: claims.email, name: claims.name}},
-      ${legacy.user_id}
-    )
+  const [linked] = await db.sql`
+    SELECT * FROM authentication_provider_identities
+    WHERE connection_id = 'azure'
+    AND user_id = ${legacy.user_id}
   `
+
+  // Return if the user already has a Microsoft Entra ID login
+  if (linked) return
+
+  // Add the Microsoft Entra ID login and remove the password login
+  await db.begin(async (trx) => {
+    await trx.sql`
+      INSERT INTO authentication_provider_identities (
+        id,
+        connection_id,
+        identity_id,
+        identity_data,
+        user_id
+      )
+      VALUES (
+        ${nanoid(12)},
+        'azure',
+        ${claims.sub},
+        ${{email: claims.email, name: claims.name}},
+        ${legacy.user_id}
+      )
+    `
+
+    await trx.sql`
+      DELETE FROM authentication_provider_identities
+      WHERE id = ${legacy.id}
+    `
+  })
 }
 ```
 
