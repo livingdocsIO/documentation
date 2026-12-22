@@ -721,6 +721,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v317.0.31](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.31): fix(api-clients): align the admin route with editor operations
 - [v317.0.30](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.30): fix(authentication-local): reset the password login in forcePasswordReset
 - [v317.0.29](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.29): fix(import): remap the video of li-video-reference metadata
 - [v317.0.28](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.28): fix(deps): update dependency @livingdocs/framework from 34.3.21 to v34.3.25
