@@ -640,6 +640,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Editor Patches
 
+- [v126.1.79](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.79): fix(deps): update dependency @livingdocs/framework from 34.1.18 to v34.1.20
 - [v126.1.78](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.78): fix(deps): automatically patch Node.js vulnerabilities
 - [v126.1.77](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.77): fix(deps): update @fastify/proxy-addr from 5.1.0 to 5.1.3 [security]
 - [v126.1.76](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v126.1.76): test(image-collections): Keep the wrappers of the lazy item spec local to each test
