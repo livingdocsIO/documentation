@@ -643,6 +643,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Editor Patches
 
+- [v128.1.57](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.57): fix(image-crop): fit portrait and square images into the focal point editor
 - [v128.1.56](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.56): fix(deps): automatically patch Node.js vulnerabilities
 - [v128.1.55](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.55): fix(image-crop): keep a moved crop inside the image
 - [v128.1.54](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v128.1.54): fix(deps): update @fastify/proxy-addr from 5.1.0 to 5.1.3 [security]
