@@ -721,6 +721,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v317.0.29](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.29): fix(import): remap the video of li-video-reference metadata
 - [v317.0.28](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.28): fix(deps): update dependency @livingdocs/framework from 34.3.21 to v34.3.25
 - [v317.0.27](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.27): fix(deps): automatically patch Node.js vulnerabilities
 - [v317.0.26](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.26): fix(deps): update @fastify/proxy-addr from 5.1.0 to 5.1.3 [security]
