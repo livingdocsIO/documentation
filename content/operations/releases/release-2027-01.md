@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Clean up the password and email change routes](https://github.com/livingdocsIO/livingdocs-editor/pull/12088)
 - [Clean up the password and email change routes](https://github.com/livingdocsIO/livingdocs-server/pull/10709)
 - [Remove source project references from cross-project document copies](https://github.com/livingdocsIO/livingdocs-server/pull/10720)
 - [fix(deps): update dependency @aws-crypto/sha256-js from 5.2.0 to v6 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10706)
