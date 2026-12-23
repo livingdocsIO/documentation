@@ -581,6 +581,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v312.0.61](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.61): fix(media-library): Ignore crops outside the image for the variant width bound
 - [v312.0.60](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.60): fix(api-clients): align the admin route with editor operations
 - [v312.0.59](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.59): fix(authentication-local): reset the password login in forcePasswordReset
 - [v312.0.58](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.58): fix(import): remap the video of li-video-reference metadata
