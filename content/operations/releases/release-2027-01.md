@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Fit lightbox images into a fixed size](https://github.com/livingdocsIO/livingdocs-editor/pull/12135)
 - [fix(deps): update dependency @livingdocs/framework from 34.4.11 to v34.4.12 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12152)
 - [Fit portrait and square images into the focal point editor](https://github.com/livingdocsIO/livingdocs-editor/pull/12124)
 - [Align the admin api client route with editor operations](https://github.com/livingdocsIO/livingdocs-server/pull/10754)
