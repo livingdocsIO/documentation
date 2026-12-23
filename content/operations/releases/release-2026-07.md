@@ -563,6 +563,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
 
+- [v308.1.78](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.78): fix(media-library): Ignore crops outside the image for the variant width bound
 - [v308.1.77](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.77): fix(api-clients): align the admin route with editor operations
 - [v308.1.76](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.76): fix(deps): update dependency @livingdocs/framework from 34.1.18 to v34.1.20
 - [v308.1.75](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v308.1.75): fix(deps): automatically patch Node.js vulnerabilities
