@@ -525,6 +525,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Editor Patches
 
+- [v117.6.87](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.87): fix(deps): update dependency @livingdocs/framework from 32.7.15 to v32.7.16
 - [v117.6.86](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.86): fix(deps): update dependency semver from 7.7.1 to 7.8.6 [security]
 - [v117.6.85](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.85): fix(deps): update dependency @livingdocs/framework from 32.7.14 to v32.7.15
 - [v117.6.84](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.84): fix(deps): update dependency fastify from 5.12.5 to 5.12.6 [security]
