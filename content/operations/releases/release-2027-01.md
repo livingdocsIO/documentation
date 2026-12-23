@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Revert to Terser until webpack's new minifier is stable](https://github.com/livingdocsIO/livingdocs-editor/pull/12148)
 - [Share one image variant for all widths at or above the image width](https://github.com/livingdocsIO/livingdocs-server/pull/10749)
 - [Fit lightbox images into a fixed size](https://github.com/livingdocsIO/livingdocs-editor/pull/12135)
 - [fix(deps): update dependency @livingdocs/framework from 34.4.11 to v34.4.12 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12152)
