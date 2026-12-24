@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Email users when their login email, password or logins change](https://github.com/livingdocsIO/livingdocs-server/pull/10712)
 - [Revert to Terser until webpack's new minifier is stable](https://github.com/livingdocsIO/livingdocs-editor/pull/12148)
 - [Share one image variant for all widths at or above the image width](https://github.com/livingdocsIO/livingdocs-server/pull/10749)
 - [Fit lightbox images into a fixed size](https://github.com/livingdocsIO/livingdocs-editor/pull/12135)
