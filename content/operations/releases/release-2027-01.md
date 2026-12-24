@@ -297,6 +297,32 @@ If your server code calls one of the removed `li-registration` methods, reach ou
 
 Remove the `signUp` property from your editor config. It has no effect anymore and logs a removal warning.
 
+### Removal of the Legacy `li-authentication` Session Methods
+
+**Codes:** `LIBREAKING090-createCookies`, `LIBREAKING090-extendSessionCookie`, `LIBREAKING090-hasActiveClients`, `LIBREAKING090-isActiveClient`, `LIBREAKING090-isActiveSession`, `LIBREAKING090-revokeSessionsOfUser`, `LIBREAKING090-revokeSessionOfUser`, `LIBREAKING090-event:user.session.changed`
+
+Seven legacy `li-authentication` methods, deprecated in `release-2026-07`, have been removed, together with the server event `user.session.changed` that they sent. Calling one of the methods or subscribing to the event now throws an error. Each has a grant-based replacement:
+
+| Removed method or event       | Replacement                                                                                                     |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `createCookies`               | `authApi.createSessionGrant({...})`                                                                             |
+| `extendSessionCookie`         | `authApi.extendSessionGrant({...})`                                                                             |
+| `hasActiveClients`            | `(await authApi.listGrantsForUser({userId, clientId: 'session'})).length > 0`                                   |
+| `isActiveClient`              | `(await authApi.listGrantsForUser({userId, clientId: 'session', name: liClient})).length > 0`                   |
+| `isActiveSession`             | `authApi.isActiveToken({jti, type: 'user', grantId})`                                                           |
+| `revokeSessionsOfUser`        | `authApi.revokeGrants({userId, clientId: 'session'})` (pass `excludeGrantId` to keep the current session alive) |
+| `revokeSessionOfUser`         | `authApi.revokeGrant({grantId, userId})`                                                                        |
+| `user.session.changed`        | `oauth-grant.changed`                                                                                           |
+| `global:user.session.changed` | `global:oauth-grant.changed`                                                                                    |
+
+#### Detect
+
+In the project's server code, a call to any of the seven methods above on the `li-authentication` API, or a subscription to the event. Search for `createCookies|extendSessionCookie|hasActiveClients|isActiveClient|isActiveSession|revokeSessionsOfUser|revokeSessionOfUser|user.session.changed`.
+
+#### Fix
+
+Migrate each call and subscription to the replacement listed above.
+
 ## Deprecations :warning:
 
 ### Deprecation of the `registration` and `registrationEnabled` Server Configs
