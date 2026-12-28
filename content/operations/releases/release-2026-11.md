@@ -758,6 +758,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Editor Patches
 
+- [v131.0.31](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.31): refactor(server-admin): follow the Vue conventions in the user merge
 - [v131.0.30](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.30): fix(deps): automatically patch Node.js vulnerabilities
 - [v131.0.29](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.29): fix(deps): update dependency @livingdocs/framework from 34.3.21 to v34.3.25
 - [v131.0.28](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v131.0.28): refactor(media-library): Use PascalCase component tags in the lightbox
