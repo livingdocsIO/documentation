@@ -527,6 +527,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Editor Patches
 
+- [v117.6.88](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.88): fix(deps): update dependency sanitize-html from 2.18.1 to 2.18.2 [security]
 - [v117.6.87](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.87): fix(deps): update dependency @livingdocs/framework from 32.7.15 to v32.7.16
 - [v117.6.86](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.86): fix(deps): update dependency semver from 7.7.1 to 7.8.6 [security]
 - [v117.6.85](https://github.com/livingdocsIO/livingdocs-editor/releases/tag/v117.6.85): fix(deps): update dependency @livingdocs/framework from 32.7.14 to v32.7.15
