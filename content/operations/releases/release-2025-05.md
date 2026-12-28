@@ -452,6 +452,7 @@ Here is a list of all patches after the release has been announced.
 
 ### Livingdocs Server Patches
 
+- [v276.3.69](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.69): fix(deps): update dependency axios from 1.20.0 to 1.22.0 [security]
 - [v276.3.68](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.68): fix(deps): update dependency @livingdocs/framework from 32.7.15 to v32.7.16
 - [v276.3.67](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.67): fix(deps): update dependency semver from 7.8.5 to 7.8.6 [security]
 - [v276.3.66](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v276.3.66): fix(groups): split stored scopes on any whitespace
