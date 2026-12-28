@@ -335,6 +335,18 @@ In the project's server code, a call to any of the seven methods above on the `l
 
 Migrate each call and subscription to the replacement listed above. Note that the payload of `oauth-grant.changed` differs: it does not always include `userId`, and `global:oauth-grant.changed` only includes `grantId` and `jti`.
 
+### Update of Sass to Version 2
+
+The editor now uses Sass 2.3.0 instead of 1.107.1. It also compiles the custom styles of your project, so they have to work with the new version.
+
+#### Detect
+
+In editor customisations, `.scss` files, such as the ones set in `CUSTOM_STYLE_PATH_BEFORE` and `CUSTOM_STYLE_PATH_AFTER`, and Vue components with `lang="scss"`. Search for `scss`.
+
+#### Fix
+
+Check your styles against the [Sass breaking changes](https://sass-lang.com/documentation/breaking-changes/) and replace what has been removed. Afterwards, check your custom styles in the editor, because the build can succeed even if some of them no longer work.
+
 ## Deprecations :warning:
 
 ### Deprecation of the `registration` and `registrationEnabled` Server Configs
