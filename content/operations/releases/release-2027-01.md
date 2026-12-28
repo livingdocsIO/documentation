@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [fix(deps): update dependency sass from 1.109.0 to v2 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12142)
 - [fix(deps): update dependency nodemailer from 10.6.11 to v11 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10809)
 - [fix(deps): update dependency @isaacs/ttlcache from 2.1.5 to v3 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10808)
 - [fix(deps): update dependency @isaacs/ttlcache from 2.1.5 to v3 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12172)
