@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [fix(deps): update dependency @isaacs/ttlcache from 2.1.5 to v3 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10808)
 - [fix(deps): update dependency @isaacs/ttlcache from 2.1.5 to v3 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12172)
 - [Restyle tags, numberdots and language labels](https://github.com/livingdocsIO/livingdocs-editor/pull/12121)
 - [Wrap confirm buttons that don't fit side by side](https://github.com/livingdocsIO/livingdocs-editor/pull/12092)
