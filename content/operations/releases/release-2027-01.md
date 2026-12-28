@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Restyle tags, numberdots and language labels](https://github.com/livingdocsIO/livingdocs-editor/pull/12121)
 - [Wrap confirm buttons that don't fit side by side](https://github.com/livingdocsIO/livingdocs-editor/pull/12092)
 - [Build the user merge plan on the server when executing a merge](https://github.com/livingdocsIO/livingdocs-server/pull/10752)
 - [Build the user merge plan on the server when executing a merge](https://github.com/livingdocsIO/livingdocs-editor/pull/12136)
