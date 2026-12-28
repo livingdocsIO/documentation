@@ -581,6 +581,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v312.0.64](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.64): fix(users): assign admin rights in a merge only if the main user has none
 - [v312.0.63](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.63): fix(deps): automatically patch Node.js vulnerabilities
 - [v312.0.62](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.62): fix(authentication): show the old and new address in the login email change email
 - [v312.0.61](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v312.0.61): fix(media-library): Ignore crops outside the image for the variant width bound
