@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Build the user merge plan on the server when executing a merge](https://github.com/livingdocsIO/livingdocs-server/pull/10752)
 - [Build the user merge plan on the server when executing a merge](https://github.com/livingdocsIO/livingdocs-editor/pull/12136)
 - [Patch vulnerabilities [main]](https://github.com/livingdocsIO/livingdocs-editor/pull/12175)
 - [Email users when their login email, password or logins change](https://github.com/livingdocsIO/livingdocs-server/pull/10712)
