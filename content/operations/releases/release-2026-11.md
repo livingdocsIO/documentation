@@ -721,6 +721,7 @@ Patches typically fix bugs and apply improvements within the current release. Ke
 
 ### Livingdocs Server Patches
 
+- [v317.0.34](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.34): fix(deps): automatically patch Node.js vulnerabilities
 - [v317.0.33](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.33): fix(authentication): show the old and new address in the login email change email
 - [v317.0.32](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.32): fix(media-library): Ignore crops outside the image for the variant width bound
 - [v317.0.31](https://github.com/livingdocsIO/livingdocs-server/releases/tag/v317.0.31): fix(api-clients): align the admin route with editor operations
