@@ -332,7 +332,7 @@ In the project's server code, a call to any of the seven methods above on the `l
 
 #### Fix
 
-Migrate each call and subscription to the replacement listed above.
+Migrate each call and subscription to the replacement listed above. Note that the payload of `oauth-grant.changed` differs: it does not always include `userId`, and `global:oauth-grant.changed` only includes `grantId` and `jti`.
 
 ## Deprecations :warning:
 
