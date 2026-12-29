@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [Remove the legacy li-authentication session methods](https://github.com/livingdocsIO/livingdocs-server/pull/10791)
 - [chore(deps): update dependency eslint-plugin-jsdoc from 65.9.3 to v65.10.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10814)
 - [fix(deps): update dependency sass from 1.109.0 to v2 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12142)
 - [fix(deps): update dependency nodemailer from 10.6.11 to v11 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10809)
