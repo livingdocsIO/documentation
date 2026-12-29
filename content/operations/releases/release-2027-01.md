@@ -345,7 +345,7 @@ In editor customisations, `.scss` files, such as the ones set in `CUSTOM_STYLE_P
 
 #### Fix
 
-Check your styles against the [Sass breaking changes](https://sass-lang.com/documentation/breaking-changes/) and replace what has been removed. Afterwards, check your custom styles in the editor, because the build can succeed even if some of them no longer work.
+Check your styles against the [Sass 2 breaking changes](https://github.com/sass/dart-sass/blob/main/CHANGELOG.md) (2.0.0 up to 2.3.0) and replace what has been removed. The most common ones are `/` for division, which now needs `math.div()` or `calc()`, and the global color functions such as `darken()`, `lighten()` and `transparentize()`, which are replaced by `color.adjust()` and `color.scale()`. Afterwards, open the editor and check that your custom styles still look right, because the build can succeed even if some of them no longer work.
 
 ## Deprecations :warning:
 
