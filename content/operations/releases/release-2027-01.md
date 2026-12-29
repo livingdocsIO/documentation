@@ -71,6 +71,7 @@ These are the release notes of the upcoming release (pull requests merged to the
 
 ## PRs to Categorize
 
+- [fix(deps): update dependency @livingdocs/framework from 34.4.12 to v34.4.13 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12180)
 - [Remove the legacy li-authentication session methods](https://github.com/livingdocsIO/livingdocs-server/pull/10791)
 - [chore(deps): update dependency eslint-plugin-jsdoc from 65.9.3 to v65.10.0 (main)](https://github.com/livingdocsIO/livingdocs-server/pull/10814)
 - [fix(deps): update dependency sass from 1.109.0 to v2 (main)](https://github.com/livingdocsIO/livingdocs-editor/pull/12142)
